@@ -1,0 +1,208 @@
+# Builds AdvCiv's 64-bit game core for Windows, macOS and Linux with OpenCiv4's game-core CMake, and packs
+# a zip of the core for each (none of AdvCiv's own files), as OpenCiv4's mod list downloads it.
+#
+# - A push to x64 or a pull request: builds and checks only.
+# - A tag v*: also makes a DRAFT release of the zips with their SHA-256 sums, published by hand after a look.
+name: release
+
+on:
+  push:
+    branches: [x64]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The game core whose build and 64-bit layer this uses (README, "Building").
+  OPENCIV4_DLL_REPO: bssth/openciv4-dll
+  OPENCIV4_DLL_REF: ba7c37fcfbde44b6e45cbb2775d0fcf4f442552e
+
+jobs:
+  windows-x64:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.OPENCIV4_DLL_REPO }}
+          ref: ${{ env.OPENCIV4_DLL_REF }}
+          path: openciv4-dll
+
+      - name: Python 2.7 and pybind11
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $ProgressPreference = "SilentlyContinue"
+          New-Item -ItemType Directory -Force external\downloads | Out-Null
+          Invoke-WebRequest https://www.python.org/ftp/python/2.7.18/python-2.7.18.amd64.msi -OutFile external\downloads\python.msi
+          Start-Process msiexec.exe -Wait -ArgumentList '/a', "`"$PWD\external\downloads\python.msi`"", '/qn', "TARGETDIR=`"$PWD\external\python27`""
+          if (-not (Test-Path external\python27\libs\python27.lib)) { throw "Python 2.7 did not unpack" }
+          Invoke-WebRequest https://github.com/pybind/pybind11/archive/refs/tags/v2.9.2.zip -OutFile external\downloads\pybind11.zip
+          Expand-Archive external\downloads\pybind11.zip external
+
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          cmake -S openciv4-dll -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DOC4_PYTHON27_DIR="$PWD\external\python27" `
+            -DOC4_PYBIND11_DIR="$PWD\external\pybind11-2.9.2" -DOC4_LTO=OFF `
+            -DOC4_MOD_SOURCE_DIR="$PWD\CvGameCoreDLL" -DOC4_MOD_DEF_FILE="$PWD\CvGameCoreDLL-x64.def"
+          if ($LASTEXITCODE -ne 0) { throw "configure failed" }
+          cmake --build build --target CvGameCoreDLL_mod
+          if ($LASTEXITCODE -ne 0) { throw "build failed" }
+
+      - name: Check its names
+        shell: pwsh
+        run: tools\check-names.ps1 -Dll build\mod\CvGameCoreDLL-x64.dll
+
+      - name: Pack
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force build\stage\Assets, dist | Out-Null
+          Copy-Item build\mod\CvGameCoreDLL-x64.dll build\stage\Assets
+          Copy-Item CORE-README.txt build\stage\Assets\AdvCiv-x64-README.txt
+          & "$env:SystemRoot\System32\tar.exe" -a -c -f dist\advciv-core-windows-x64.zip -C build\stage Assets
+          if ($LASTEXITCODE -ne 0) { throw "zip failed" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: advciv-core-windows-x64
+          path: dist/advciv-core-windows-x64.zip
+
+  macos-arm64:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.OPENCIV4_DLL_REPO }}
+          ref: ${{ env.OPENCIV4_DLL_REF }}
+          path: openciv4-dll
+
+      # (Python 2.7 as OpenCiv4's own workflows build it, and their cache key)
+      - name: Cache Python 2.7
+        id: python
+        uses: actions/cache@v4
+        with:
+          path: ~/.pyenv/versions/2.7.18
+          key: python-2.7.18-shared-macos-15-${{ runner.arch }}
+
+      - name: Build Python 2.7
+        if: steps.python.outputs.cache-hit != 'true'
+        run: |
+          brew install pyenv
+          PYTHON_CONFIGURE_OPTS=--enable-shared pyenv install 2.7.18
+
+      - name: Tools and pybind11
+        run: |
+          brew install ninja
+          mkdir -p external && curl -sSfL https://github.com/pybind/pybind11/archive/refs/tags/v2.9.2.tar.gz | tar -xz -C external
+
+      - name: Build, check and pack
+        run: tools/package.sh "$PWD/openciv4-dll" "$HOME/.pyenv/versions/2.7.18" "$PWD/external/pybind11-2.9.2" "$PWD/dist"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: advciv-core-macos-arm64
+          path: dist/advciv-core-macos-arm64.zip
+
+  linux-x64:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.OPENCIV4_DLL_REPO }}
+          ref: ${{ env.OPENCIV4_DLL_REF }}
+          path: openciv4-dll
+
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang ninja-build patchelf zip \
+            libbz2-dev libreadline-dev libsqlite3-dev zlib1g-dev libncursesw5-dev libffi-dev liblzma-dev libssl-dev
+
+      - name: Cache Python 2.7
+        id: python
+        uses: actions/cache@v4
+        with:
+          path: ~/.pyenv/versions/2.7.18
+          key: python-2.7.18-shared-ubuntu-24.04-${{ runner.arch }}
+
+      - name: Build Python 2.7
+        if: steps.python.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/pyenv/pyenv.git /tmp/pyenv
+          PYENV_ROOT=$HOME/.pyenv PYTHON_CONFIGURE_OPTS=--enable-shared /tmp/pyenv/bin/pyenv install 2.7.18
+
+      - name: pybind11
+        run: mkdir -p external && curl -sSfL https://github.com/pybind/pybind11/archive/refs/tags/v2.9.2.tar.gz | tar -xz -C external
+
+      - name: Build, check and pack
+        env:
+          CC: clang
+          CXX: clang++
+        run: tools/package.sh "$PWD/openciv4-dll" "$HOME/.pyenv/versions/2.7.18" "$PWD/external/pybind11-2.9.2" "$PWD/dist"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: advciv-core-linux-x64
+          path: dist/advciv-core-linux-x64.zip
+
+  # A tag's draft release: the zips that built (a system whose build or check failed is left out,
+  # and the notes say so), their SHA-256 sums, and the game core they were built against.
+  release:
+    if: always() && startsWith(github.ref, 'refs/tags/v')
+    needs: [windows-x64, macos-arm64, linux-x64]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          WINDOWS: ${{ needs.windows-x64.result }}
+          MACOS: ${{ needs.macos-arm64.result }}
+          LINUX: ${{ needs.linux-x64.result }}
+        run: |
+          set -euo pipefail
+          ls dist/*.zip > /dev/null
+          (cd dist && sha256sum *.zip > SHA256SUMS.txt)
+          {
+            echo "A 64-bit game core of [AdvCiv](https://forums.civfanatics.com/resources/advanced-civ.26111/) 1.13 for OpenCiv4 ($TAG), an unofficial port."
+            echo
+            echo "**This is not the mod.** It holds only the game core. OpenCiv4's Mods page installs AdvCiv's own files from its author's page and puts this core beside them."
+            echo
+            echo "AdvCiv is by f1rpo, and builds on K-Mod by karadoc, BBAI by jdog5000 and others, and the BUG Mod by the BUG modders. The source is this repository at \`$TAG\`."
+            echo
+            echo "| System | Build |"
+            echo "|---|---|"
+            echo "| Windows x64 | $WINDOWS |"
+            echo "| macOS arm64 | $MACOS |"
+            echo "| Linux x64 | $LINUX (not played yet) |"
+            echo
+            echo "Built against [openciv4-dll](https://github.com/$OPENCIV4_DLL_REPO) \`${OPENCIV4_DLL_REF:0:7}\`."
+            echo
+            echo "SHA-256:"
+            echo '```'
+            cat dist/SHA256SUMS.txt
+            echo '```'
+          } > notes.md
+          gh release create "$TAG" dist/*.zip dist/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "AdvCiv-x64 $TAG" --notes-file notes.md
