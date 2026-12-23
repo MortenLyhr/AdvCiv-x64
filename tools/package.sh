@@ -4,7 +4,7 @@
 #   tools/package.sh <openciv4-dll checkout> <Python 2.7 folder> <pybind11 2.9.2 folder> <out folder>
 #
 # Out: <out>/advciv-core-<system>.zip (Assets: the core and its readme; none of AdvCiv's own files).
-# It stops if the core lacks a function the engine calls (tools/needed-names.txt).
+# It stops if the core lacks a function the engine calls (tools/needed-names.txt, on Linux needed-names-linux.txt).
 set -eu
 GAMECORE=$1 PY=$2 PYBIND=$3 OUT=$4
 HERE=$(cd "$(dirname "$0")/.." && pwd)
@@ -18,16 +18,16 @@ esac
 # (-fwrapv: a whole number that grows too large wraps, as with Microsoft's compiler: the same game on every system)
 cmake -S "$GAMECORE" -B "$BUILD" -G Ninja -DCMAKE_BUILD_TYPE=Release -DOC4_LTO=OFF -DCMAKE_CXX_FLAGS=-fwrapv \
 	-DOC4_PYTHON27_DIR="$PY" -DOC4_PYBIND11_DIR="$PYBIND" -DOC4_MOD_SOURCE_DIR="$HERE/CvGameCoreDLL"
-cmake --build "$BUILD" --target CvGameCoreDLL_mod
+cmake --build "$BUILD" --target CvGameCoreDLL_mod -- -k 0
 
 core=$(ls "$BUILD"/mod/libCvGameCoreDLL-*.dylib "$BUILD"/mod/libCvGameCoreDLL-*.so 2>/dev/null | head -n 1)
 CORE=$(basename "$core")
 if [ "$SYSTEM" = macos-arm64 ]; then
 	nm -gU "$core" | awk '{ print $3 }' | LC_ALL=C sort -u > "$BUILD/has.txt"
 	LC_ALL=C sort -u "$HERE/tools/needed-names.txt" > "$BUILD/needed.txt"
-else	# (no underscore before a name; those with a type of the Mac's standard library are spelled otherwise)
+else
 	nm -D --defined-only "$core" | awk '{ print $3 }' | LC_ALL=C sort -u > "$BUILD/has.txt"
-	grep -v 'St3__1' "$HERE/tools/needed-names.txt" | sed 's/^_//' | LC_ALL=C sort -u > "$BUILD/needed.txt"
+	LC_ALL=C sort -u "$HERE/tools/needed-names-linux.txt" > "$BUILD/needed.txt"
 fi
 LC_ALL=C comm -23 "$BUILD/needed.txt" "$BUILD/has.txt" > "$BUILD/missing.txt"
 if [ -s "$BUILD/missing.txt" ]; then
