@@ -630,8 +630,10 @@ CvPlot* CvMap::syncRandPlot(RandPlotFlags eFlags, CvArea const* pArea,
 	// </advc.304>
 	for (int i = 0; i < iTimeout; i++)
 	{
-		CvPlot& kTestPlot = getPlot(
-				SyncRandNum(getGridWidth()), SyncRandNum(getGridHeight()));
+		// openciv4: the order Windows draws in (C++ leaves it to the compiler)
+		int const iRandY = SyncRandNum(getGridHeight());
+		int const iRandX = SyncRandNum(getGridWidth());
+		CvPlot& kTestPlot = getPlot(iRandX, iRandY);
 		if (isValidRandPlot(kTestPlot, eFlags, pArea, iMinCivUnitDistance))
 		{	/*  <advc.304> Not going to be useful ...
 				Use 1 to indicate that we found one valid plot. */
@@ -1362,7 +1364,7 @@ void CvMap::write(FDataStreamBase* pStream)
 
 	WriteStreamableFFreeListTrashArray(m_areas, pStream);
 	// <advc.106n>
-	pStream->Write(m_replayTexture.size());
+	pStream->Write((unsigned int)m_replayTexture.size());
 	pStream->Write(m_replayTexture.size(), &m_replayTexture[0]);
 	// </advc.106n>
 }

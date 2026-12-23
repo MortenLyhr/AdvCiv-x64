@@ -330,7 +330,7 @@ public:
 				int iVal = piTmp[eLoopYield];
 				kMap.insert(eLoopYield, safeIntCast<typename InfoMap::ValueType>(iVal));
 			}
-			delete piTmp;
+			delete[] piTmp;	// openciv4
 		}
 	}
 	template<class InfoMap>
@@ -349,7 +349,7 @@ public:
 						break;
 					kMap.insert(eLoopCommerce, pbTmp[eLoopCommerce]);
 				}
-				delete pbTmp;
+				delete[] pbTmp;	// openciv4
 			}
 		}
 	}

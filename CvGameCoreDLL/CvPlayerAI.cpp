@@ -19654,9 +19654,10 @@ void CvPlayerAI::AI_doMilitary()
 	} // K-Mod end
 	CvLeaderHeadInfo const& kPersonality = GC.getInfo(getPersonalityType());
 	int const iAttackOddsChangeRand = kPersonality.getAttackOddsChangeRand();
-	AI_setAttackOddsChange(kPersonality.getBaseAttackOddsChange() +
-			SyncRandNum(iAttackOddsChangeRand) +
-			(SyncRandNum(iAttackOddsChangeRand) /* advc.114d: */ / 2));
+	// openciv4: the order Windows draws in (C++ leaves it to the compiler)
+	int const iOddsChange2 = SyncRandNum(iAttackOddsChangeRand) /* advc.114d: */ / 2;
+	int const iOddsChange1 = SyncRandNum(iAttackOddsChangeRand);
+	AI_setAttackOddsChange(kPersonality.getBaseAttackOddsChange() + iOddsChange1 + iOddsChange2);
 }
 
 

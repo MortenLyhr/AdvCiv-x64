@@ -898,9 +898,10 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 				eAttackingTeam == TEAMID(pLoopUnit->getOwner())))
 				// </kekm.7>
 			{
-				int iNukeDamage = (iNUKE_UNIT_DAMAGE_BASE +
-						SyncRandNum(iNUKE_UNIT_DAMAGE_RAND_1) +
-						SyncRandNum(iNUKE_UNIT_DAMAGE_RAND_2));
+				// openciv4: the order Windows draws in (C++ leaves it to the compiler)
+				int iNukeDamage = iNUKE_UNIT_DAMAGE_BASE;
+				iNukeDamage += SyncRandNum(iNUKE_UNIT_DAMAGE_RAND_2);
+				iNukeDamage += SyncRandNum(iNUKE_UNIT_DAMAGE_RAND_1);
 				if (pCity != NULL)
 				{
 					iNukeDamage *= std::max(0, pCity->getNukeModifier() + 100);
@@ -955,11 +956,11 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 						pCity->getNumRealBuilding(eBuilding) - 1);
 			}
 		}
+		// openciv4: the order Windows draws in (C++ leaves it to the compiler)
+		int const iNuked2 = SyncRandNum(iNUKE_POPULATION_DEATH_RAND_2);
+		int const iNuked1 = SyncRandNum(iNUKE_POPULATION_DEATH_RAND_1);
 		int iNukedPopulation = (pCity->getPopulation() *
-				(iNUKE_POPULATION_DEATH_BASE +
-				SyncRandNum(iNUKE_POPULATION_DEATH_RAND_1) +
-				SyncRandNum(iNUKE_POPULATION_DEATH_RAND_2)))
-				/ 100;
+				(iNUKE_POPULATION_DEATH_BASE + iNuked1 + iNuked2)) / 100;
 		iNukedPopulation *= std::max(0, (pCity->getNukeModifier() + 100));
 		iNukedPopulation /= 100;
 		int iPopChange = -std::min(pCity->getPopulation() - 1, iNukedPopulation);

@@ -2890,7 +2890,7 @@ void CvDLLWidgetData::parseActionHelp_Mission(CvActionInfo const& kAction,
 			}
 			if (iYield != 0)
 			{
-				szTempBuffer.Format(L", %s%d%c", iYield > 0 ? "+" : "", iYield,
+				szTempBuffer.Format(L", %s%d%c", iYield > 0 ? L"+" : L"", iYield,
 						GC.getInfo(eYield).getChar());
 				szBuffer.append(szTempBuffer);
 			}

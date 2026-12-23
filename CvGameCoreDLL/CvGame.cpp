@@ -9263,13 +9263,13 @@ void CvGame::write(FDataStreamBase* pStream)
 	m_aeHeadquarters.write(pStream);
 	{
 		std::vector<CvWString>::iterator it;
-		pStream->Write(m_aszPastCities.size());
+		pStream->Write((unsigned int)m_aszPastCities.size());
 		for (it = m_aszPastCities.begin(); it != m_aszPastCities.end(); ++it)
 		{
 			pStream->WriteString(*it);
 		}
 
-		pStream->Write(m_aszGreatPeopleBorn.size());
+		pStream->Write((unsigned int)m_aszGreatPeopleBorn.size());
 		for (it = m_aszGreatPeopleBorn.begin(); it != m_aszGreatPeopleBorn.end(); ++it)
 		{
 			pStream->WriteString(*it);

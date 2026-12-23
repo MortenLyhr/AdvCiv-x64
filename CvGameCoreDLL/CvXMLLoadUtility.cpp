@@ -24,7 +24,10 @@ void CvXMLLoadUtility::errorMessage(char const* szMessage, XMLErrorTypes eErrTyp
 void CvXMLLoadUtility::logMsg(char* format, ...)
 {
 	static char buf[kBufSize];
-	_vsnprintf(buf, kBufSize-4, format, (char*)(&format+1));
+	va_list args;	// openciv4: not x86's stack layout
+	va_start(args, format);
+	_vsnprintf(buf, kBufSize-4, format, args);
+	va_end(args);
 	gDLL->logMsg("xml.log", buf);
 }
 

@@ -51,7 +51,12 @@
 #include <stack> // advc.030
 // K-Mod end
 
-#define DllExport   __declspec( dllexport )
+// openciv4: "used", because clang leaves out inline functions nobody calls; dllexport keeps them
+#if !defined(_WIN32)
+	#define DllExport   __attribute__((visibility("default"), used))
+#else
+	#define DllExport   __declspec( dllexport )
+#endif
 
 // (advc.make: Some macros moved into new header Trigonometry.h)
 

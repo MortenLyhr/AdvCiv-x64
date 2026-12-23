@@ -1128,11 +1128,11 @@ int CvMapGenerator::calculateNumBonusesToAdd(BonusTypes eBonus)
 	rFromPlayers.exponentiate(fixp(0.85));
 	rFromPlayers *= fixp(4/3.); // </advc.129>
 	int iMult = kBonus.getConstAppearance();
-	iMult +=
-			MapRandNum(kBonus.getRandAppearance1()) +
-			MapRandNum(kBonus.getRandAppearance2()) +
-			MapRandNum(kBonus.getRandAppearance3()) +
-			MapRandNum(kBonus.getRandAppearance4());
+	// openciv4: the order Windows draws in (C++ leaves it to the compiler)
+	iMult += MapRandNum(kBonus.getRandAppearance4());
+	iMult += MapRandNum(kBonus.getRandAppearance3());
+	iMult += MapRandNum(kBonus.getRandAppearance2());
+	iMult += MapRandNum(kBonus.getRandAppearance1());
 	int iBonusCount = (iMult * (iFromTiles + rFromPlayers.round())) / 100;
 	return std::max(1, iBonusCount);
 }

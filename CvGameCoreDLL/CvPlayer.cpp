@@ -4724,9 +4724,10 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit,
 		is none, that an additional outcome should be rolled. */
 	bool bUpgrade = SyncRandSuccess(rUpgradeProb);
 	// </advc.314>
-	int iGold = kGoody.getGold() +
-			SyncRandNum(kGoody.getGoldRand1()) +
-			SyncRandNum(kGoody.getGoldRand2());
+	// openciv4: the order Windows draws in (C++ leaves it to the compiler)
+	int iGold = kGoody.getGold();
+	iGold += SyncRandNum(kGoody.getGoldRand2());
+	iGold += SyncRandNum(kGoody.getGoldRand1());
 	//iGold  = (iGold * GC.getInfo(kGame.getGameSpeedType()).getGrowthPercent()) / 100;
 	// advc.314: Replacing the above
 	iGold = (iGold * kGame.goodyHutEffectFactor()).round();
@@ -13914,7 +13915,9 @@ int CvPlayer::doCaptureGold(CvCity const& kOldCity) // "old": city still fully i
 		static int const iCAPTURE_GOLD_MAX_TURNS = GC.getDefineINT("CAPTURE_GOLD_MAX_TURNS");
 		iCaptureGold += iBASE_CAPTURE_GOLD;
 		iCaptureGold += kOldCity.getPopulation() * iCAPTURE_GOLD_PER_POPULATION;
-		iCaptureGold += SyncRandNum(iCAPTURE_GOLD_RAND1) + SyncRandNum(iCAPTURE_GOLD_RAND2);
+		// openciv4: the order Windows draws in (C++ leaves it to the compiler)
+		iCaptureGold += SyncRandNum(iCAPTURE_GOLD_RAND2);
+		iCaptureGold += SyncRandNum(iCAPTURE_GOLD_RAND1);
 		if (iCAPTURE_GOLD_MAX_TURNS > 0)
 		{
 			iCaptureGold *= ::range(

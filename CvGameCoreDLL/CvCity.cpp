@@ -11976,7 +11976,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	m_aiCommerceRank.write(pStream);
 	m_abCommerceRankValid.write(pStream);
 	REPRO_TEST_BEGIN_WRITE(CvString::format("City(%d,%d) pt2", getX(), getY()));
-	pStream->Write(m_aEventsOccured.size());
+	pStream->Write((unsigned int)m_aEventsOccured.size());
 	for (std::vector<EventTypes>::iterator it = m_aEventsOccured.begin();
 		it != m_aEventsOccured.end(); ++it)
 	{

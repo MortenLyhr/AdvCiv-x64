@@ -3756,13 +3756,13 @@ void CvGameTextMgr::setHealthHappyBuildActionHelp(CvWStringBuffer& szBuffer,
 			if (iHappyChange != 0)
 			{
 				szBuffer.append(bFirst ? szNewItem : L", "); bFirst = false;
-				szBuffer.append(CvWString::format(L"%s%d%c", iHappyChange > 0 ? "+" : "",
+				szBuffer.append(CvWString::format(L"%s%d%c", iHappyChange > 0 ? L"+" : L"",
 						iHappyChange, gDLL->getSymbolID(HAPPY_CHAR)));
 			}
 			if (iUnhappyChange != 0)
 			{
 				szBuffer.append(bFirst ? szNewItem : L", "); bFirst = false;
-				szBuffer.append(CvWString::format(L"%s%d%c", iUnhappyChange > 0 ? "+" : "",
+				szBuffer.append(CvWString::format(L"%s%d%c", iUnhappyChange > 0 ? L"+" : L"",
 						iUnhappyChange, gDLL->getSymbolID(UNHAPPY_CHAR)));
 			}
 			if (iGoodHealthPercentChange != 0)
@@ -3790,7 +3790,7 @@ void CvGameTextMgr::setHealthHappyBuildActionHelp(CvWStringBuffer& szBuffer,
 void CvGameTextMgr::setHealthChangeBuildActionHelp(CvWStringBuffer& szBuffer,
 	int iChange, int iChangePercent, int iIcon) const
 {
-	char const* szSign = (iChangePercent > 0 ? "+" : "");
+	wchar const* szSign = (iChangePercent > 0 ? L"+" : L"");
 	CvWString szFraction;
 	if (iChangePercent != iChange * 100)
 	{
@@ -10313,7 +10313,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer,
 	{
 		szTempBuffer.Format(
 				(bInBuildingList ? L"\n%s%d%c" : // advc.004w: Doesn't fit in one line
-				L", %s%d%c"), (kBuilding.getGreatPeopleRateChange() > 0) ? "+" : "",
+				L", %s%d%c"), (kBuilding.getGreatPeopleRateChange() > 0) ? L"+" : L"",
 				kBuilding.getGreatPeopleRateChange(), gDLL->getSymbolID(GREAT_PEOPLE_CHAR));
 		szBuffer.append(szTempBuffer);
 		UnitClassTypes eGPClass = kBuilding.getGreatPeopleUnitClass(); // advc
@@ -14206,7 +14206,7 @@ void CvGameTextMgr::setBonusExtraHelp(CvWStringBuffer &szBuffer, BonusTypes eBon
 					::applyColorToString(szDescr, "COLOR_HIGHLIGHT_TEXT");
 				szBuffer.append(CvWString::format(L"%c%s%d%% %s",
 						gDLL->getSymbolID(BULLET_CHAR),
-						iProductionMod > 0 ? "+" : "", iProductionMod,
+						iProductionMod > 0 ? L"+" : L"", iProductionMod,
 						gDLL->getText("TXT_KEY_BONUS_SPEED_FOR",
 						szDescr.GetCString()).GetCString()));
 			}
@@ -14252,7 +14252,7 @@ void CvGameTextMgr::setBonusExtraHelp(CvWStringBuffer &szBuffer, BonusTypes eBon
 			szBuffer.append(NEWLINE);
 			szBuffer.append(CvWString::format(L"%c%s%d%% %s",
 					gDLL->getSymbolID(BULLET_CHAR),
-					iProductionMod > 0 ? "+" : "",
+					iProductionMod > 0 ? L"+" : L"",
 					iProductionMod, gDLL->getText("TXT_KEY_BONUS_SPEED_FOR",
 					kProject.getDescription()).GetCString()));
 		}
@@ -14299,7 +14299,7 @@ void CvGameTextMgr::setBonusExtraHelp(CvWStringBuffer &szBuffer, BonusTypes eBon
 			{
 				szBuffer.append(NEWLINE);
 				szBuffer.append(CvWString::format(L"%c%s%d%c: ",
-						gDLL->getSymbolID(BULLET_CHAR), iSpeed > 0 ? "+" : "",
+						gDLL->getSymbolID(BULLET_CHAR), iSpeed > 0 ? L"+" : L"",
 						iSpeed, gDLL->getSymbolID(MOVES_CHAR)));
 				szBuffer.append(kUnit.getDescription());
 			}
@@ -14538,7 +14538,7 @@ void CvGameTextMgr::setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes
 					if (!bFirst)
 						szBuffer.append(L", ");
 					bFirst = false;
-					szTempBuffer.Format(L"%s%d%c", iRate > 0 ? "+" : "",
+					szTempBuffer.Format(L"%s%d%c", iRate > 0 ? L"+" : L"",
 							iRate, GC.getInfo(eLoopCommerce).getChar());
 					szBuffer.append(szTempBuffer);
 				}
@@ -14826,7 +14826,7 @@ void CvGameTextMgr::setCorporationHelpCity(CvWStringBuffer &szBuffer,
 				if (bHandled)
 					szBuffer.append(L", ");
 				CvWString szTempBuffer;
-				szTempBuffer.Format(L"%s%d%c", iYieldRate > 0 ? "+" : "",
+				szTempBuffer.Format(L"%s%d%c", iYieldRate > 0 ? L"+" : L"",
 						(iYieldRate + 99) / 100,
 						GC.getInfo(eLoopYield).getChar());
 				szBuffer.append(szTempBuffer);
@@ -14851,7 +14851,7 @@ void CvGameTextMgr::setCorporationHelpCity(CvWStringBuffer &szBuffer,
 			if (bHandled)
 				szBuffer.append(L", ");
 			CvWString szTempBuffer;
-			szTempBuffer.Format(L"%s%d%c", iCommerceRate > 0 ? "+" : "",
+			szTempBuffer.Format(L"%s%d%c", iCommerceRate > 0 ? L"+" : L"",
 					(iCommerceRate + 99) / 100,
 					GC.getInfo(eLoopCommerce).getChar());
 			szBuffer.append(szTempBuffer);
@@ -18457,12 +18457,12 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 				GC.getGame().selectionListIgnoreBuildingDefense());
 		if (iDefenseModifier != 0)
 		{
-			//szBuffer.append(CvWString::format(L" %c:%s%d%%", gDLL->getSymbolID(DEFENSE_CHAR), ((iDefenseModifier > 0) ? "+" : ""), iDefenseModifier));
+			//szBuffer.append(CvWString::format(L" %c:%s%d%%", gDLL->getSymbolID(DEFENSE_CHAR), ((iDefenseModifier > 0) ? L"+" : L""), iDefenseModifier));
 			// <advc.002f>
 			szBuffer.append(CvWString::format(L"  " SETCOLR L"%s%d%%" ENDCOLR L"%c",
 					// I've tried some other colors, but they're no easier to read.
 					TEXT_COLOR("COLOR_WHITE"),
-					((iDefenseModifier > 0) ? "+" : ""),
+					((iDefenseModifier > 0) ? L"+" : L""),
 					iDefenseModifier,
 					gDLL->getSymbolID(DEFENSE_CHAR))); // </advc.002f>
 		}

@@ -108,7 +108,7 @@ void VoteSelectionData::write(FDataStreamBase* pStream)
 {
 	pStream->Write(iId);
 	pStream->Write(eVoteSource);
-	pStream->Write(aVoteOptions.size());
+	pStream->Write((unsigned int)aVoteOptions.size());
 	for (std::vector<VoteSelectionSubData>::iterator it = aVoteOptions.begin(); it != aVoteOptions.end(); ++it)
 	{
 		pStream->Write(it->eVote);

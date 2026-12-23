@@ -1108,7 +1108,7 @@ namespace // advc
 	#if ENABLE_XML_FILE_CACHE
 		int iSize = sizeof(T);
 		pStream->Write(iSize);
-		pStream->Write(array.size());
+		pStream->Write((unsigned int)array.size());
 		for (typename std::vector<T*>::iterator it = array.begin(); it != array.end(); ++it)
 		{
 			(*it)->write(pStream);

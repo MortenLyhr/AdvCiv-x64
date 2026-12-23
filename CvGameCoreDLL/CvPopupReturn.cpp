@@ -147,50 +147,50 @@ void PopupReturn::write(FDataStreamBase* pStream) const
 {
 	size_t iI;
 
-	pStream->Write(m_aiSelectedRadioButton.size());
+	pStream->Write((unsigned int)m_aiSelectedRadioButton.size());
 	for (iI = 0; iI < m_aiSelectedRadioButton.size(); iI++)
 	{
 		pStream->Write(m_aiSelectedRadioButton[iI]);
 	}
 
-	pStream->Write(m_aiBitField.size());
+	pStream->Write((unsigned int)m_aiBitField.size());
 	for (iI = 0; iI < m_aiBitField.size(); iI++)
 	{
 		pStream->Write(m_aiBitField[iI]);
 	}
 
-	pStream->Write(m_aszEditBoxString.size());
+	pStream->Write((unsigned int)m_aszEditBoxString.size());
 	for (iI = 0; iI < m_aszEditBoxString.size(); iI++)
 	{
 		CvWString ws(m_aszEditBoxString[iI]);
 		pStream->WriteString( ws.c_str() );
 	}
 
-	pStream->Write(m_aiSpinnerWidgetValues.size());
+	pStream->Write((unsigned int)m_aiSpinnerWidgetValues.size());
 	for (iI = 0; iI < m_aiSpinnerWidgetValues.size(); iI++)
 	{
 		pStream->Write(m_aiSpinnerWidgetValues[iI]);
 	}
 
-	pStream->Write(m_aiPulldownID.size());
+	pStream->Write((unsigned int)m_aiPulldownID.size());
 	for (iI = 0; iI < m_aiPulldownID.size(); iI++)
 	{
 		pStream->Write(m_aiPulldownID[iI]);
 	}
 
-	pStream->Write(m_aiListBoxID.size());
+	pStream->Write((unsigned int)m_aiListBoxID.size());
 	for (iI = 0; iI < m_aiListBoxID.size(); iI++)
 	{
 		pStream->Write(m_aiListBoxID[iI]);
 	}
 
-	pStream->Write(m_aiSpinBoxID.size());
+	pStream->Write((unsigned int)m_aiSpinBoxID.size());
 	for (iI = 0; iI < m_aiSpinBoxID.size(); iI++)
 	{
 		pStream->Write(m_aiSpinBoxID[iI]);
 	}
 
-	pStream->Write(m_aiButtonID.size());
+	pStream->Write((unsigned int)m_aiButtonID.size());
 	for (iI = 0; iI < m_aiButtonID.size(); iI++)
 	{
 		pStream->Write(m_aiButtonID[iI]);

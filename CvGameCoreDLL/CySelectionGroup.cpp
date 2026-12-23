@@ -295,7 +295,9 @@ int CySelectionGroup::getLengthMissionQueue()
 
 MissionData* CySelectionGroup::getMissionFromQueue(int iIndex)
 {
-	return m_pSelectionGroup ? m_pSelectionGroup->getMissionFromQueue(iIndex) : NULL;
+	// openciv4: a copy. Python owns and frees what it gets (manage_new_object)
+	MissionData const* pMission = m_pSelectionGroup ? m_pSelectionGroup->getMissionFromQueue(iIndex) : NULL;
+	return pMission ? new MissionData(*pMission) : NULL;
 }
 
 CyUnit* CySelectionGroup::getHeadUnit()

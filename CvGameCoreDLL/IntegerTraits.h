@@ -10,7 +10,7 @@ typedef unsigned char		byte;
 // advc (note): A little strange to me, but consistent with WORD in winnt.h.
 typedef unsigned short		word;
 typedef unsigned int		uint;
-typedef unsigned long		dword;
+typedef unsigned int		dword;	// openciv4: 32 bits as on Windows
 typedef unsigned __int64	qword;
 typedef wchar_t				wchar;
 

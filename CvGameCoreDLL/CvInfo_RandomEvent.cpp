@@ -637,7 +637,7 @@ void CvEventInfo::write(FDataStreamBase* stream)
 	stream->Write(GC.getNumEventInfos(), m_piClearEventChance);
 	stream->Write(GC.getNumUnitCombatInfos(), m_piUnitCombatPromotions);
 	stream->Write(GC.getNumUnitClassInfos(), m_piUnitClassPromotions);
-	stream->Write(m_aszWorldNews.size());
+	stream->Write((unsigned int)m_aszWorldNews.size());
 	for (std::vector<CvWString>::iterator it = m_aszWorldNews.begin(); it != m_aszWorldNews.end(); ++it)
 		stream->WriteString(*it);
 	// <advc.003t>
@@ -1511,72 +1511,72 @@ void CvEventTriggerInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iUnitDistanceWeight);
 	stream->Write(m_iUnitExperienceWeight);
 	stream->Write(m_iMinTreasury);
-	stream->Write(m_aiUnitsRequired.size());
+	stream->Write((unsigned int)m_aiUnitsRequired.size());
 	for (std::vector<int>::iterator it = m_aiUnitsRequired.begin(); it != m_aiUnitsRequired.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiBuildingsRequired.size());
+	stream->Write((unsigned int)m_aiBuildingsRequired.size());
 	for (std::vector<int>::iterator it = m_aiBuildingsRequired.begin(); it != m_aiBuildingsRequired.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiPrereqOrTechs.size());
+	stream->Write((unsigned int)m_aiPrereqOrTechs.size());
 	for (std::vector<int>::iterator it = m_aiPrereqOrTechs.begin(); it != m_aiPrereqOrTechs.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiPrereqAndTechs.size());
+	stream->Write((unsigned int)m_aiPrereqAndTechs.size());
 	for (std::vector<int>::iterator it = m_aiPrereqAndTechs.begin(); it != m_aiPrereqAndTechs.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiObsoleteTechs.size());
+	stream->Write((unsigned int)m_aiObsoleteTechs.size());
 	for (std::vector<int>::iterator it = m_aiObsoleteTechs.begin(); it != m_aiObsoleteTechs.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiEvents.size());
+	stream->Write((unsigned int)m_aiEvents.size());
 	for (std::vector<int>::iterator it = m_aiEvents.begin(); it != m_aiEvents.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiPrereqEvents.size());
+	stream->Write((unsigned int)m_aiPrereqEvents.size());
 	for (std::vector<int>::iterator it = m_aiPrereqEvents.begin(); it != m_aiPrereqEvents.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiFeaturesRequired.size());
+	stream->Write((unsigned int)m_aiFeaturesRequired.size());
 	for (std::vector<int>::iterator it = m_aiFeaturesRequired.begin(); it != m_aiFeaturesRequired.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiTerrainsRequired.size());
+	stream->Write((unsigned int)m_aiTerrainsRequired.size());
 	for (std::vector<int>::iterator it = m_aiTerrainsRequired.begin(); it != m_aiTerrainsRequired.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiImprovementsRequired.size());
+	stream->Write((unsigned int)m_aiImprovementsRequired.size());
 	for (std::vector<int>::iterator it = m_aiImprovementsRequired.begin(); it != m_aiImprovementsRequired.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiBonusesRequired.size());
+	stream->Write((unsigned int)m_aiBonusesRequired.size());
 	for (std::vector<int>::iterator it = m_aiBonusesRequired.begin(); it != m_aiBonusesRequired.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiRoutesRequired.size());
+	stream->Write((unsigned int)m_aiRoutesRequired.size());
 	for (std::vector<int>::iterator it = m_aiRoutesRequired.begin(); it != m_aiRoutesRequired.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiReligionsRequired.size());
+	stream->Write((unsigned int)m_aiReligionsRequired.size());
 	for (std::vector<int>::iterator it = m_aiReligionsRequired.begin(); it != m_aiReligionsRequired.end(); ++it)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aiCorporationsRequired.size());
+	stream->Write((unsigned int)m_aiCorporationsRequired.size());
 	for (std::vector<int>::iterator it = m_aiCorporationsRequired.begin(); it != m_aiCorporationsRequired.end(); ++it)
 	{
 		stream->Write(*it);
@@ -1604,7 +1604,7 @@ void CvEventTriggerInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bProbabilityUnitMultiply);
 	stream->Write(m_bProbabilityBuildingMultiply);
 	stream->Write(m_bPrereqEventCity);
-	stream->Write(m_aszText.size());
+	stream->Write((unsigned int)m_aszText.size());
 	for (std::vector<CvWString>::iterator it = m_aszText.begin(); it != m_aszText.end(); ++it)
 	{
 		stream->WriteString(*it);
@@ -1613,7 +1613,7 @@ void CvEventTriggerInfo::write(FDataStreamBase* stream)
 	{
 		stream->Write(*it);
 	}
-	stream->Write(m_aszWorldNews.size());
+	stream->Write((unsigned int)m_aszWorldNews.size());
 	for (std::vector<CvWString>::iterator it = m_aszWorldNews.begin(); it != m_aszWorldNews.end(); ++it)
 	{
 		stream->WriteString(*it);

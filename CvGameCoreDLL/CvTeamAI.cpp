@@ -5163,7 +5163,7 @@ void CvTeamAI::write(FDataStreamBase* pStream)
 	pStream->Write(m_eWorstEnemy);
 	pStream->Write(m_bLonely); // advc.109
 	// <advc.650>
-	pStream->Write(m_aeNukeExplosions.size());
+	pStream->Write((unsigned int)m_aeNukeExplosions.size());
 	if (!m_aeNukeExplosions.empty())
 		pStream->Write((int)m_aeNukeExplosions.size(), (int*)&m_aeNukeExplosions[0]);
 	// </advc.650>

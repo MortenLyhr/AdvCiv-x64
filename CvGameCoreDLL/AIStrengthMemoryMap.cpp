@@ -77,7 +77,7 @@ void AIStrengthMemoryMap::write(FDataStreamBase* pStream) const
 	FAssert(!m_aiMap.empty());
 	pStream->Write(m_aiMap.size(), &m_aiMap[0]);*/ // K-Mod
 	// Replacing the above (still using a vector):
-	/*pStream->Write(m_aiMap.size());
+	/*pStream->Write((unsigned int)m_aiMap.size());
 	if (!m_aiMap.empty())
 		pStream->Write(m_aiMap.size(), &m_aiMap[0]);*/
 	// Using PlotStrengthMap (and discarding zeros):
@@ -106,7 +106,7 @@ void AIStrengthMemoryMap::write(FDataStreamBase* pStream) const
 	}
 	std::stable_sort(aeiSorted.begin(), aeiSorted.end());
 	REPRO_TEST_BEGIN_WRITE(CvString::format("AIStrengthMemoryMap(%d)", m_eTeam).GetCString());
-	pStream->Write(aeiSorted.size());
+	pStream->Write((unsigned int)aeiSorted.size());
 	for (size_t i = 0; i < aeiSorted.size(); i++)
 	{
 		pStream->Write(aeiSorted[i].first);

@@ -151,7 +151,7 @@ void UWAICache::write(FDataStreamBase* pStream) const
 	pStream->Write(m_bHaveDeepSeaTransports);
 	pStream->Write(m_bHaveAnyTransports);
 	pStream->Write(m_bFocusOnPeacefulVictory);
-	pStream->Write(m_readyToCapitulateTo.size());
+	pStream->Write((unsigned int)m_readyToCapitulateTo.size());
 	for(std::set<TeamTypes>::const_iterator it = m_readyToCapitulateTo.begin();
 		it != m_readyToCapitulateTo.end(); ++it)
 	{
