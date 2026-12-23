@@ -785,8 +785,9 @@ private:
 		if (rExpFrac.m_i != 0 && iLastBaseTimes64 != 64)
 		{
 			// Could be prone to cache misses, but tests so far haven't confirmed this.
-			rLastFactor.m_i = FixedPointPowTables::powersUnitInterval_256
-					[iLastBaseTimes64-1][rExpFrac.m_i-1] + 1; // Table and values are shifted by 1
+			// openciv4: the fraction can round up to 128/128, one past its row: the next row's first, as it always read
+			rLastFactor.m_i = (&FixedPointPowTables::powersUnitInterval_256[0][0])
+					[(iLastBaseTimes64-1) * 127 + rExpFrac.m_i-1] + 1; // Table and values are shifted by 1
 			// Ex.: Position [41][12] is 244, i.e. rLastFactor=245/256. Approximation of (5.2/8)^0.1
 		}
 		ScaledNum r(ScaledNum<iSCALE,uint>(pow(nExpInt)) *

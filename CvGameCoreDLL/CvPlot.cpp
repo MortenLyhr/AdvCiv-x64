@@ -6993,7 +6993,7 @@ void CvPlot::doCultureDecay()
 	int const iExclDecay = GC.getDefineINT(CvGlobals::CITY_RADIUS_DECAY);
 	// advc.099:
 	static int const iBaseDecayPerMill = GC.getDefineINT("TILE_CULTURE_DECAY_PER_MILL");
-	bool abInRadius[MAX_CIV_PLAYERS] = {false};
+	bool abInRadius[MAX_PLAYERS] = {false}; // openciv4: was MAX_CIV_PLAYERS, and the loop below reads the Barbarians' place too
 	bool bInAnyRadius = false;
 	int iMaxRadiusCulture = 0;
 	int iMinDist = 10;
