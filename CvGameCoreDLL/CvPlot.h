@@ -510,7 +510,7 @@ public:
 	} // </advc>
 	void setImprovementType(ImprovementTypes eNewValue,												// Exposed to Python
 			bool bUpdateInFoW = false); // advc.055
-	RouteTypes getRouteType() const																	// Exposed to Python
+	DllExport RouteTypes getRouteType() const																	// Exposed to Python
 	{
 		return (RouteTypes)m_eRouteType;
 	}
@@ -744,7 +744,7 @@ public:
 	void changeInvisibleVisibilityCount(TeamTypes eTeam,											// Exposed to Python
 			InvisibleTypes eInvisible, int iChange);
 
-	int getNumUnits() const { return m_units.getLength(); }											// Exposed to Python
+	DllExport int getNumUnits() const { return m_units.getLength(); }											// Exposed to Python
 	void addUnit(CvUnit const& kUnit, bool bUpdate = true);
 	void removeUnit(CvUnit* pUnit, bool bUpdate = true);
 	DllExport CLLNode<IDInfo>* headUnitNode() const

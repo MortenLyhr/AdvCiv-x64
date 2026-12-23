@@ -588,11 +588,11 @@ public:
 	{
 		return GC.getInitCore().getEra();
 	}
-	CalendarTypes getCalendar() const																	// Exposed to Python
+	DllExport CalendarTypes getCalendar() const																	// Exposed to Python
 	{
 		return GC.getInitCore().getCalendar();
 	}
-	GameSpeedTypes getGameSpeedType() const																// Exposed to Python
+	DllExport GameSpeedTypes getGameSpeedType() const																// Exposed to Python
 	{
 		return GC.getInitCore().getGameSpeed();
 	}

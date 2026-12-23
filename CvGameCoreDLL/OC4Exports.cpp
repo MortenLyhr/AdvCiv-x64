@@ -190,34 +190,9 @@ OC4_SDK(CLLNode<TradeData>*, OC4_CvDeal_nextSecondTradesNodeC, "ZNK6CvDeal20next
 	return p->nextSecondTradesNodeExternal(pNode);
 }
 
-OC4_SDK(CalendarTypes, OC4_CvGame_getCalendarC, "ZNK6CvGame11getCalendarEv", (CvGame const* p))
-{
-	return p->getCalendar();
-}
-
-OC4_SDK(GameSpeedTypes, OC4_CvGame_getGameSpeedTypeC, "ZNK6CvGame16getGameSpeedTypeEv", (CvGame const* p))
-{
-	return p->getGameSpeedType();
-}
-
-OC4_SDK(int, OC4_CvPlot_getNumUnitsC, "ZNK6CvPlot11getNumUnitsEv", (CvPlot const* p))
-{
-	return p->getNumUnits();
-}
-
-OC4_SDK(RouteTypes, OC4_CvPlot_getRouteTypeC, "ZNK6CvPlot12getRouteTypeEv", (CvPlot const* p))
-{
-	return p->getRouteType();
-}
-
 OC4_SDK(bool, OC4_CvTeam_isAtWarC, "ZNK6CvTeam7isAtWarE9TeamTypes", (CvTeam const* p, TeamTypes eIndex))
 {
 	return p->isAtWarExternal(eIndex);
-}
-
-OC4_SDK(int, OC4_CvUnit_currHitPointsC, "ZNK6CvUnit13currHitPointsEv", (CvUnit const* p))
-{
-	return p->currHitPoints();
 }
 
 OC4_SDK(bool, OC4_CvUnit_isPromotionReadyC, "ZNK6CvUnit16isPromotionReadyEv", (CvUnit const* p))
@@ -228,21 +203,6 @@ OC4_SDK(bool, OC4_CvUnit_isPromotionReadyC, "ZNK6CvUnit16isPromotionReadyEv", (C
 OC4_SDK(PlayerColorTypes, OC4_CvPlayer_getPlayerColorC, "ZNK8CvPlayer14getPlayerColorEv", (CvPlayer const* p))
 {
 	return p->getPlayerColorExternal();
-}
-
-OC4_SDK(CvPlot*, OC4_CvPlayer_getStartingPlotC, "ZNK8CvPlayer15getStartingPlotEv", (CvPlayer const* p))
-{
-	return p->getStartingPlot();
-}
-
-OC4_SDK(int, OC4_CvPlayer_getTotalPopulationC, "ZNK8CvPlayer18getTotalPopulationEv", (CvPlayer const* p))
-{
-	return p->getTotalPopulation();
-}
-
-OC4_SDK(CvUnit*, OC4_CvPlayer_getUnitC, "ZNK8CvPlayer7getUnitEi", (CvPlayer const* p, int iID))
-{
-	return p->getUnit(iID);
 }
 
 OC4_SDK(int, OC4_CvGlobals_getDefineINTC, "ZNK9CvGlobals12getDefineINTEPKc", (CvGlobals const* p, char const* szName))

@@ -439,14 +439,14 @@ public:
 	int specialistCommerce(SpecialistTypes eSpecialist, CommerceTypes eCommerce) const;								// Exposed to Python
 
 	// advc.027: Inline (called frequently by StartingPositionIteration)
-	CvPlot* getStartingPlot() const { return m_pStartingPlot; }														// Exposed to Python
+	DllExport CvPlot* getStartingPlot() const { return m_pStartingPlot; }														// Exposed to Python
 	// advc: No update by default. Non-Python calls should never have to use that param.
 	void setStartingPlot(CvPlot* pNewValue, bool bUpdateStartDist = false);											// Exposed to Python
 	// <advc.027>
 	void setRandomWBStart(bool b) { m_bRandomWBStart = b; } // (exposed to Python as forceRandomWBStart)
 	bool isRandomWBStart() const { return m_bRandomWBStart; } // </advc.027>
 
-	int getTotalPopulation() const { return m_iTotalPopulation; }													// Exposed to Python
+	DllExport int getTotalPopulation() const { return m_iTotalPopulation; }													// Exposed to Python
 	int getAveragePopulation() const;																				// Exposed to Python
 	void changeTotalPopulation(int iChange);
 	int getRealPopulation() const;																					// Exposed to Python
@@ -1264,7 +1264,7 @@ public:
 	{
 		return m_units.getCount();
 	}
-	CvUnit* getUnit(int iID) const																					// Exposed to Python
+	DllExport CvUnit* getUnit(int iID) const																					// Exposed to Python
 	{
 		return m_units.getAt(iID);
 	}

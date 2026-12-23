@@ -425,7 +425,7 @@ public:
 	{
 		return GC.getMAX_HIT_POINTS();
 	}
-	int currHitPoints() const																				// Exposed to Python
+	DllExport int currHitPoints() const																				// Exposed to Python
 	{
 		return (maxHitPoints() - getDamage());
 	}
