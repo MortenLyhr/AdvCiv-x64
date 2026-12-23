@@ -415,6 +415,7 @@ void CyInfoPythonInterface3()
 
 		.def("getSoundtracks", &CvEraInfo::getSoundtracks, "int (int i) -")
 		.def("getCitySoundscapeScriptId", &CvEraInfo::getCitySoundscapeScriptId, "int (int i) -")
+		.def("getCitySoundscapeSciptId", &CvEraInfo::getCitySoundscapeScriptId, "int (int i) -") // OC4: the SDK's spelling, which the engine asks for
 		;
 
 	python::class_<CvColorInfo, python::bases<CvInfoBase> >("CvColorInfo")
