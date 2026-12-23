@@ -924,7 +924,8 @@ int CvGlobals::getUSE_FINISH_TEXT_CALLBACK()
 void CvGlobals::setDLLIFace(CvDLLUtilityIFaceBase* pDll)
 {
 	// <advc.106i>
-	if (pDll != m_pDLL && pDll != NULL)
+	// openciv4: at exit the engine hands over an interface that only frees memory; it has no mod name
+	if (pDll != m_pDLL && pDll != NULL && pDll->getExternalModName(true) != NULL)
 	{
 		m_modName.update(
 				pDll->getExternalModName(true),

@@ -104,18 +104,25 @@ ART_INFO_DEFN(Interface);
 CvArtFileMgr& CvArtFileMgr::GetInstance()
 {
 	static CvArtFileMgr g_ArtFileMgr;
-	ART_INFO_INST(Asset);
-	ART_INFO_INST(Misc);
-	ART_INFO_INST(Unit);
-	ART_INFO_INST(Building);
-	ART_INFO_INST(Civilization);
-	ART_INFO_INST(Leaderhead);
-	ART_INFO_INST(Bonus);
-	ART_INFO_INST(Improvement);
-	ART_INFO_INST(Terrain);
-	ART_INFO_INST(Feature);
-	ART_INFO_INST(Movie);
-	ART_INFO_INST(Interface);
+	/*	openciv4: The items' constructors call this function again. Nowadays a static
+		that is asked for while it is being made is an error, so the inner calls skip them. */
+	static bool bItemsMade = false;
+	if (!bItemsMade)
+	{
+		bItemsMade = true;
+		ART_INFO_INST(Asset);
+		ART_INFO_INST(Misc);
+		ART_INFO_INST(Unit);
+		ART_INFO_INST(Building);
+		ART_INFO_INST(Civilization);
+		ART_INFO_INST(Leaderhead);
+		ART_INFO_INST(Bonus);
+		ART_INFO_INST(Improvement);
+		ART_INFO_INST(Terrain);
+		ART_INFO_INST(Feature);
+		ART_INFO_INST(Movie);
+		ART_INFO_INST(Interface);
+	}
 	return g_ArtFileMgr;
 }
 
