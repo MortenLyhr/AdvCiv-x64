@@ -86,4 +86,56 @@ inline int MulDiv(int iNumber, int iNumerator, int iDenominator)
 }
 #endif
 
+/*	std::priority_queue: which of two equal elements comes out first is up to the
+	library, and StartingPositionIteration's distances depend on it (other starting
+	places on Windows than on a Mac). This one orders them as Microsoft's does (its
+	public source, github.com/microsoft/STL, <algorithm>: _Push_heap_by_index,
+	_Pop_heap_hole_by_index), on every system. */
+template<typename T>
+class OC4_priority_queue
+{
+	std::vector<T> m_a;
+	void up(size_t iHole, T const& kVal)
+	{
+		while (iHole > 0 && m_a[(iHole - 1) / 2] < kVal)
+		{
+			m_a[iHole] = m_a[(iHole - 1) / 2];
+			iHole = (iHole - 1) / 2;
+		}
+		m_a[iHole] = kVal;
+	}
+public:
+	bool empty() const { return m_a.empty(); }
+	T const& top() const { return m_a[0]; }
+	void push(T const& kNew)
+	{
+		T const kVal(kNew);
+		m_a.push_back(kVal);
+		up(m_a.size() - 1, kVal);
+	}
+	void pop()
+	{
+		T const kVal(m_a.back());
+		m_a.pop_back();
+		size_t const iSize = m_a.size();
+		if (iSize == 0)
+			return;
+		size_t iHole = 0;
+		while (2 * iHole + 2 < iSize) // both children: the right one unless it is less
+		{
+			size_t iChild = 2 * iHole + 2;
+			if (m_a[iChild] < m_a[iChild - 1])
+				iChild--;
+			m_a[iHole] = m_a[iChild];
+			iHole = iChild;
+		}
+		if (2 * iHole + 2 == iSize) // a left child only
+		{
+			m_a[iHole] = m_a[iSize - 1];
+			iHole = iSize - 1;
+		}
+		up(iHole, kVal);
+	}
+};
+
 #endif

@@ -702,7 +702,7 @@ void StartingPositionIteration::DistanceTable::computeDistances(CvPlot const& kS
 {
 	bool const bSourceCoastal = kSource.isCoastalLand(-1);
 	// Plain old Dijkstra's algorithm
-	std::priority_queue<Node> q;
+	OC4_priority_queue<Node> q; // openciv4: was std::priority_queue; see OC4Compat.h
 	q.push(Node(kSource, 0));
 	/*	Keep track of visited nodes in order to save time. Can't use m_distances
 		for this b/c it only contains destinations; may have to visit all plots. */
