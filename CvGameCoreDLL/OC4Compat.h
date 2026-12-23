@@ -8,6 +8,7 @@
 #include <climits>
 #include <limits>
 #include <vector>
+#include <type_traits>
 #include <boost/static_assert.hpp>
 #include <boost/shared_ptr.hpp>
 
@@ -86,6 +87,9 @@ inline int MulDiv(int iNumber, int iNumerator, int iDenominator)
 	return (int)lResult;
 }
 #endif
+
+// Picks an overload by a value
+template<auto v> using OC4_tag = std::integral_constant<decltype(v), v>;
 
 /*	std::priority_queue: which of two equal elements comes out first is up to the
 	library, and StartingPositionIteration's distances depend on it (other starting

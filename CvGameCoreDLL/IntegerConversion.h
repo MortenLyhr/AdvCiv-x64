@@ -56,18 +56,21 @@ public:
 	}
 private:
 	template<bool bCHECK_LIMITS, bool bPOINTER>
-	static ToType _safe(FromType f)
+	static ToType _safe(FromType f) // openciv4: overloads, as in EnumMap.h
+	{
+		return _safe(OC4_tag<bCHECK_LIMITS>(), OC4_tag<bPOINTER>(), f);
+	}
+	template<class Any>
+	static ToType _safe(Any, OC4_tag<true>, FromType f)
 	{
 		return reinterpret_cast<ToType>(f);
 	}
-	template<>
-	static ToType _safe<false,false>(FromType f)
+	static ToType _safe(OC4_tag<false>, OC4_tag<false>, FromType f)
 	{
 		return static_cast<ToType>(f);
 	}
 
-	template<>
-	static ToType _safe<true,false>(FromType f)
+	static ToType _safe(OC4_tag<true>, OC4_tag<false>, FromType f)
 	{
 		// Handle potentially unsafe integer casts ...
 		if (!integer_limits<T>::is_signed)

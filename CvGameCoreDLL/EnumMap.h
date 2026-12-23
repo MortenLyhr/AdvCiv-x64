@@ -406,11 +406,10 @@ protected:
 
 	template<Operation eOP>
 	void changeValueUnsafe(E eKey, V vOperand)
-	{
-		BOOST_STATIC_ASSERT(false); // eOP not supported
+	{	// openciv4: overloads, not specializations in the class: clang 18 mixes up the bodies of those
+		changeValueUnsafe(OC4_tag<eOP>(), eKey, vOperand);
 	}
-	template<>
-	void changeValueUnsafe<OP_ASSIGN>(E eKey, V vValue)
+	void changeValueUnsafe(OC4_tag<OP_ASSIGN>, E eKey, V vValue)
 	{
 		CompactV cvNewVal = compactValue(vValue);
 		CompactV& cvVal = derived().template lookup<OP_ASSIGN>(eKey, cvNewVal);
@@ -419,8 +418,7 @@ protected:
 		derived().template assignVal<CompactV,V>(cvVal, vValue, eKey);
 		derived().processValueChange(cvOldVal, cvNewVal);
 	}
-	template<>
-	void changeValueUnsafe<OP_ADD>(E eKey, V vAddend)
+	void changeValueUnsafe(OC4_tag<OP_ADD>, E eKey, V vAddend)
 	{
 		BOOST_STATIC_ASSERT(bARITHMETIC);
 		CompactV cvAddend = compactValue(vAddend);
@@ -432,8 +430,7 @@ protected:
 	#endif
 		derived().template changeValueCompact<OP_ADD>(eKey, cvAddend);
 	}
-	template<>
-	void changeValueUnsafe<OP_MULT>(E eKey, V vMultiplier)
+	void changeValueUnsafe(OC4_tag<OP_MULT>, E eKey, V vMultiplier)
 	{
 		BOOST_STATIC_ASSERT(bARITHMETIC);
 		CompactV cvMultiplier = compactValue(vMultiplier);
@@ -445,14 +442,12 @@ protected:
 	#endif
 		derived().template changeValueCompact<OP_MULT>(eKey, cvMultiplier);
 	}
-	template<>
-	void changeValueUnsafe<OP_DIV>(E eKey, V vDivisor)
+	void changeValueUnsafe(OC4_tag<OP_DIV>, E eKey, V vDivisor)
 	{
 		BOOST_STATIC_ASSERT(bARITHMETIC);
 		derived().template changeValueCompact<OP_DIV>(eKey, compactValue(vDivisor));
 	}
-	template<>
-	void changeValueUnsafe<OP_TOGGLE>(E eKey, V vDummy)
+	void changeValueUnsafe(OC4_tag<OP_TOGGLE>, E eKey, V vDummy)
 	{
 		BOOST_STATIC_ASSERT((is_same_type<V,bool>::value));
 		if (is_same_type<CompactV,bool>::value)
@@ -481,25 +476,21 @@ protected:
 		derived().processValueChange(cvOldVal, val);
 	}
 	template<Operation eOP>
-	void applyOp(CompactV&, CompactV) { BOOST_STATIC_ASSERT(false); }
-	template<>
-	void applyOp<OP_ADD>(CompactV& cvValue, CompactV cvAddend)
+	void applyOp(CompactV& cvValue, CompactV cvOperand) { applyOp(OC4_tag<eOP>(), cvValue, cvOperand); }
+	void applyOp(OC4_tag<OP_ADD>, CompactV& cvValue, CompactV cvAddend)
 	{
 		// Cast b/c CompactV might be an enum type, or e.g. short getting promoted to int.
 		cvValue = static_cast<CompactV>(cvValue + cvAddend);
 	}
-	template<>
-	void applyOp<OP_MULT>(CompactV& cvValue, CompactV cvMultiplier)
+	void applyOp(OC4_tag<OP_MULT>, CompactV& cvValue, CompactV cvMultiplier)
 	{
 		cvValue = static_cast<CompactV>(cvValue * cvMultiplier);
 	}
-	template<>
-	void applyOp<OP_DIV>(CompactV& cvValue, CompactV cvDivisor)
+	void applyOp(OC4_tag<OP_DIV>, CompactV& cvValue, CompactV cvDivisor)
 	{
 		cvValue = static_cast<CompactV>(cvValue / cvDivisor);
 	}
-	template<>
-	void applyOp<OP_TOGGLE>(CompactV& cvValue, CompactV cvDummy)
+	void applyOp(OC4_tag<OP_TOGGLE>, CompactV& cvValue, CompactV cvDummy)
 	{
 		cvValue = !cvValue;
 	}
@@ -507,27 +498,28 @@ protected:
 		result in the default value? To help derived classes avoid unnecessary
 		memory allocation when implementing lookup. */
 	template<Operation eOP>
-	bool isNeutralToDefaultVal(CompactV)
+	bool isNeutralToDefaultVal(CompactV cvOperand)
+	{
+		return isNeutralToDefaultVal(OC4_tag<eOP>(), cvOperand);
+	}
+	template<class Other>
+	bool isNeutralToDefaultVal(Other, CompactV)
 	{
 		return false;
 	}
-	template<>
-	bool isNeutralToDefaultVal<OP_ASSIGN>(CompactV cvOperand)
+	bool isNeutralToDefaultVal(OC4_tag<OP_ASSIGN>, CompactV cvOperand)
 	{
 		return (cvOperand == cvDEFAULT);
 	}
-	template<>
-	bool isNeutralToDefaultVal<OP_ADD>(CompactV cvOperand)
+	bool isNeutralToDefaultVal(OC4_tag<OP_ADD>, CompactV cvOperand)
 	{
 		return (cvOperand == 0);
 	}
-	template<>
-	bool isNeutralToDefaultVal<OP_MULT>(CompactV cvOperand)
+	bool isNeutralToDefaultVal(OC4_tag<OP_MULT>, CompactV cvOperand)
 	{
 		return (cvDEFAULT == 0 || cvOperand == static_cast<CompactV>(1));
 	}
-	template<>
-	bool isNeutralToDefaultVal<OP_DIV>(CompactV cvOperand)
+	bool isNeutralToDefaultVal(OC4_tag<OP_DIV>, CompactV cvOperand)
 	{
 		return isNeutralToDefaultVal<OP_MULT>(cvOperand);
 	}
@@ -571,16 +563,14 @@ protected:
 	template<class ToType, class FromType>
 	static ToType _compact(FromType fValue)
 	{
+		if constexpr (is_same_type<ToType,BitBlock>::value && is_same_type<FromType,bool>::value)
+			return (fValue ? integer_limits<BitBlock>::max : 0); // Bit block of all ones or all zeros
+		else
 	#ifdef ENUM_MAP_EXTRA_ASSERTS
 		return safeCast<ToType>(fValue);
 	#else
 		return (ToType)fValue;
 	#endif
-	}
-	template<>
-	static BitBlock _compact<BitBlock,bool>(bool bValue)
-	{	// Bit block of all ones or all zeros
-		return (bValue ? integer_limits<BitBlock>::max : 0);
 	}
 	// (Can't overload these two b/c CompactE and CompactV can coincide)
 	static E uncompactKey(CompactE ceKey)
@@ -594,33 +584,22 @@ protected:
 	template<class ToType, class FromType>
 	static ToType _uncompactValue(FromType fValue)
 	{
+		BOOST_STATIC_ASSERT((!is_same_type<ToType,bool>::value || !is_same_type<FromType,BitBlock>::value));
 		return (ToType)fValue;
-	}
-	template<>
-	static bool _uncompactValue<bool,BitBlock>(BitBlock uiBlock)
-	{
-		BOOST_STATIC_ASSERT(false);
-		return false;
 	}
 	template<class ToType, class FromType>
 	static ToType uncompactValue(FromType fValue, E eKey)
 	{
-		return uncompactValue(fValue);
-	}
-	template<>
-	static bool uncompactValue<bool,BitBlock>(BitBlock block, E eKey)
-	{
-		return BitUtil::GetBit(block, eKey % BITSIZE(BitBlock));
+		if constexpr (is_same_type<ToType,bool>::value && is_same_type<FromType,BitBlock>::value)
+			return BitUtil::GetBit(fValue, eKey % BITSIZE(BitBlock));
+		else return uncompactValue(fValue);
 	}
 	template<class ToType, class FromType>
 	static void assignVal(ToType& to, FromType fValue, E eKey)
 	{
-		to = compactValue(fValue);
-	}
-	template<>
-	static void assignVal<BitBlock,bool>(BitBlock& block, bool bValue, E eKey)
-	{
-		BitUtil::SetBit(block, eKey % BITSIZE(BitBlock), bValue);
+		if constexpr (is_same_type<ToType,BitBlock>::value && is_same_type<FromType,bool>::value)
+			BitUtil::SetBit(to, eKey % BITSIZE(BitBlock), fValue);
+		else to = compactValue(fValue);
 	}
 	template<typename ToType, typename FromType>
 	static ToType safeCast(FromType fVal)
@@ -956,9 +935,8 @@ protected:
 		return _getCompact<!bEND_MARKER>(ceKey);
 	}
 	template<bool bCHECK_SIZE>
-	CompactV _getCompact(CompactE) const;
-	template<>
-	CompactV _getCompact<true>(CompactE ceKey) const
+	CompactV _getCompact(CompactE ceKey) const { return _getCompact(OC4_tag<bCHECK_SIZE>(), ceKey); }
+	CompactV _getCompact(OC4_tag<true>, CompactE ceKey) const
 	{
 		/*	Typically, we'll only have a couple of pairs, or none.
 			Not worth doing divisions and extra comparisons for interpolation. */
@@ -972,8 +950,7 @@ protected:
 		}
 		return cvDEFAULT;
 	}
-	template<>
-	CompactV _getCompact<false>(CompactE ceKey) const
+	CompactV _getCompact(OC4_tag<false>, CompactE ceKey) const
 	{
 		CompactE ceLoopKey;
 		for (int i = 0; (ceLoopKey = m_aKeys[i]) <= ceKey; i++)
@@ -1009,10 +986,7 @@ protected:
 	}
 	/*	The T=V version exists only for the sake of bit arrays (bBIT_BLOCKS)
 		-- which this class doesn't use. We always use CompactV=bool when V=bool. */
-	template<class T>
-	void processValueChange(T, T) { BOOST_STATIC_ASSERT(false); }
-	template<>
-	void processValueChange<CompactV>(CompactV cvOld, CompactV cvNew)
+	void processValueChange(CompactV cvOld, CompactV cvNew)
 	{
 		if (cvNew != cvDEFAULT)
 			m_iNonDefault++;
@@ -1566,41 +1540,31 @@ protected:
 		_fill<bSTATIC_MEMORY>(compactValue(vValue));
 	}
 	template<bool bSTATIC>
-	void _fill(CompactV);
-	template<>
-	void _fill<false>(CompactV cvValue)
+	void _fill(CompactV cvValue) { _fill(OC4_tag<bSTATIC>(), cvValue); }
+	void _fill(OC4_tag<false>, CompactV cvValue)
 	{
 		std::fill_n(values(), arraySize(), cvValue);
 	}
-	template<>
-	void _fill<true>(CompactV cvValue)
+	void _fill(OC4_tag<true>, CompactV cvValue)
 	{	// This loop should get optimized away
 		for (int i = 0; i < iSTATIC_ARRAY_SIZE; i++)
 			values()[i] = cvValue;
 	}
 	template<bool bSTATIC>
-	static void _memcpy(CompactV*, CompactV const*);
-	template<>
-	static void _memcpy<false>(CompactV* pDest, CompactV const* pSource)
+	static void _memcpy(CompactV* pDest, CompactV const* pSource) { _memcpy(OC4_tag<bSTATIC>(), pDest, pSource); }
+	static void _memcpy(OC4_tag<false>, CompactV* pDest, CompactV const* pSource)
 	{
 		std::memcpy(pDest, pSource, arraySize() * sizeof(CompactV));
 	}
-	template<>
-	static void _memcpy<true>(CompactV* pDest, CompactV const* pSource)
+	static void _memcpy(OC4_tag<true>, CompactV* pDest, CompactV const* pSource)
 	{	// This loop should get optimized away
 		for (int i = 0; i < iSTATIC_ARRAY_SIZE; i++)
 			pDest[i] = pSource[i];
 	}
 	template<bool bVALID>
-	V& subscript(E);
-	template<>
-	V& subscript<false>(E)
-	{	// No V instances exist in this map, only CompactV.
-		BOOST_STATIC_ASSERT(false);
-		return vDummy();
-	}
-	template<>
-	V& subscript<true>(E eKey) // When V and CompactV coincide
+	V& subscript(E eKey) { return subscript(OC4_tag<bVALID>(), eKey); }
+	// (none for false: no V instances exist in this map, only CompactV)
+	V& subscript(OC4_tag<true>, E eKey) // When V and CompactV coincide
 	{
 		return derived().template lookupUnsafe<OP_UNKNOWN>(eKey, 0);
 	}

@@ -697,17 +697,15 @@ private:
 	/*	Specialize b/c the sign inversion code wouldn't compile for
 		unsigned IntType. */
 	template<bool bSigned>
-	ScaledNum _pow(ScaledNum rExp) const;
-	template<>
-	ScaledNum _pow<true>(ScaledNum rExp) const
+	ScaledNum _pow(ScaledNum rExp) const { return _pow(OC4_tag<bSigned>(), rExp); } // openciv4: overloads, as in EnumMap.h
+	ScaledNum _pow(OC4_tag<true>, ScaledNum rExp) const
 	{
 		FAssert(!isNegative());
 		if (rExp.isNegative())
 			return 1 / powNonNegative(-rExp);
 		return powNonNegative(rExp);
 	}
-	template<>
-	ScaledNum _pow<false>(ScaledNum rExp) const
+	ScaledNum _pow(OC4_tag<false>, ScaledNum rExp) const
 	{
 		return powNonNegative(rExp);
 	}
@@ -824,14 +822,12 @@ private:
 
 	// Use specialization so that the non-branching (unsigned) version can be inlined
 	template<bool bSigned>
-	ScaledNum _abs() const;
-	template<>
-	ScaledNum _abs<false>() const
+	ScaledNum _abs() const { return _abs(OC4_tag<bSigned>()); }
+	ScaledNum _abs(OC4_tag<false>) const
 	{
 		return *this;
 	}
-	template<>
-	ScaledNum _abs<true>() const
+	ScaledNum _abs(OC4_tag<true>) const
 	{
 		return (isNegative() ? -(*this) : *this);
 	}
