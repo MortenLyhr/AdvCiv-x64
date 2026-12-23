@@ -10602,6 +10602,8 @@ void CvPlayer::updateGroupCycle(CvSelectionGroup const& kGroup)
 		if (&kNextGroup == &kGroup)
 			pSelectionGroupNode = deleteGroupCycleNode(pSelectionGroupNode);
 		else if (kNextGroup.isCycleGroup() && //kNextGroup.canAllMove()
+			// openciv4: a unit made on a goody hut has no plot yet when the hut's unit gets here
+			kNextGroup.plot() != NULL &&
 			kNextGroup.canAnyMove()) // advc.153
 		{
 			//int iCost = pPreviousGroup->groupCycleDistance(pGroup) + pGroup->groupCycleDistance(pNextGroup) - pPreviousGroup->groupCycleDistance(pNextGroup);
