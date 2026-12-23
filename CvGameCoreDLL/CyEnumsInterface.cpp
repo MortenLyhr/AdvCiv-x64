@@ -2,7 +2,7 @@
 #include "CvEnums.h"
 
 // advc.make: PCH now includes enum.hpp (before CvGameCoreDLLDefNew.h)
-/*#include "CvGameCoreDLLUnDefNew.h"
+/*#include "CvGameCoreDLLUndefNew.h"
 # include <boost/python/enum.hpp>
 #include "CvGameCoreDLLDefNew.h"*/
 
