@@ -2034,6 +2034,18 @@ void CvInitCore::read(FDataStreamBase* pStream)
 			kLoopPlayer.updateTeamType();
 		}
 	}
+	/*	openciv4: The engine reads the save into the game's own CvInitCore too, not only
+		into the "loaded" one, so the data that setCiv and setTeam cache is missing. */
+	if (this == &GC.getInitCore() && CvPlayer::areStaticsInitialized())
+	{
+		for (int i = 0; i < MAX_PLAYERS; i++)
+		{
+			PlayerTypes const ePlayer = static_cast<PlayerTypes>(i);
+			GET_PLAYER(ePlayer).setCivilization(getCiv(ePlayer));
+			GET_PLAYER(ePlayer).updateTeamType();
+		}
+		updateActiveTeam();
+	}
 }
 
 
