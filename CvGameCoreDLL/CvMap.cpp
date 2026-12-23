@@ -1308,7 +1308,7 @@ void CvMap::read(FDataStreamBase* pStream)
 	// <advc.106n>
 	if (uiFlag > 0)
 	{
-		size_t iPixels;
+		unsigned int iPixels; // openciv4: was size_t; 4 bytes in the save
 		pStream->Read(&iPixels);
 		m_replayTexture.reserve(iPixels);
 		for (size_t i = 0; i < iPixels; i++)

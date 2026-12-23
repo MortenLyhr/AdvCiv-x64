@@ -41,7 +41,7 @@ void PlayerHistory::read(FDataStreamBase* pStream, PlayerTypes eOwner, bool bLeg
 	FAssert(size() == 0);
 	if (bLegacy)
 	{
-		size_t iSize;
+		unsigned int iSize; // openciv4: was size_t; 4 bytes in the save
 		pStream->Read(&iSize);
 		// Temporarily disable moving average
 		int iMovingAvgSamples = m_iMovingAvgSamples;

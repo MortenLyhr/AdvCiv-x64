@@ -28,7 +28,7 @@ void AIStrengthMemoryMap::read(FDataStreamBase* pStream, uint uiFlag, TeamTypes 
 	m_eTeam = eTeam;
 	if (uiFlag >= 4)
 	{
-		size_t iSize;
+		unsigned int iSize; // openciv4: was size_t; 4 bytes in the save
 		pStream->Read(&iSize);
 		if (iSize > 0)
 		{
@@ -82,7 +82,7 @@ void AIStrengthMemoryMap::write(FDataStreamBase* pStream) const
 		pStream->Write(m_aiMap.size(), &m_aiMap[0]);*/
 	// Using PlotStrengthMap (and discarding zeros):
 #ifndef ENABLE_REPRO_TEST
-	size_t uiSize = 0;
+	unsigned int uiSize = 0; // openciv4: was size_t; 4 bytes in the save
 	for (PlotStrengthMap::const_iterator it = m_map.begin(); it != m_map.end(); ++it)
 	{
 		if (it->second != 0)

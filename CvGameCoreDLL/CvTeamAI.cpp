@@ -5102,7 +5102,7 @@ void CvTeamAI::read(FDataStreamBase* pStream)
 	// <advc.650>
 	if (uiFlag >= 5)
 	{
-		size_t iSize;
+		unsigned int iSize; // openciv4: was size_t; 4 bytes in the save
 		pStream->Read(&iSize);
 		m_aeNukeExplosions.resize(iSize);
 		if (iSize > 0)

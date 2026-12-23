@@ -11522,7 +11522,7 @@ void CvCity::read(FDataStreamBase* pStream)
 	else
 	{
 		// (advc: BtS had actually read int but written size_t)
-		size_t uiSize;
+		unsigned int uiSize; // openciv4: was size_t; 4 bytes in the save
 		pStream->Read(&uiSize);
 		for (size_t i = 0; i < uiSize; i++)
 		{
@@ -11547,8 +11547,8 @@ void CvCity::read(FDataStreamBase* pStream)
 					static_cast<CommerceTypes>(iCommerce),
 					iChange);
 		}
-		m_aeiBuildingHappyChange.readPair<size_t,int,int>(pStream);
-		m_aeiBuildingHealthChange.readPair<size_t,int,int>(pStream);
+		m_aeiBuildingHappyChange.readPair<unsigned int,int,int>(pStream);
+		m_aeiBuildingHealthChange.readPair<unsigned int,int,int>(pStream);
 	}
 	// <advc.912d>
 	if(uiFlag >= 4)
