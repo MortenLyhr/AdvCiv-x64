@@ -24,7 +24,7 @@ void CvDLLLogger::logRandomNumber(const TCHAR* szMsg, unsigned short usNum,
 	if (szMsg == NULL)
 		return;
 	int const iTurnSlice = GC.getGame().getTurnSlice();
-	if (iTurnSlice <= 0)
+	if (iTurnSlice < 0) // openciv4: was <= 0; the map's and the start's numbers too, to compare systems
 		return;
 	TCHAR szOut[1024];
 	// <advc.007>

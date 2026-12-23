@@ -36,7 +36,7 @@ private:
 	}
 	bool isEnabledRand() const
 	{
-		return m_bRandEnabled;
+		return m_bRandEnabled || GC.isRandLogging(); /* openciv4: --rand-log sets it after this is made */
 	}
 };
 
