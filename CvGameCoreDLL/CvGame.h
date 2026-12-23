@@ -779,6 +779,7 @@ public:
 		return m_deals.getAt(iID);
 	}
 
+	void normalizeStartingPlotsExternal() { normalizeStartingPlots(); }	// openciv4: for OC4Exports.cpp
 	CvDeal* addDeal();
 	void deleteDeal(int iID);
 	// iteration (advc: const)

@@ -301,7 +301,7 @@ public:
 	void makeHasSeen(TeamTypes eOther) { m_abHasSeen.set(eOther, true); }; // K-Mod
 	// <advc.134a>
 	bool isAtWarExternal(TeamTypes eIndex) const; // Exported through .def file
-	bool isAtWar(TeamTypes eIndex) const																	// Exposed to Python
+	OC4_ALWAYS_INLINE bool isAtWar(TeamTypes eIndex) const																	// Exposed to Python
 	{
 		return m_abAtWar.get(eIndex);
 	} // </advc.134a>

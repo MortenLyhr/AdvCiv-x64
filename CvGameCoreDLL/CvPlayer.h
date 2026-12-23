@@ -914,7 +914,7 @@ public:
 	void setTeam(TeamTypes eTeam);
 	void updateTeamType();
 
-	PlayerColorTypes getPlayerColor() const { return GC.getInitCore().getColor(getID()); }							// Exposed to Python
+	OC4_ALWAYS_INLINE PlayerColorTypes getPlayerColor() const { return GC.getInitCore().getColor(getID()); }							// Exposed to Python
 	PlayerColorTypes getPlayerColorExternal() const; // advc.058 (exported through .def file)
 	PlayerColorTypes getKnownPlayerColor(TeamTypes eObserver = NO_TEAM) const; // advc.058
 	DllExport int getPlayerTextColorR() const;																		// Exposed to Python

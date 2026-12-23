@@ -48,6 +48,14 @@ void OC4_partial_sort(It first, It, It last, Less less)
 	std::stable_sort(first, last, less);
 }
 
+/*	For an inline function whose SDK name goes to an ...External function with other
+	behaviour (OC4Exports.cpp): never emitted, so that the names cannot meet. */
+#ifdef _WIN32
+	#define OC4_ALWAYS_INLINE
+#else
+	#define OC4_ALWAYS_INLINE __attribute__((always_inline))
+#endif
+
 #ifndef ARRAYSIZE
 	#define ARRAYSIZE(a) (sizeof(a) / sizeof((a)[0]))
 #endif

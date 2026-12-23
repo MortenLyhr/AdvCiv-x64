@@ -856,7 +856,7 @@ public:
 	void setMadeInterception(bool bNewValue);																// Exposed to Python
 
 	bool isPromotionReadyExternal() const; // advc.002e: exported through .def file
-	bool isPromotionReady() const { return m_bPromotionReady; }												// Exposed to Python
+	OC4_ALWAYS_INLINE bool isPromotionReady() const { return m_bPromotionReady; }												// Exposed to Python
 	void setPromotionReady(bool bNewValue);																	// Exposed to Python
 	void testPromotionReady();
 
