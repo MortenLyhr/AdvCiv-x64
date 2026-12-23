@@ -18,6 +18,7 @@ class UWAICache;
 class WarUtilityAspect
 {
 public:
+	virtual ~WarUtilityAspect() {} // openciv4: deleted through pointers to this class
 	/*	Returns the computed utility (same as calling the utility accessor
 		afterwards). Sets some protected data members that derived classes should
 		find useful; concrete derived classes should override evaluate(void) instead. */

@@ -32,7 +32,7 @@ void CyInfoPythonInterface1()
 		.def("getScale", &CvScalableInfo::getScale, "float  ()")
 		;
 
-	python::class_<CvSpecialistInfo, boost::noncopyable, python::bases<CvInfoBase> >("CvSpecialistInfo")
+	python::class_<CvSpecialistInfo, python::bases<CvInfoBase> >("CvSpecialistInfo")
 		.def("getGreatPeopleUnitClass", &CvSpecialistInfo::getGreatPeopleUnitClass, "int ()")
 		.def("getGreatPeopleRateChange", &CvSpecialistInfo::getGreatPeopleRateChange, "int ()")
 		.def("getMissionType", &CvSpecialistInfo::getMissionType, "int ()")
@@ -47,7 +47,7 @@ void CyInfoPythonInterface1()
 		.def("getTexture", &CvSpecialistInfo::getTexture, "string ()")
 		;
 
-	python::class_<CvTechInfo, boost::noncopyable, python::bases<CvInfoBase> >("CvTechInfo")
+	python::class_<CvTechInfo, python::bases<CvInfoBase> >("CvTechInfo")
 		.def("getAdvisorType", &CvTechInfo::getAdvisorType, "int ()")
 		.def("getAIWeight", &CvTechInfo::getAIWeight, "int ()")
 		.def("getAITradeModifier", &CvTechInfo::getAITradeModifier, "int ()")
@@ -103,7 +103,7 @@ void CyInfoPythonInterface1()
 		.def("isTerrainTrade", &CvTechInfo::isTerrainTrade, "bool (int i)")
 		;
 
-	python::class_<CvPromotionInfo, boost::noncopyable, python::bases<CvInfoBase> >("CvPromotionInfo")
+	python::class_<CvPromotionInfo, python::bases<CvInfoBase> >("CvPromotionInfo")
 
 		.def("getPrereqPromotion", &CvPromotionInfo::getPrereqPromotion, "int ()")
 		.def("getPrereqOrPromotion1", &CvPromotionInfo::getPrereqOrPromotion1, "int ()")
@@ -168,7 +168,7 @@ void CyInfoPythonInterface1()
 		.def("getUnitCombat", &CvPromotionInfo::getUnitCombat, "bool (int i)")
 		;
 
-	python::class_<CvMissionInfo, boost::noncopyable, python::bases<CvInfoBase> >("CvMissionInfo")
+	python::class_<CvMissionInfo, python::bases<CvInfoBase> >("CvMissionInfo")
 		.def("getTime", &CvMissionInfo::getTime, "int ()")
 
 		.def("isSound", &CvMissionInfo::isSound, "bool ()")
@@ -197,7 +197,7 @@ void CyInfoPythonInterface1()
 		.def("getButton", &CvActionInfo::getButton, "string ()")
 		;
 
-	python::class_<CvUnitInfo, boost::noncopyable, python::bases<CvInfoBase, CvScalableInfo> >("CvUnitInfo")
+	python::class_<CvUnitInfo, python::bases<CvInfoBase, CvScalableInfo> >("CvUnitInfo")
 
 		.def("getAIWeight", &CvUnitInfo::getAIWeight, "int ()")
 		.def("getProductionCost", &CvUnitInfo::getProductionCost, "int ()")
@@ -367,7 +367,7 @@ void CyInfoPythonInterface1()
 		.def("getArtInfo", &CvUnitInfo::getArtInfo,  python::return_value_policy<python::reference_existing_object>(), "CvArtInfoUnit* (int i, bool bLate)")
 		;
 
-	python::class_<CvSpecialUnitInfo, boost::noncopyable, python::bases<CvInfoBase> >("CvSpecialUnitInfo")
+	python::class_<CvSpecialUnitInfo, python::bases<CvInfoBase> >("CvSpecialUnitInfo")
 		.def("isValid", &CvSpecialUnitInfo::isValid, "bool ()")
 		.def("isCityLoad", &CvSpecialUnitInfo::isCityLoad, "bool ()")
 
@@ -375,11 +375,11 @@ void CyInfoPythonInterface1()
 		.def("getProductionTraits", &CvSpecialUnitInfo::getProductionTraits, "int (int i)")
 		;
 
-	python::class_<CvCivicOptionInfo, boost::noncopyable, python::bases<CvInfoBase> >("CvCivicOptionInfo")
+	python::class_<CvCivicOptionInfo, python::bases<CvInfoBase> >("CvCivicOptionInfo")
 		.def("getTraitNoUpkeep", &CvCivicOptionInfo::getTraitNoUpkeep, "bool (int i)")
 		;
 
-	python::class_<CvCivicInfo, boost::noncopyable, python::bases<CvInfoBase> >("CvCivicInfo")
+	python::class_<CvCivicInfo, python::bases<CvInfoBase> >("CvCivicInfo")
 
 		.def("getCivicOptionType", &CvCivicInfo::getCivicOptionType, "int ()")
 		.def("getAnarchyLength", &CvCivicInfo::getAnarchyLength, "int ()")
@@ -452,7 +452,7 @@ void CyInfoPythonInterface1()
 		.def("getImprovementYieldChanges", &CvCivicInfo::getImprovementYieldChanges, "int (int i, int j)")
 		;
 
-	python::class_<CvUnitClassInfo, boost::noncopyable, python::bases<CvInfoBase> >("CvUnitClassInfo")
+	python::class_<CvUnitClassInfo, python::bases<CvInfoBase> >("CvUnitClassInfo")
 		.def("getMaxGlobalInstances", &CvUnitClassInfo::getMaxGlobalInstances, "int ()")
 		.def("getMaxTeamInstances", &CvUnitClassInfo::getMaxTeamInstances, "int ()")
 		.def("getMaxPlayerInstances", &CvUnitClassInfo::getMaxPlayerInstances, "int ()")
@@ -460,7 +460,7 @@ void CyInfoPythonInterface1()
 		.def("getDefaultUnitIndex", &CvUnitClassInfo::getDefaultUnit, "int ()")
 		;
 
-	python::class_<CvBuildingInfo, boost::noncopyable, python::bases<CvInfoBase, CvScalableInfo> >("CvBuildingInfo")
+	python::class_<CvBuildingInfo, python::bases<CvInfoBase, CvScalableInfo> >("CvBuildingInfo")
 
 		.def("getBuildingClassType", &CvBuildingInfo::getBuildingClassType, "int ()")
 		.def("getVictoryPrereq", &CvBuildingInfo::getVictoryPrereq, "int ()")
@@ -626,7 +626,7 @@ void CyInfoPythonInterface1()
 		.def("getArtInfo", &CvBuildingInfo::getArtInfo,  python::return_value_policy<python::reference_existing_object>())
 		;
 
-	python::class_<CvSpecialBuildingInfo, boost::noncopyable, python::bases<CvInfoBase> >("CvSpecialBuildingInfo")
+	python::class_<CvSpecialBuildingInfo, python::bases<CvInfoBase> >("CvSpecialBuildingInfo")
 		.def("getObsoleteTech", &CvSpecialBuildingInfo::getObsoleteTech, "int ()")
 		.def("getTechPrereq", &CvSpecialBuildingInfo::getTechPrereq, "int ()")
 		.def("isValid", &CvSpecialBuildingInfo::isValid, "bool ()")

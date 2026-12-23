@@ -1163,7 +1163,10 @@ bool CvGameText::read(CvXMLLoadUtility* pXML, const std::string& language_name)
 	if (!CvInfoBase::read(pXML))
 		return false;
 
-	gDLL->getXMLIFace()->SetToChild(pXML->GetXML());
+	/*	openciv4: CIV4GameText_K-Mod.xml has five language tags outside any TEXT.
+		They have no child in OpenCiv4; going back to the parent would then leave the list. */
+	if (!gDLL->getXMLIFace()->SetToChild(pXML->GetXML()))
+		return false;
 	pXML->GetXmlVal(m_szType); // TAG
 
 	//static const int iMaxNumLanguages = GC.getDefineINT("MAX_NUM_LANGUAGES");

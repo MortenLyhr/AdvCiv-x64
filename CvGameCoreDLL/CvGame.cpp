@@ -8406,9 +8406,8 @@ std::pair<uint,uint> CvGame::getInitialRandSeed() const
 int CvGame::calculateSyncChecksum()
 {
 	//PROFILE_FUNC(); // advc.003o
-	// <advc.opt>
-	if (!isNetworkMultiPlayer())
-		return 0; // </advc.opt>
+	/*	openciv4: Computed in single-player too (advc.opt returned 0): the engine
+		prints it to compare the same game on different systems. */
 
 	int iValue = 0;
 	iValue += getMapRand().getSeed();

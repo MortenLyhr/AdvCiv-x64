@@ -67,7 +67,9 @@ class CvActionInfo :
 {
 public:
 	CvActionInfo();
-	// advc.opt: virtual destructor deleted
+	/*	advc.opt: virtual destructor deleted
+		openciv4: Back again; the engine finds getButton behind it, as in the SDK. */
+	virtual ~CvActionInfo() {}
 
 	// functions to replace the CvInfoBase calls
 	const TCHAR* getType() const;
