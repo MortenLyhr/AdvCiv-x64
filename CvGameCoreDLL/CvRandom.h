@@ -94,7 +94,7 @@ protected:
 };
 
 // advc: Moved from CvGameCoreUtils, exported through .def file.
-int* shuffleExternal(int iNum, CvRandom& kRand)
+inline int* shuffleExternal(int iNum, CvRandom& kRand)
 {
 	return kRand.shuffle(iNum);
 }
