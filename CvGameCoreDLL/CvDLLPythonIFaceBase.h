@@ -46,7 +46,7 @@ PyObject* CvDLLPythonIFaceBase::makePythonObject(T* pObj)
 	if (!pObj)
 		return Py_None;
 
-	boost::python::object bpo(pObj);
+	boost::python::object bpo = pybind11::cast(pObj);
 	PyObject* pyobj = bpo.ptr();
 	Py_INCREF(pyobj);
 	assert(pyobj->ob_refcnt==2);
@@ -64,7 +64,7 @@ void CvDLLPythonIFaceBase::setSeqFromArray(const T* aSrc, int iSize, PyObject* p
 	int iSeqSize = PySequence_Length(pyDst);
 	FAssertMsg(iSeqSize >= size, "sequence length too small");
 
-	for (int i = 0; i < size; i++)
+	for (int i = 0; i < iSize; i++)
 	{
 		PyObject* x = PyInt_FromLong(aSrc[i]);
 		#ifdef FASSERT_ENABLE // advc
@@ -75,7 +75,7 @@ void CvDLLPythonIFaceBase::setSeqFromArray(const T* aSrc, int iSize, PyObject* p
 		Py_DECREF(x);
 	}
 
-	if (iSeqSize > size) // trim extra space
+	if (iSeqSize > iSize) // trim extra space
 	{
 		#ifdef FASSERT_ENABLE // advc
 		int iRet =

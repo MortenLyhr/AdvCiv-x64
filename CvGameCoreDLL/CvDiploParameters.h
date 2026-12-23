@@ -75,6 +75,6 @@ private: /*	advc.003k (warning): It's not safe to add data members to this class
 	std::vector<FVariable> m_diploCommentArgs;
 };
 
-BOOST_STATIC_ASSERT(sizeof(CvDiploParameters) == 100); // advc.003k
+OC4_STATIC_ASSERT_32(sizeof(CvDiploParameters) == 100); // advc.003k
 
 #endif

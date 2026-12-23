@@ -170,7 +170,7 @@ namespace stats // Seems too generic, but what else to name it?
 		T r = 0;
 		for(size_t i = 0; i < kSamples.size(); i++)
 			r += kSamples[i];
-		return r / static_cast<T>(kSamples.size());
+		return r / static_cast<T>(static_cast<uint>(kSamples.size()));
 	}
 	// Count the number of samples in the closed interval [nLower,nUpper]
 	template<typename T>

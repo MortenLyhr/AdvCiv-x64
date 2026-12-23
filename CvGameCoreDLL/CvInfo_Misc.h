@@ -601,7 +601,7 @@ private: // advc.003k (caveat): Probably not safe to rearrange data members
 };
 /*	advc.003k: Probably OK to increase the size, but new data members should be
 	added only after m_fProjectileArc. */
-BOOST_STATIC_ASSERT(sizeof(CvEffectInfo) == 44 + sizeof(CvInfoBase) + sizeof(CvScalableInfo));
+OC4_STATIC_ASSERT_32(sizeof(CvEffectInfo) == 44 + sizeof(CvInfoBase) + sizeof(CvScalableInfo));
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  class : CvAttachableInfo

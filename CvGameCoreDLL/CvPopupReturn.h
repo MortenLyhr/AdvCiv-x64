@@ -60,6 +60,6 @@ private: // advc.003k (warning): It's not safe to add data members to this class
 
 #undef CvPopup_SetAtGrow
 
-BOOST_STATIC_ASSERT(sizeof(PopupReturn) == 128); // advc.003k
+OC4_STATIC_ASSERT_32(sizeof(PopupReturn) == 128); // advc.003k
 
 #endif	// CVPOPUPRETURN_h

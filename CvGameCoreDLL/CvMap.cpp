@@ -25,7 +25,8 @@
 #include "CvReplayInfo.h" // advc.106n
 #include "BarbarianWeightMap.h" // advc.304
 #include "CvDLLIniParserIFaceBase.h"
-#include <boost/algorithm/string.hpp> // advc.108b
+#include <algorithm>	// openciv4: was boost/algorithm/string.hpp
+#include <cwctype>
 
 
 CvMap::CvMap()
@@ -1012,7 +1013,7 @@ bool CvMap::isCustomMapOption(char const* szOptionsValue, bool bCheckContains,
 	if (bIgnoreCase)
 	{
 		// A pain to implement with the (2003) standard library
-		boost::algorithm::to_lower(wsOptionsValue);
+		std::transform(wsOptionsValue.begin(), wsOptionsValue.end(), wsOptionsValue.begin(), ::towlower);	// openciv4
 	}
 	CvString szMapScriptNameNarrow(GC.getInitCore().getMapScriptName());
 	for (int iOption = 0; iOption < getNumCustomMapOptions(); iOption++)
@@ -1020,7 +1021,7 @@ bool CvMap::isCustomMapOption(char const* szOptionsValue, bool bCheckContains,
 		CvWString wsOptionDescr = GC.getPythonCaller()->customMapOptionDescription(
 				szMapScriptNameNarrow.c_str(), iOption, getCustomMapOption(iOption));
 		if (bIgnoreCase)
-			boost::algorithm::to_lower(wsOptionDescr);
+			std::transform(wsOptionDescr.begin(), wsOptionDescr.end(), wsOptionDescr.begin(), ::towlower);	// openciv4
 		if (bCheckContains ? (wsOptionDescr.find(wsOptionsValue) != CvWString::npos) :
 			(wsOptionDescr == wsOptionsValue))
 		{

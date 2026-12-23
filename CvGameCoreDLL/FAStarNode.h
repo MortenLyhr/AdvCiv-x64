@@ -97,6 +97,6 @@ public:
                                                                                     
                                                                                   
                                        
-BOOST_STATIC_ASSERT(sizeof(FAStarNode) == 88);
+OC4_STATIC_ASSERT_32(sizeof(FAStarNode) == 88);
 
 #endif

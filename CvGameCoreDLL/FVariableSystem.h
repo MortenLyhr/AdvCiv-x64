@@ -152,7 +152,7 @@ public:
 	}; // advc.003k: Memory layout mustn't change, i.e. m_eType needs to come last.
 	eVariableType	m_eType;		// The type of data contained in this variable
 };
-BOOST_STATIC_ASSERT(sizeof(FVariable) == 24); // advc.003k
+OC4_STATIC_ASSERT_32(sizeof(FVariable) == 24); // advc.003k
 
 typedef stdext::hash_map<std::string, FVariable*> FVariableHash;
 

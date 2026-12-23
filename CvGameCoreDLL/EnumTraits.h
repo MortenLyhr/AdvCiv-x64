@@ -45,8 +45,8 @@ struct enum_traits<T, false, false, true>
 	/*	Represent pointers as int so that the NULL pointer can be a
 		compile-time constant. Prefer int over uint b/c the iDEFAULT param
 		of EnumMapBase will need to allow negative integer values. */
-	typedef int compact_t;
-	static int const none = NULL;
+	typedef intptr_t compact_t;	// openciv4: was int, half a pointer on x64
+	static int const none = 0;
 };
 template<> // float
 struct enum_traits<float, false, false, false>
@@ -177,7 +177,7 @@ struct enum_traits<PlayerVoteTypes,false,false,false> : enum_trait_base
 template<typename E>
 __inline typename enum_traits<E>::compact_t compactEnum(E e)
 {
-	return static_cast<enum_traits<E>::compact_t>(e);
+	return static_cast<typename enum_traits<E>::compact_t>(e);
 }
 
 template<typename E>

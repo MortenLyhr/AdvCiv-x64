@@ -12101,7 +12101,7 @@ bool CvCity::isAllBuildingsVisible(TeamTypes eTeam, bool bDebug) const
 		return true;
 	}
 	return (getTeam() == eTeam || getPlot().isInvestigate(eTeam) ||
-			getPlot().plotCheck(NULL, -1, -1, NO_PLAYER, eTeam) > 0 != NULL);
+			getPlot().plotCheck(NULL, -1, -1, NO_PLAYER, eTeam) != NULL)	/* openciv4: was > 0 != NULL */;
 }
 
 // (advc: natGetDeterministicRandom deleted; should use 'hash' in CvGameCoreUtils instead.)

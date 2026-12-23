@@ -4,7 +4,7 @@
 #define CV_PYTHON_CALLER_H
 
 class CyArgsList;
-enum CallbackDefines;
+enum CallbackDefines : int;	// openciv4
 class CvPopup;
 class CvArea;
 

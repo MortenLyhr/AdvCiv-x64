@@ -99,7 +99,7 @@ CyUnit* CyPlayer::initUnit(int /*UnitTypes*/ iIndex, int iX, int iY, UnitAITypes
 
 void CyPlayer::disbandUnit(bool bAnnounce)
 {
-	return m_pPlayer ? m_pPlayer->disbandUnit(bAnnounce) : NULL;
+	if (m_pPlayer) m_pPlayer->disbandUnit(bAnnounce);
 }
 
 void CyPlayer::killUnits()

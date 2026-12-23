@@ -9,8 +9,6 @@
 class MilitaryAnalyst;
 class WarEvalParameters;
 class UWAIReport;
-class UWAI::Player;
-class UWAI::Team;
 class UWAICache;
 
 /*	advc.104: New class hierarchy. Each class represents an aspect of the
@@ -59,7 +57,7 @@ protected:
 		the compiler won't warn about it. */
 	WarEvalParameters const& m_kParams;
 	int m_iU;
-	mutable UWAIReport& m_kReport;
+	UWAIReport& m_kReport;
 	CvGameAI const& m_kGame;
 	EraTypes const m_eGameEra;
 	scaled const m_rGameEraAIFactor;

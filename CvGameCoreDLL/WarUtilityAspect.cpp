@@ -166,12 +166,12 @@ char const* WarUtilityAspect::aspectName() const
 	// Convert from upper case to mixed case and replace underscores with spaces
 	static CvString szBuffer;
 	szBuffer = getUWAI().aspectName(xmlID());
-	for (uint i = 0; i < szBuffer.length(); i++)
+	for (std::string::size_type i = 0; i < szBuffer.length(); i++)
 	{
-		if (szBuffer[i] == '_')
-			szBuffer[i] = ' ';
-		if (i > 0 && szBuffer[i - 1] != ' ')
-			szBuffer[i] = static_cast<char>(::tolower(szBuffer[i]));
+		if (szBuffer.at(i) == '_')
+			szBuffer.at(i) = ' ';
+		if (i > 0 && szBuffer.at(i - 1) != ' ')
+			szBuffer.at(i) = static_cast<char>(::tolower(szBuffer.at(i)));
 	}
 	return szBuffer.GetCString();
 }
@@ -1281,7 +1281,7 @@ void MilitaryVictory::evaluate()
 		several victory conditions at once. But don't go below the max of the
 		progress values. */
 	scaled rProgressRating = std::max(rMaxProgress, rTotalProgressRating /
-			scaled(arProgressRatings.size()).sqrt());
+			scaled((uint)arProgressRatings.size()).sqrt());
 	// The fewer rivals remain, the more we're willing to go all-in for victory
 	scaled rDivisor = 2 + scaled(iFreeRivals).sqrt();
 	scaled rUtility = 540 * rProgressRating / rDivisor;

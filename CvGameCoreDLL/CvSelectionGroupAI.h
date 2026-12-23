@@ -107,6 +107,6 @@ protected:
 
 /*  advc.003k: If this fails, then you've probably added a data member (directly)
 	to CvSelectionGroupAI. */
-BOOST_STATIC_ASSERT(sizeof(CvSelectionGroupAI) == 36 + sizeof(CvSelectionGroup));
+OC4_STATIC_ASSERT_32(sizeof(CvSelectionGroupAI) == 36 + sizeof(CvSelectionGroup));
 
 #endif

@@ -68,6 +68,6 @@ protected: // advc.003k (warning): It's not safe to add data members to this cla
 	mutable bool m_bSoundPlayed;
 };
 
-BOOST_STATIC_ASSERT(sizeof(CvTalkingHeadMessage) == 128); // advc.003k
+OC4_STATIC_ASSERT_32(sizeof(CvTalkingHeadMessage) == 128); // advc.003k
 
 #endif

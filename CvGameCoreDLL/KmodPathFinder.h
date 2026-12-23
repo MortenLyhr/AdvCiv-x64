@@ -582,7 +582,7 @@ template<class StepMetric, class Node>
 void KmodPathFinder<StepMetric,Node>::recalculateHeuristics()
 {
 	// Recalculate heuristic cost for all open nodes
-	for (OpenList::iterator it = m_openList.begin(); it != m_openList.end(); ++it)
+	for (typename OpenList::iterator it = m_openList.begin(); it != m_openList.end(); ++it)
 	{
 		Node& kNode = **it;
 		int iHeuristicCost = m_stepMetric.heuristicCost(
@@ -595,10 +595,10 @@ void KmodPathFinder<StepMetric,Node>::recalculateHeuristics()
 template<class StepMetric, class Node>
 bool KmodPathFinder<StepMetric,Node>::processNode()
 {
-	OpenList::iterator itBest = m_openList.end();
+	typename OpenList::iterator itBest = m_openList.end();
 	{
 		int iLowestCost = (m_pEndNode != NULL ? m_pEndNode->m_iKnownCost : MAX_INT);
-		for (OpenList::iterator it = m_openList.begin();
+		for (typename OpenList::iterator it = m_openList.begin();
 			it != m_openList.end(); ++it)
 		{
 			Node const& kNode = **it;

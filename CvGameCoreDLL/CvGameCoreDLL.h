@@ -26,6 +26,7 @@
 //#undef max
 //#undef min
 #include <MMSystem.h>
+#include "OC4Compat.h" // openciv4
 #ifdef _DEBUG
 	#define USE_MEMMANAGER
 	#include <crtdbg.h>
@@ -93,6 +94,7 @@
 #include "FProfiler.h" // (includes CvDLLUtilityIFaceBase.h)
 #include "CvGameCoreUtils.h"
 #include "ScaledNum.h"
+#include "CvRandomWeighted.inl" // openciv4
 #include "ArithmeticTraits.h"
 #include "EnumMap.h"
 #include "CvPythonCaller.h" // advc.003y

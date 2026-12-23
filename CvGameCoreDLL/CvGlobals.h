@@ -32,6 +32,7 @@ class CvGame; // advc.003u
 class CvGameAI;
 class CvAgents; // advc.agent
 class ModName; // advc.106i
+class CvXMLLoadUtility; // openciv4
 class CvInitCore;
 class CvStatsReporter;
 class CvDLLInterfaceIFaceBase;

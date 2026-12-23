@@ -114,7 +114,7 @@ namespace // These functions aren't frequently called; don't need to be fast.
 	template<class AgentType>
 	void eraseFromSeqCache(std::vector<AgentType*>& v, int iAgentID, bool bAssertSuccess = true)
 	{
-		for (std::vector<AgentType*>::iterator it = v.begin(); it != v.end(); ++it)
+		for (typename std::vector<AgentType*>::iterator it = v.begin(); it != v.end(); ++it)
 		{
 			if ((*it)->getID() == iAgentID)
 			{
@@ -129,7 +129,7 @@ namespace // These functions aren't frequently called; don't need to be fast.
 	void insertIntoVector(std::vector<AgentType*>& v, AgentType* pAgent, bool bAssertSuccess = true)
 	{
 		int iAgentID = pAgent->getID();
-		std::vector<AgentType*>::iterator pos;
+		typename std::vector<AgentType*>::iterator pos;
 		for (pos = v.begin(); pos != v.end(); ++pos)
 		{
 			int const iPosID = (*pos)->getID();

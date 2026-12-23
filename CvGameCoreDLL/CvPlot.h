@@ -959,11 +959,11 @@ protected:
 };
 
 // advc.opt: It's fine to change the size, but might want to double check if it can be avoided.
-BOOST_STATIC_ASSERT(MAX_PLOT_NUM > MAX_SHORT || sizeof(CvPlot) <= 268);
+OC4_STATIC_ASSERT_32(MAX_PLOT_NUM > MAX_SHORT || sizeof(CvPlot) <= 268);
 
 /*	advc.enum: For functions that choose random plots.
 	Moved from CvDefines, turned into an enum, exposed to Python. */
-enum RandPlotFlags
+enum RandPlotFlags : int	// openciv4
 {
 	RANDPLOT_ANY = 0,
 	RANDPLOT_LAND =						(1 << 0),

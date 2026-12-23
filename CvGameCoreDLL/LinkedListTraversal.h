@@ -78,7 +78,7 @@
 #define FOR_EACH_TRADE_ITEM2(pItemVar, kItemList) \
 	CLLNode<TradeData> const* pANON_LINKLIST_NODE; \
 	for (TradeData const* pItemVar = \
-		((pANON_LINKLIST_NODE = (kItemList).head()), NULL); \
+		((pANON_LINKLIST_NODE = (kItemList).head()), nullptr /* openciv4: was NULL, a number */); \
 		pANON_LINKLIST_NODE != NULL \
 		&& ((pItemVar = &pANON_LINKLIST_NODE->m_data), true); \
 		pANON_LINKLIST_NODE = CLinkList<TradeData>::static_next(pANON_LINKLIST_NODE))
@@ -86,7 +86,7 @@
 #define FOR_EACH_TRADE_ITEM_VAR2(pItemVar, kItemList) \
 	CLLNode<TradeData>* pANON_LINKLIST_NODE; \
 	for (TradeData* pItemVar = \
-		((pANON_LINKLIST_NODE = (kItemList).head()), NULL); \
+		((pANON_LINKLIST_NODE = (kItemList).head()), nullptr /* openciv4: was NULL, a number */); \
 		pANON_LINKLIST_NODE != NULL && \
 		((pItemVar = &pANON_LINKLIST_NODE->m_data), true) && \
 		(pANON_LINKLIST_NODE = CLinkList<TradeData>::static_next(pANON_LINKLIST_NODE), true); \

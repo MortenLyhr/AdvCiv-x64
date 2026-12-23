@@ -193,23 +193,23 @@ public:
 	}
 	void set(E eKey, V vValue)
 	{
-		derived().changeValue<OP_ASSIGN>(eKey, vValue);
+		derived().template changeValue<OP_ASSIGN>(eKey, vValue);
 	}
 	void add(E eKey, V vAddend)
 	{
-		derived().changeValue<OP_ADD>(eKey, vAddend);
+		derived().template changeValue<OP_ADD>(eKey, vAddend);
 	}
 	void multiply(E eKey, V vMultiplier)
 	{
-		derived().changeValue<OP_MULT>(eKey, vMultiplier);
+		derived().template changeValue<OP_MULT>(eKey, vMultiplier);
 	}
 	void divide(E eKey, V vDivisor)
 	{
-		derived().changeValue<OP_DIV>(eKey, vDivisor);
+		derived().template changeValue<OP_DIV>(eKey, vDivisor);
 	}
 	void toggle(E eKey)
 	{
-		derived().changeValue<OP_TOGGLE>(eKey, false);
+		derived().template changeValue<OP_TOGGLE>(eKey, false);
 	}
 	void reset()
 	{
@@ -253,7 +253,7 @@ public:
 				// For int-encoded map (a more narrow check would be nicer ...)
 				(!integer_limits<ValueType>::is_signed && sizeof(V) == sizeof(ValueType)) ||
 				IS_SAFE_INT_CAST(CompactV, ValueType)));
-		return derived()._nextNonDefaultPair<ValueType>(iIter, kPair);
+		return derived().template _nextNonDefaultPair<ValueType>(iIter, kPair);
 	}
 	// End of sequence signaled by returning endKey()
 	E nextNonDefaultKey(int& iIter) const
@@ -281,11 +281,11 @@ public:
 	template<class DataStream>
 	void write(DataStream* pStream) const
 	{
-		derived().writeArray<CompactV>(pStream);
+		derived().template writeArray<CompactV>(pStream);
 	}
 	void read(FDataStreamBase* pStream, int iSubtrahend = 0)
 	{
-		derived().readArray<CompactV>(pStream, iSubtrahend);
+		derived().template readArray<CompactV>(pStream, iSubtrahend);
 	}
 	template<typename SizeType, typename ValueType>
 	void writeLazyArray(FDataStreamBase* pStream) const
@@ -295,7 +295,7 @@ public:
 			pStream->Write(static_cast<SizeType>(0));
 			return;
 		}
-		derived().writeArray<ValueType>(pStream);
+		derived().template writeArray<ValueType>(pStream);
 	}
 	template<typename SizeType, typename ValueType>
 	void readLazyArray(FDataStreamBase* pStream,
@@ -305,16 +305,16 @@ public:
 		pStream->Read(&sz);
 		if (sz == 0)
 			return;
-		derived().readArray<ValueType>(pStream, iSubtrahend);
+		derived().template readArray<ValueType>(pStream, iSubtrahend);
 	}
 	template<class DataStream>
 	void writeLazyIntArray(DataStream* pStream) const
 	{
-		derived().writeLazyArray<int,int>(pStream);
+		derived().template writeLazyArray<int,int>(pStream);
 	}
 	void readLazyIntArray(FDataStreamBase* pStream)
 	{
-		derived().readLazyArray<int,int>(pStream);
+		derived().template readLazyArray<int,int>(pStream);
 	}
 	template<typename ValueType>
 	void writeArray(FDataStreamBase* pStream) const
@@ -354,7 +354,7 @@ protected:
 	}
 	void setUnsafe(E eKey, V vValue)
 	{
-		derived().changeValueUnsafe<OP_ASSIGN>(eKey, vValue);
+		derived().template changeValueUnsafe<OP_ASSIGN>(eKey, vValue);
 	}
 	void resetValUnsafe(E eKey)
 	{
@@ -363,7 +363,7 @@ protected:
 	template<Operation eOP>
 	void changeValue(E eKey, V vOperand)
 	{
-		derived().changeValueUnsafe<eOP>(eKey, vOperand);
+		derived().template changeValueUnsafe<eOP>(eKey, vOperand);
 	}
 	template<class T>
 	static T& getDummy()
@@ -391,17 +391,17 @@ protected:
 	template<Operation eOP>
 	CompactV& lookup(E eKey, CompactV cvOperand)
 	{
-		return derived().lookupUnsafe<eOP>(eKey, cvOperand);
+		return derived().template lookupUnsafe<eOP>(eKey, cvOperand);
 	}
 	template<Operation eOP>
 	CompactV& lookupUnsafe(E eKey, CompactV cvOperand)
 	{
-		return derived().lookupCompact<eOP>(compactKey(eKey), cvOperand);
+		return derived().template lookupCompact<eOP>(compactKey(eKey), cvOperand);
 	}
 	template<Operation eOP>
 	CompactV& lookupCompact(CompactE ceKey, CompactV cvValue)
 	{	// (Derived classes have to override one of the lookup function templates)
-		return derived().lookupCompact<eOP>(ceKey, cvValue);
+		return derived().template lookupCompact<eOP>(ceKey, cvValue);
 	}
 
 	template<Operation eOP>
@@ -413,10 +413,10 @@ protected:
 	void changeValueUnsafe<OP_ASSIGN>(E eKey, V vValue)
 	{
 		CompactV cvNewVal = compactValue(vValue);
-		CompactV& cvVal = derived().lookup<OP_ASSIGN>(eKey, cvNewVal);
+		CompactV& cvVal = derived().template lookup<OP_ASSIGN>(eKey, cvNewVal);
 		CompactV cvOldVal = cvVal;
 		// Specialize for bool
-		derived().assignVal<CompactV,V>(cvVal, vValue, eKey);
+		derived().template assignVal<CompactV,V>(cvVal, vValue, eKey);
 		derived().processValueChange(cvOldVal, cvNewVal);
 	}
 	template<>
@@ -430,7 +430,7 @@ protected:
 				(cOldVal <= arithm_traits<CompactV>::max - cvAddend) :
 				(cOldVal >= arithm_traits<CompactV>::min - cvAddend));
 	#endif
-		derived().changeValueCompact<OP_ADD>(eKey, cvAddend);
+		derived().template changeValueCompact<OP_ADD>(eKey, cvAddend);
 	}
 	template<>
 	void changeValueUnsafe<OP_MULT>(E eKey, V vMultiplier)
@@ -443,20 +443,20 @@ protected:
 				(cOldVal <= arithm_traits<CompactV>::max / cvMultiplier &&
 				cOldVal >= arithm_traits<CompactV>::min / cvMultiplier));
 	#endif
-		derived().changeValueCompact<OP_MULT>(eKey, cvMultiplier);
+		derived().template changeValueCompact<OP_MULT>(eKey, cvMultiplier);
 	}
 	template<>
 	void changeValueUnsafe<OP_DIV>(E eKey, V vDivisor)
 	{
 		BOOST_STATIC_ASSERT(bARITHMETIC);
-		derived().changeValueCompact<OP_DIV>(eKey, compactValue(vDivisor));
+		derived().template changeValueCompact<OP_DIV>(eKey, compactValue(vDivisor));
 	}
 	template<>
 	void changeValueUnsafe<OP_TOGGLE>(E eKey, V vDummy)
 	{
 		BOOST_STATIC_ASSERT((is_same_type<V,bool>::value));
 		if (is_same_type<CompactV,bool>::value)
-			derived().changeValueCompact<OP_TOGGLE>(eKey, compactValue(vDummy));
+			derived().template changeValueCompact<OP_TOGGLE>(eKey, compactValue(vDummy));
 		// changeValueCompact doesn't support Bitblock as the CompactV type
 		else
 		{
@@ -475,7 +475,7 @@ protected:
 	template<Operation eOP>
 	void changeValueCompact(E eKey, CompactV cvOperand)
 	{
-		CompactV& val = derived().lookup<eOP>(eKey, cvOperand);
+		CompactV& val = derived().template lookup<eOP>(eKey, cvOperand);
 		CompactV cvOldVal = val;
 		applyOp<eOP>(val, cvOperand);
 		derived().processValueChange(cvOldVal, val);
@@ -714,6 +714,26 @@ template<typename E, class V,
 	bool bEND_MARKER = false>
 class ListEnumMap : public ListEnumMapBase
 {
+	// openciv4: names of a dependent base have to be named
+	typedef ListEnumMapBase Base_;
+protected:
+	using typename Base_::CompactE;
+	using typename Base_::CompactV;
+	using typename Base_::BitBlock;
+	using typename Base_::Operation;
+	using Base_::vDEFAULT;
+	using Base_::cvDEFAULT;
+	using Base_::bBIT_BLOCKS;
+	using Base_::ceEndKey;
+	using Base_::compactKey;
+	using Base_::compactValue;
+	using Base_::uncompactKey;
+	using Base_::uncompactValue;
+	using Base_::cvDummy;
+	using Base_::writeVal;
+	using Base_::OP_UNKNOWN;
+	using Base_::derived;
+private:
 	friend class ListEnumMapBase; // Needed for CRT pattern
 	/*	Since these lists are assumed to be short, the potential for optimizing
 		this class for bool values is pretty small. For XML data,
@@ -730,6 +750,9 @@ protected:
 	short m_iNonDefault;
 
 public:
+	using Base_::getLength;	// openciv4
+	using Base_::endKey;	// openciv4
+	using Base_::isAnyNonDefault;	// openciv4
 	ListEnumMap() : m_aKeys(NULL), m_aValues(NULL)
 	{
 		/*	Better use an array enum map if the enum is very short.
@@ -856,7 +879,7 @@ public:
 		uninit();
 		SizeType sz;
 		pStream->Read(&sz);
-		m_iSize = safeCast<short>(sz);
+		m_iSize = Base_::template safeCast<short>(sz);
 		if (m_iSize <= 0)
 		{
 			allocate();
@@ -902,9 +925,9 @@ protected:
 	}
 	void incrementSize(short iFreePos)
 	{
-		growArrayAt<bEND_MARKER ? 1 : 0>(
+		this->template growArrayAt<bEND_MARKER ? 1 : 0>(
 				iFreePos, m_aKeys, m_iSize);
-		growArrayAt<bEND_MARKER ? 1 : 0>(
+		this->template growArrayAt<bEND_MARKER ? 1 : 0>(
 				iFreePos, m_aValues, m_iSize);
 		m_iSize++;
 	}
@@ -977,7 +1000,7 @@ protected:
 		/*	At this point, we know whether m_iNonDefault needs to be incremented.
 			Will have to let processValueChange handle it though - resulting in two
 			unnecessary comparisons. :( */
-		if (isNeutralToDefaultVal<eOP>(cvOperand))
+		if (this->template isNeutralToDefaultVal<eOP>(cvOperand))
 			return cvDummy();
 		incrementSize(iPos);
 		m_aKeys[iPos] = ceKey;
@@ -1078,12 +1101,34 @@ class NonDefaultEnumMap : public ListEnumMap<E, V, CV, iDEFAULT,
 template<typename E>
 class OfflineListEnumSet : public OfflineListEnumSetBase
 {
+	// openciv4: names of a dependent base have to be named
+	typedef OfflineListEnumSetBase Base_;
+protected:
+	using typename Base_::CompactE;
+	using typename Base_::CompactV;
+	using typename Base_::BitBlock;
+	using typename Base_::Operation;
+	using Base_::vDEFAULT;
+	using Base_::cvDEFAULT;
+	using Base_::bBIT_BLOCKS;
+	using Base_::ceEndKey;
+	using Base_::compactKey;
+	using Base_::compactValue;
+	using Base_::uncompactKey;
+	using Base_::uncompactValue;
+	using Base_::cvDummy;
+	using Base_::writeVal;
+	using Base_::OP_UNKNOWN;
+	using Base_::derived;
+private:
 	friend class OfflineListEnumSetBase;
 protected:
 	CompactE* m_aKeys;
 	short m_iSize;
 
 public:
+	using Base_::getLength;	// openciv4
+	using Base_::endKey;	// openciv4
 	OfflineListEnumSet() : m_aKeys(NULL)
 	{
 		reset();
@@ -1155,7 +1200,7 @@ protected:
 	}
 	void incrementSize(short iPos)
 	{
-		growArrayAt<1>(iPos, m_aKeys, m_iSize);
+		this->template growArrayAt<1>(iPos, m_aKeys, m_iSize);
 		m_iSize++;
 	}
 	void allocate()
@@ -1254,6 +1299,28 @@ template<typename E, class V,
 	int iMAX_STATIC_BYTES = 8>
 class ArrayEnumMap : public ArrayEnumMapBase
 {
+	// openciv4: names of a dependent base have to be named
+	typedef ArrayEnumMapBase Base_;
+protected:
+	using typename Base_::CompactE;
+	using typename Base_::CompactV;
+	using typename Base_::BitBlock;
+	using typename Base_::Operation;
+	using Base_::vDEFAULT;
+	using Base_::cvDEFAULT;
+	using Base_::bBIT_BLOCKS;
+	using Base_::ceEndKey;
+	using Base_::compactKey;
+	using Base_::compactValue;
+	using Base_::uncompactKey;
+	using Base_::uncompactValue;
+	using Base_::cvDummy;
+	using Base_::writeVal;
+	using Base_::OP_UNKNOWN;
+	using Base_::derived;
+	using Base_::getUnsafe;
+	using Base_::vDummy;
+private:
 	friend class ArrayEnumMapBase;
 
 	static int const iBITS_PER_BYTE = 8; // just for readability
@@ -1271,6 +1338,7 @@ class ArrayEnumMap : public ArrayEnumMapBase
 			+ iBITS_PER_BYTE - 1) / iBITS_PER_BYTE); // round up
 	static bool const bLAZY_ALLOC = (!bEAGER_ALLOC && !bSTATIC_MEMORY);
 public:
+	using Base_::getLength;	// openciv4
 	static bool const isLazyAllocation = bLAZY_ALLOC;
 	static bool const isStaticMemory = bSTATIC_MEMORY;
 protected:
@@ -1457,7 +1525,7 @@ protected:
 	CompactV& lookup(E eKey, CompactV cvOperand)
 	{
 		FAssertEnumBounds(eKey);
-		return ArrayEnumMapBase::lookup<eOP>(eKey, cvOperand);
+		return Base_::template lookup<eOP>(eKey, cvOperand);
 	}
 	CompactV getCompact(CompactE ceKey) const
 	{
@@ -1470,7 +1538,7 @@ protected:
 	{
 		if (!isAllocated())
 		{
-			if (isNeutralToDefaultVal<eOP>(cvOperand))
+			if (this->template isNeutralToDefaultVal<eOP>(cvOperand))
 				return cvDummy();
 			init();
 		}
@@ -1534,7 +1602,7 @@ protected:
 	template<>
 	V& subscript<true>(E eKey) // When V and CompactV coincide
 	{
-		return derived().lookupUnsafe<OP_UNKNOWN>(eKey, 0);
+		return derived().template lookupUnsafe<OP_UNKNOWN>(eKey, 0);
 	}
 };
 #undef ArrayEnumMapBase
@@ -1546,8 +1614,17 @@ template<typename E, class V,
 	int iDEFAULT = (int)enum_traits<V>::none>
 class LegacyArrayEnumMap : public ArrayEnumMap<E,V,CV,iDEFAULT,false,8>
 {
+	// openciv4: names of a dependent base have to be named
+	typedef ArrayEnumMap<E,V,CV,iDEFAULT,false,8> Base_;
+protected:
+	using typename Base_::CompactV;
+	using typename Base_::BitBlock;
+	using Base_::bBIT_BLOCKS;
+	using Base_::isStaticMemory;
+private:
 private: LegacyArrayEnumMap() {} // Not going to instantiate this
 public:
+	using Base_::getLength;	// openciv4
 	template<class OtherEnumMap>
 	static void convert(OtherEnumMap& kOther, FDataStreamBase* pStream, int iSubtrahend = 0)
 	{
@@ -1588,6 +1665,14 @@ class EagerEnumMap : public ArrayEnumMap<E,V,CV,iDEFAULT,true,iMAX_STATIC_BYTES>
 template<typename E, typename V, typename CV, typename EncodeT>
 class IntegerEncodableMap : public IntegerEncodableMapBase
 {
+	// openciv4: names of a dependent base have to be named
+	typedef IntegerEncodableMapBase Base_;
+protected:
+	using typename Base_::CompactV;
+	using Base_::OP_UNKNOWN;
+	using Base_::isStaticMemory;
+	using Base_::values;
+private:
 	BOOST_STATIC_ASSERT(integer_limits<EncodeT>::is_integer);
 	BOOST_STATIC_ASSERT(!integer_limits<EncodeT>::is_signed);
 
@@ -1614,7 +1699,7 @@ public:
 
 	compact_t& operator[](E eKey)
 	{
-		return lookupUnsafe<OP_UNKNOWN>(eKey, 0);
+		return this->template lookupUnsafe<OP_UNKNOWN>(eKey, 0);
 	}
 	V operator[](E eKey) const
 	{	// (I don't think we can unhide this through a using declaration)
@@ -1758,23 +1843,32 @@ typedef ListEnumMap<UnitAITypes,int> UnitAIWeightMap;
 	EnumMapBase<EnumMap2D<OuterEnumMap,InnerEnumMap>, \
 	typename OuterEnumMap::EnumType, \
 	typename OuterEnumMap::ValueType, \
-	int /* (Don't want to make EnumMapBase::CompactV public) */, 0>
+	intptr_t /* openciv4: was int. (Don't want to make EnumMapBase::CompactV public) */, 0>
 template<class OuterEnumMap, class InnerEnumMap>
 class EnumMap2D : public EnumMap2DBase
 {
+	// openciv4: names of a dependent base have to be named
+	typedef EnumMap2DBase Base_;
+protected:
+	using typename Base_::Operation;
+	using Base_::vDEFAULT;
+private:
 	friend class EnumMap2DBase;
 	/*	Caveat: Compiler error messages may at times omit the "*" after
 		pointer types; this appears to be only a problem with the error output. */
 	BOOST_STATIC_ASSERT((is_same_type<
 			InnerEnumMap*, typename OuterEnumMap::ValueType>
 			::value));
-	BOOST_STATIC_ASSERT((!isArithmeticValues && !OuterEnumMap::isArithmeticValues));
+	BOOST_STATIC_ASSERT((!Base_::isArithmeticValues && !OuterEnumMap::isArithmeticValues));
 	typedef typename OuterEnumMap::EnumType  EOuter;
 	typedef typename InnerEnumMap::EnumType  EInner;
 	typedef typename InnerEnumMap::ValueType VInner;
 protected:
     OuterEnumMap m_outer;
 public:
+	using Base_::getLength;	// openciv4
+	using Base_::defaultValue;	// openciv4
+	using Base_::isArithmeticValues;	// openciv4
 	static bool const isLazyAllocation = OuterEnumMap::isLazyAllocation;
 
 	EnumMap2D()
@@ -1971,8 +2065,8 @@ public:
 		{
 			InnerEnumMap* pInnerMap = m_outer.getUnsafe(eOuterKey);
 			if (isLazyAllocation && pInnerMap == NULL)
-				pStream->write(static_cast<InnerSizeType>(0));
-			else pInner->writeLazyArray<InnerSizeType,ValueType>(pStream);
+				pStream->Write(static_cast<InnerSizeType>(0));
+			else pInnerMap->template writeLazyArray<InnerSizeType,ValueType>(pStream);
 		}
 	}
 	template<typename OuterSizeType, typename InnerSizeType, typename ValueType>
@@ -1995,7 +2089,7 @@ public:
 				continue;
 			InnerEnumMap* pInnerMap = new InnerEnumMap();
 			setUnsafe(eOuterKey, pInnerMap);
-			pInnerMap->readArray<ValueType>(pStream, uiInnerSubtrahend);
+			pInnerMap->template readArray<ValueType>(pStream, uiInnerSubtrahend);
 		}
 	}
 	template<typename ValueType>
@@ -2007,11 +2101,11 @@ public:
 			if (isLazyAllocation && pInnerMap == NULL)
 			{
 				pInnerMap = new InnerEnumMap();
-				pInnerMap->writeArray<ValueType>(pStream);
+				pInnerMap->template writeArray<ValueType>(pStream);
 				delete pInnerMap;
 				return;
 			}
-			pInnerMap->writeArray<ValueType>(pStream);
+			pInnerMap->template writeArray<ValueType>(pStream);
 		}
 	}
 	template<typename ValueType>
@@ -2026,14 +2120,14 @@ public:
 		{
 			// Temporary array-based map
 			ArrayEnumMap<EInner,VInner,VInner,InnerEnumMap::defaultValue> innerArray;
-			innerArray.readArray<ValueType>(pStream, uiInnerSubtrahend);
+			innerArray.template readArray<ValueType>(pStream, uiInnerSubtrahend);
 			if (!innerArray.isAnyNonDefault())
 				continue;
 			InnerEnumMap* pInnerMap = new InnerEnumMap();
 			setUnsafe(eOuterKey, pInnerMap);
 			int iIter = 0;
 			for (std::pair<EInner,VInner> nonDefaultPair;
-				innerArray.nextNonDefaultPair<VInner>(iIter, nonDefaultPair); )
+				innerArray.template nextNonDefaultPair<VInner>(iIter, nonDefaultPair); )
 			{
 				pInnerMap->set(nonDefaultPair.first, nonDefaultPair.second);
 			}
@@ -2079,7 +2173,7 @@ protected:
 	template<typename ValueType>
 	bool _nextNonDefaultPair(int& iIter, std::pair<EOuter,ValueType>& kPair) const
 	{
-		BOOST_STATIC_ASSERT((is_same_type<ValueType,InnerMap*>::value));
+		BOOST_STATIC_ASSERT((is_same_type<ValueType,InnerEnumMap*>::value));
 		return m_outer.nextNonDefaultPair(iIter, kPair);
 	}
 	EOuter _nextNonDefaultKey(int& iIter) const
@@ -2128,6 +2222,7 @@ protected:
 	typedef typename InnerEncodableMap::ValueType VInner;
 
 public:
+	using OuterEnumMap::getLength;	// openciv4
 	using OuterEnumMap::get;
 	using OuterEnumMap::set;
 	using OuterEnumMap::resetVal;
@@ -2207,7 +2302,7 @@ public:
 	void writeArray(FDataStreamBase* pStream) const
 	{
 		FOR_EACH_OUTER_KEY(eOuterKey)
-			lookup(eOuterKey).writeArray<ValueType>(pStream);
+			lookup(eOuterKey).template writeArray<ValueType>(pStream);
 	}
 	template<typename ValueType>
 	void readArray(FDataStreamBase* pStream, int iSubtrahend = 0)
@@ -2215,7 +2310,7 @@ public:
 		FOR_EACH_OUTER_KEY(eOuterKey)
 		{
 			InnerEncodableMap innerMap;
-			innerMap.readArray<ValueType>(pStream, iSubtrahend);
+			innerMap.template readArray<ValueType>(pStream, iSubtrahend);
 			set(eOuterKey, innerMap.encode());
 		}
 	}
@@ -2223,7 +2318,7 @@ public:
 	void writeLazyArray(FDataStreamBase* pStream) const
 	{	// Not sure if this is helpful for anything (i.e. if BtS uses this format anywhere)
 		FOR_EACH_OUTER_KEY(eOuterKey)
-			lookup(eOuterKey).writeLazyArray<SizeType,ValueType>(pStream);
+			lookup(eOuterKey).template writeLazyArray<SizeType,ValueType>(pStream);
 	}
 	template<typename OuterSizeType, typename InnerSizeType, typename ValueType>
 	void readLazyArray(FDataStreamBase* pStream,
@@ -2233,7 +2328,7 @@ public:
 			eOuterKey < getLength() - (int)uiOuterSubtrahend; ++eOuterKey)
 		{
 			InnerEncodableMap innerMap;
-			innerMap.readLazyArray<SizeType,ValueType>(pStream, uiInnerSubtrahend);
+			innerMap.template readLazyArray<InnerSizeType,ValueType>(pStream, uiInnerSubtrahend);
 			set(eOuterKey, innerMap.encode());
 		}
 	}
@@ -2265,7 +2360,7 @@ protected:
 	template<typename ValueType>
 	bool _nextNonDefaultPair(int& iIter, std::pair<EOuter,ValueType>& kPair) const
 	{
-		BOOST_STATIC_ASSERT((is_same_type<ValueType,InnerEncodableMap::enc_t>::value));
+		BOOST_STATIC_ASSERT((is_same_type<ValueType,typename InnerEncodableMap::enc_t>::value));
 		return nextNonDefaultPair(iIter, kPair);
 	}
 };

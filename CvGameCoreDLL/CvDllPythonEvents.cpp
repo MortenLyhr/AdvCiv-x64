@@ -21,7 +21,7 @@
 	DO(UNIT_MOVE) \
 	DO(UNIT_BUILD_IMPROVEMENT) \
 	/* </advc> */
-enum CallbackDefines
+enum CallbackDefines : int	// openciv4
 {
 	DO_FOR_EACH_CALLBACK_DEFINE(MAKE_ENUMERATOR)
 	NUM_CALLBACK_DEFINES

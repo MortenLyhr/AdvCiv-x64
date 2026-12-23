@@ -349,7 +349,7 @@ void WriteStreamableFFreeListTrashArray(
 	}
 
 	pStream->Write(flist.getCount());
-	for (i = 0; i < flist.getIndexAfterLast(); i++)
+	for (int i = 0; i < flist.getIndexAfterLast(); i++)
 	{
 		if (flist[i] != NULL)
 			flist[i]->write(pStream);

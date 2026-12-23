@@ -427,7 +427,7 @@ public:
 	{
 		return (m_i >= scaleForComparison(i));
 	}
-	bool operator<(uint i) const
+	bool operator<(uint u) const
 	{
 		return (m_i < scaleForComparison(u));
 	}
@@ -441,7 +441,7 @@ public:
 	}
 	bool operator!=(uint u) const
 	{
-		return (m_i != scaleForComparison(i));
+		return (m_i != scaleForComparison(u));
 	}
 	bool operator<=(uint u) const
 	{

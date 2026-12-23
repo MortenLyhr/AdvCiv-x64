@@ -2,6 +2,8 @@
 #ifndef TRUE_STARTS_H
 #define TRUE_STARTS_H
 
+#include <memory>	// openciv4
+
 class CvPlayer;
 class PlotCircleIter;
 
@@ -117,7 +119,7 @@ private:
 			EagerEnumMap<PlayerTypes,scaled>& kPlayerWeights,
 			scaled rHumanMult = 1) const;
 	void calculatePlotWeights(CvPlayer const& kPlayer);
-	std::auto_ptr<PlotCircleIter> getSurroundings(CvPlayer const& kPlayer) const;
+	std::unique_ptr<PlotCircleIter> getSurroundings(CvPlayer const& kPlayer) const;
 	bool isBonusDiscouraged(CvPlot const& kPlot, CivilizationTypes eCiv,
 		BonusTypes eBonus = NO_BONUS) const
 	{

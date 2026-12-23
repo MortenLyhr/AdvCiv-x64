@@ -36,7 +36,7 @@ struct CvMapInitData // holds initialization info
 };
                                                       
                                                 
-BOOST_STATIC_ASSERT(sizeof(CvMapInitData) == 20);
+OC4_STATIC_ASSERT_32(sizeof(CvMapInitData) == 20);
 
 class CvMap /* advc.003e: */ : private boost::noncopyable
 {

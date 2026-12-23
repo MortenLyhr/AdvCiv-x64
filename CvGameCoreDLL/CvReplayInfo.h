@@ -158,6 +158,6 @@ protected:
 
 	CvString m_szModName;
 };
-BOOST_STATIC_ASSERT(sizeof(CvReplayInfo) == 336); // advc.003k
+OC4_STATIC_ASSERT_32(sizeof(CvReplayInfo) == 336); // advc.003k
 
 #endif

@@ -5785,7 +5785,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eTech != NO_TECH)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eTech).getDescription() :
+						CvWString(GC.getInfo(eTech).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eTech).getTextKeyWide()));
 			}
@@ -5797,7 +5797,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eUnit != NO_UNIT)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eUnit).getDescription() :
+						CvWString(GC.getInfo(eUnit).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eUnit).getTextKeyWide()));
 			}
@@ -5810,7 +5810,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eBuilding != NO_BUILDING)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eBuilding).getDescription() :
+						CvWString(GC.getInfo(eBuilding).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eBuilding).getTextKeyWide()));
 			}
@@ -5822,7 +5822,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eBonus != NO_BONUS)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eBonus).getDescription() :
+						CvWString(GC.getInfo(eBonus).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eBonus).getTextKeyWide()));
 			}
@@ -5834,7 +5834,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eImprovement != NO_IMPROVEMENT)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eImprovement).getDescription() :
+						CvWString(GC.getInfo(eImprovement).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eImprovement).getTextKeyWide()));
 			}
@@ -5846,7 +5846,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eGroup != NO_UNITCOMBAT)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eGroup).getDescription() :
+						CvWString(GC.getInfo(eGroup).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eGroup).getTextKeyWide()));
 			}
@@ -5858,7 +5858,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (ePromo != NO_PROMOTION)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(ePromo).getDescription() :
+						CvWString(GC.getInfo(ePromo).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(ePromo).getTextKeyWide()));
 			}
@@ -5870,7 +5870,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eCiv != NO_CIVILIZATION)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eCiv).getDescription() :
+						CvWString(GC.getInfo(eCiv).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eCiv).getTextKeyWide()));
 			}
@@ -5882,7 +5882,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eLeader != NO_LEADER)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eLeader).getDescription() :
+						CvWString(GC.getInfo(eLeader).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eLeader).getTextKeyWide()));
 			}
@@ -5894,7 +5894,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eReligion != NO_RELIGION)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eReligion).getDescription() :
+						CvWString(GC.getInfo(eReligion).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eReligion).getTextKeyWide()));
 			}
@@ -5906,7 +5906,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eCorporation != NO_CORPORATION)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eCorporation).getDescription() :
+						CvWString(GC.getInfo(eCorporation).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eCorporation).getTextKeyWide()));
 			}
@@ -5918,7 +5918,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eCivic != NO_CIVIC)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eCivic).getDescription() :
+						CvWString(GC.getInfo(eCivic).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eCivic).getTextKeyWide()));
 			}
@@ -5930,7 +5930,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eProject != NO_PROJECT)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eProject).getDescription() :
+						CvWString(GC.getInfo(eProject).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eProject).getTextKeyWide()));
 			}
@@ -5956,7 +5956,7 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct& widgetDataStruct,
 			if (eSpecialist != NO_SPECIALIST)
 			{
 				szBuffer.assign(bMinimal ?
-						GC.getInfo(eSpecialist).getDescription() :
+						CvWString(GC.getInfo(eSpecialist).getDescription()) :
 						gDLL->getText("TXT_KEY_MISC_HISTORICAL_INFO",
 						GC.getInfo(eSpecialist).getTextKeyWide()));
 			}

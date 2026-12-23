@@ -9012,9 +9012,9 @@ void CvGame::read(FDataStreamBase* pStream)
 		m_pRiseFall->read(pStream); // </advc.701>
 	{
 		clearReplayMessageMap();
-		ReplayMessageList::_Alloc::size_type iSize;
+		unsigned int iSize;
 		pStream->Read(&iSize);
-		for (ReplayMessageList::_Alloc::size_type i = 0; i < iSize; i++)
+		for (unsigned int i = 0; i < iSize; i++)
 		{
 			CvReplayMessage* pMessage = new CvReplayMessage(0);
 			if (pMessage != NULL)
@@ -9292,7 +9292,7 @@ void CvGame::write(FDataStreamBase* pStream)
 	// <advc.701>
 	if (isOption(GAMEOPTION_RISE_FALL))
 		m_pRiseFall->write(pStream); // </advc.701>
-	ReplayMessageList::_Alloc::size_type iSize = m_listReplayMessages.size();
+	unsigned int iSize = m_listReplayMessages.size();
 	pStream->Write(iSize);
 	for (ReplayMessageList::const_iterator it = m_listReplayMessages.begin();
 		it != m_listReplayMessages.end(); ++it)

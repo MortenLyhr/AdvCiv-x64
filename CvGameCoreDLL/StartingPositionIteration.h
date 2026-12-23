@@ -29,7 +29,7 @@ class StartingPositionIteration
 		EagerEnumMap<PlayerTypes,scaled> m_foundWeights;
 		EagerEnumMap<PlayerTypes,scaled> m_rivalMultipliers;
 	};
-	friend class NormalizationTarget; // Just to make SolutionAttributes visible
+	friend class ::NormalizationTarget; // Just to make SolutionAttributes visible
 
 public:
 	StartingPositionIteration();

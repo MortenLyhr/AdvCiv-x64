@@ -1625,7 +1625,7 @@ void StartingPositionIteration::currAltSites(PlayerTypes eCurrSitePlayer,
 		std::sort(otherAreasBySize.rbegin(), otherAreasBySize.rend());
 		for (size_t i = 0; i < otherAreasBySize.size() &&
 			// Consider at most 5 remote sites in total
-			i < std::min(3u, (size_t)std::max(0, 5 - iIsolatedSitesAdded)); i++)
+			i < std::min<size_t>(3, (size_t)std::max(0, 5 - iIsolatedSitesAdded)); i++)
 		{
 			AreaSiteMap::const_iterator pos = otherAreaSites.find(
 					kMap.getArea(otherAreasBySize[i].second));

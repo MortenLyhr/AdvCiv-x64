@@ -411,7 +411,7 @@ protected:
 /*  advc.003k: OK to increase the size of CvInitCore (and to update or remove this
 	assertion). Just make sure that new data members are added in the right place.
 	And think about whether they need to by synchronized in network games. */
-BOOST_STATIC_ASSERT(sizeof(CvInitCore) ==
+OC4_STATIC_ASSERT_32(sizeof(CvInitCore) ==
 		(sizeof(ArrayEnumMap<PlayerTypes,bool>) > 4 ? 448 : 424));
 // <advc>
 BOOST_STATIC_ASSERT(

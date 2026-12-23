@@ -17370,7 +17370,7 @@ void CvGameTextMgr::parseLeaderHeadHelp(CvWStringBuffer &szBuffer,
 #define trait_info(x) do { \
 	if (citySiteEval.is##x()) \
 	{ \
-		szBuffer.append(CvWString::format(L"%s"L#x, bFirst? L"" : L", ")); \
+		szBuffer.append(CvWString::format(L"%s" L"" #x, bFirst? L"" : L", ")); \
 		bFirst = false; \
 	} \
 } while (0)
@@ -17388,7 +17388,7 @@ void CvGameTextMgr::parseLeaderHeadHelp(CvWStringBuffer &szBuffer,
 #define flavour_info(x) do { \
 	if (kPlayer.AI_getFlavorValue(FLAVOR_##x)) \
 	{ \
-		szBuffer.append(CvWString::format(L"%s"L#x L"=%d", bFirst? L"" : L", ", \
+		szBuffer.append(CvWString::format(L"%s" L"" #x L"=%d", bFirst? L"" : L", ", \
 				kPlayer.AI_getFlavorValue(FLAVOR_##x))); \
 		bFirst = false; \
 	} \

@@ -304,7 +304,7 @@ public:
 	template<class InfoMap>
 	void SetVariableListTagPair(InfoMap& kMap, TCHAR const* szRootTagName)
 	{
-		XMLTagPairIterator<InfoMap::ValueType> it(*this, szRootTagName);
+		XMLTagPairIterator<typename InfoMap::ValueType> it(*this, szRootTagName);
 		for (std::pair<int,typename InfoMap::ValueType> pair = it.next();
 			pair.first != -1; pair = it.next())
 		{
@@ -327,7 +327,7 @@ public:
 				if (eLoopYield >= iSet)
 					break;
 				int iVal = piTmp[eLoopYield];
-				kMap.insert(eLoopYield, safeIntCast<typename kMap::ValueType>(iVal));
+				kMap.insert(eLoopYield, safeIntCast<typename InfoMap::ValueType>(iVal));
 			}
 			delete piTmp;
 		}
@@ -356,7 +356,7 @@ public:
 	void SetVariableListTagRate(EncodableMap& kMap, TCHAR const* szTagName,
 		TCHAR const* szKeyTagName = NULL, TCHAR const* szRateTagName = NULL)
 	{
-		XMLTagPairRateIterator<EncodableMap::enc_map_t> it(
+		XMLTagPairRateIterator<typename EncodableMap::enc_map_t> it(
 				*this, szTagName, szKeyTagName, szRateTagName);
 		for (std::pair<int,typename EncodableMap::enc_map_t::enc_t> pair = it.next();
 			pair.first != -1; pair = it.next())
@@ -364,7 +364,7 @@ public:
 			/*	This wouldn't allow multiple rate changes per outer key -
 				which need to be allowed for a handful of random events. */
 			//kMap.insert(pair.first, pair.second);
-			EncodableMap::enc_map_t innerMap(pair.second);
+			typename EncodableMap::enc_map_t innerMap(pair.second);
 			int iIter = 0;
 			for (std::pair<typename EncodableMap::enc_map_t::EnumType,int> innerPair;
 				innerMap.nextNonDefaultPair<int>(iIter, innerPair); )
@@ -462,7 +462,7 @@ private:
 	template <class T>
 	void LoadGlobalClassInfo(std::vector<T*>& aInfos, const char* szFileRoot,
 			const char* szFileDirectory, const char* szXmlPath, bool bTwoPass,
-			CvCacheObject* (CvDLLUtilityIFaceBase::*pArgFunction)(TCHAR const*) = NULL);
+			CvCacheObject* (CvDLLUtilityIFaceBase::*pArgFunction)(TCHAR const*) = nullptr);
 	template <class T>
 	void SetGlobalClassInfo(std::vector<T*>& aInfos, const char* szTagName, bool bTwoPass,
 			bool bFinalCall = false); // advc.xmldefault
@@ -493,7 +493,7 @@ private:
 };
 
 // Size 20 also seems OK, 28 definitely not, causes Wine to crash.
-BOOST_STATIC_ASSERT(sizeof(CvXMLLoadUtility) == 16);
+OC4_STATIC_ASSERT_32(sizeof(CvXMLLoadUtility) == 16);
 
 #ifdef _USRDLL
 // inlines / templates ...

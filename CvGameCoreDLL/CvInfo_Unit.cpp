@@ -643,7 +643,7 @@ const TCHAR* CvUnitInfo::getEarlyArtDefineTag(int i, UnitArtStyleTypes eStyle) c
 				return pcTag;
 		}
 	}
-	return (m_paszEarlyArtDefineTags) ? m_paszEarlyArtDefineTags[i] : NULL;
+	return (m_paszEarlyArtDefineTags) ? m_paszEarlyArtDefineTags[i].c_str() : NULL;	// openciv4: no pointer into a copy
 }
 
 void CvUnitInfo::setEarlyArtDefineTag(int i, const TCHAR* szVal)
@@ -665,7 +665,7 @@ const TCHAR* CvUnitInfo::getLateArtDefineTag(int i, UnitArtStyleTypes eStyle) co
 				return pcTag;
 		}
 	}
-	return (m_paszLateArtDefineTags) ? m_paszLateArtDefineTags[i] : NULL;
+	return (m_paszLateArtDefineTags) ? m_paszLateArtDefineTags[i].c_str() : NULL;	// openciv4: no pointer into a copy
 }
 
 void CvUnitInfo::setLateArtDefineTag(int i, const TCHAR* szVal)
@@ -687,7 +687,7 @@ const TCHAR* CvUnitInfo::getMiddleArtDefineTag(int i, UnitArtStyleTypes eStyle) 
 				return pcTag;
 		}
 	}
-	return (m_paszMiddleArtDefineTags) ? m_paszMiddleArtDefineTags[i] : NULL;
+	return (m_paszMiddleArtDefineTags) ? m_paszMiddleArtDefineTags[i].c_str() : NULL;	// openciv4: no pointer into a copy
 }
 
 void CvUnitInfo::setMiddleArtDefineTag(int i, const TCHAR* szVal)
@@ -699,7 +699,7 @@ void CvUnitInfo::setMiddleArtDefineTag(int i, const TCHAR* szVal)
 const TCHAR* CvUnitInfo::getUnitNames(int i) const
 {
 	FAssertBounds(0, getNumUnitNames(), i);
-	return (m_paszUnitNames) ? m_paszUnitNames[i] : NULL;
+	return (m_paszUnitNames) ? m_paszUnitNames[i].c_str() : NULL;	// openciv4: no pointer into a copy
 }
 
 const TCHAR* CvUnitInfo::getFormationType() const

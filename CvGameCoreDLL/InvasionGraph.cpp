@@ -1440,7 +1440,7 @@ SimulationStep* InvasionGraph::Node::step(scaled rArmyPortionDefender,
 	scaled rDefendingArmyPow;
 	scaled rDefArmyPortion = scaled::min(1, (bSneakAttack ? fixp(0.375) : fixp(0.5)) /
 			// More units rallied at the first few cities that are attacked
-			scaled(kDefender.m_cityLosses.size() + 1).sqrt() + iRallied * fixp(0.25));
+			scaled((uint)kDefender.m_cityLosses.size() + 1).sqrt() + iRallied * fixp(0.25));
 	if (iRemainingCitiesDef == 1)
 		rDefArmyPortion = 1;
 	else if (!kDefender.m_bHasClashed)

@@ -1794,13 +1794,13 @@ std::pair<int,T> CvXMLLoadUtility::XMLTagPairIterator<T>::next()
 }
 
 // Explicit instantiations
-template CvXMLLoadUtility::XMLTagPairIterator<int>;
-template CvXMLLoadUtility::XMLTagPairIterator<bool>;
-template CvXMLLoadUtility::XMLTagPairIterator<float>;
-template CvXMLLoadUtility::XMLTagPairIterator<short>;
-template CvXMLLoadUtility::XMLTagPairIterator<char>;
+template class CvXMLLoadUtility::XMLTagPairIterator<int>;
+template class CvXMLLoadUtility::XMLTagPairIterator<bool>;
+template class CvXMLLoadUtility::XMLTagPairIterator<float>;
+template class CvXMLLoadUtility::XMLTagPairIterator<short>;
+template class CvXMLLoadUtility::XMLTagPairIterator<char>;
 #define INSTANTIATE_XML_TAG_PAIR_ITERATOR(EnumPrefix, Dummy) \
-	template CvXMLLoadUtility::XMLTagPairIterator<EnumPrefix##Types>;
+	template class CvXMLLoadUtility::XMLTagPairIterator<EnumPrefix##Types>;
 DO_FOR_EACH_DYN_INFO_TYPE(INSTANTIATE_XML_TAG_PAIR_ITERATOR);
 DO_FOR_EACH_STATIC_INFO_TYPE(INSTANTIATE_XML_TAG_PAIR_ITERATOR);
 #undef INSTANTIATE_XML_TAG_PAIR_ITERATOR
@@ -1906,10 +1906,10 @@ CvXMLLoadUtility::XMLTagPairRateIterator<EncodableMap>::next()
 }
 
 // Explicit instantiations
-template CvXMLLoadUtility::XMLTagPairRateIterator<YieldChangeMap>;
-template CvXMLLoadUtility::XMLTagPairRateIterator<YieldPercentMap>;
-template CvXMLLoadUtility::XMLTagPairRateIterator<CommerceChangeMap>;
-template CvXMLLoadUtility::XMLTagPairRateIterator<CommercePercentMap>;
+template class CvXMLLoadUtility::XMLTagPairRateIterator<YieldChangeMap>;
+template class CvXMLLoadUtility::XMLTagPairRateIterator<YieldPercentMap>;
+template class CvXMLLoadUtility::XMLTagPairRateIterator<CommerceChangeMap>;
+template class CvXMLLoadUtility::XMLTagPairRateIterator<CommercePercentMap>;
 // </advc.enum>
 
 void CvXMLLoadUtility::SetVariableListTagPair(CvString **ppszList,

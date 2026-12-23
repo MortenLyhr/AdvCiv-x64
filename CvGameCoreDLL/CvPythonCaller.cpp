@@ -69,7 +69,7 @@
 	DO(DO_HOLY_CITY_TECH) \
 	DO(IS_ACTION_RECOMMENDED) \
 	/* </advc.003y> */
-enum CallbackDefines
+enum CallbackDefines : int	// openciv4
 {
 	DO_FOR_EACH_CALLBACK_DEFINE(MAKE_ENUMERATOR)
 	NUM_CALLBACK_DEFINES

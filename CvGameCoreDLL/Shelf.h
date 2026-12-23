@@ -6,7 +6,7 @@
 class CvPlot;
 class CvUnit;
 class RandPlotWeightMap; // (see CvMap::syncRandPlot)
-enum RandPlotFlags;
+enum RandPlotFlags : int;	// openciv4
 
 /*	advc.300: New class representing a continental shelf, akin to a CvArea
 	(but inheriting from that class isn't practical).

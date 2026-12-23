@@ -77,7 +77,7 @@ protected:
 	int polarHeight(); // advc.tsl
 };
 
-BOOST_STATIC_ASSERT(sizeof(CvFractal) == 44); // advc.003k
+OC4_STATIC_ASSERT_32(sizeof(CvFractal) == 44); // advc.003k
 
 OVERLOAD_BITWISE_OPERATORS(CvFractal::Flags) // advc.enum
 

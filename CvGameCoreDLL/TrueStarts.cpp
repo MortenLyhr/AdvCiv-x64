@@ -11,7 +11,7 @@
 #include "PlotRange.h"
 #include "BBAILog.h"
 
-using std::auto_ptr;
+using std::unique_ptr;
 
 // To enable, toggle 'false' to 'true' and also enable BBAI map logging.
 #define IFLOG if (bLog && gMapLogLevel > 0 && false)
@@ -1158,7 +1158,7 @@ void TrueStarts::changeCivs()
 		IFLOG rAvgFitness += m_fitnessVals.at(itPlayer->getID()).get(eCiv, eLeader);
 	}
 	IFLOG if(rAvgFitness!=0) logBBAI("Avg. fitness val: %d\n\n",
-			(rAvgFitness / m_truPlayers.size()).round());
+			(rAvgFitness / (uint)m_truPlayers.size()).round());
 }
 
 
@@ -1240,7 +1240,7 @@ TrueStarts::SurroundingsStats::SurroundingsStats(CvPlayer const& kPlayer,
 {
 	CvPlot const& kStart = *kPlayer.getStartingPlot();
 	bool const bSmallMap = (GC.getMap().getWorldSize() <= 2);
-	auto_ptr<PlotCircleIter> pSurroundings = kTruStarts.getSurroundings(kPlayer);
+	unique_ptr<PlotCircleIter> pSurroundings = kTruStarts.getSurroundings(kPlayer);
 	for (PlotCircleIter& itPlot = *pSurroundings; itPlot.hasNext(); ++itPlot)
 	{
 		scaled const rWeight = kTruStarts.m_plotWeights.get(
@@ -1543,7 +1543,7 @@ int TrueStarts::calcFitness(CvPlayer const& kPlayer, CivilizationTypes eCiv,
 			that the order of plot traversal is a spiral away from the center. */
 		EagerEnumMap<BonusTypes,int> aeiEncouragedCount;
 		EagerEnumMap<BonusTypes,int> aeiDiscouragedCount;
-		auto_ptr<PlotCircleIter> pSurroundings = getSurroundings(kPlayer);
+		unique_ptr<PlotCircleIter> pSurroundings = getSurroundings(kPlayer);
 		for (PlotCircleIter& itPlot = *pSurroundings; itPlot.hasNext(); ++itPlot)
 		{
 			scaled const rWeight = m_plotWeights.get(
@@ -1841,7 +1841,7 @@ int TrueStarts::calcFitness(CvPlayer const& kPlayer, CivilizationTypes eCiv,
 void TrueStarts::calculatePlotWeights(CvPlayer const& kPlayer)
 {
 	CvPlot const& kStart = *kPlayer.getStartingPlot();
-	auto_ptr<PlotCircleIter> pSurroundings = getSurroundings(kPlayer);
+	unique_ptr<PlotCircleIter> pSurroundings = getSurroundings(kPlayer);
 	for (PlotCircleIter& itPlot = *pSurroundings; itPlot.hasNext(); ++itPlot)
 	{
 		scaled const rDistWeight = distWeight(kStart, *itPlot, itPlot.radius());
@@ -1870,9 +1870,9 @@ void TrueStarts::calculatePlotWeights(CvPlayer const& kPlayer)
 }
 
 
-auto_ptr<PlotCircleIter> TrueStarts::getSurroundings(CvPlayer const& kPlayer) const
+unique_ptr<PlotCircleIter> TrueStarts::getSurroundings(CvPlayer const& kPlayer) const
 {
-	return auto_ptr<PlotCircleIter>(
+	return unique_ptr<PlotCircleIter>(
 			new PlotCircleIter(*kPlayer.getStartingPlot(),
 			m_radii.get(kPlayer.getID())));
 }

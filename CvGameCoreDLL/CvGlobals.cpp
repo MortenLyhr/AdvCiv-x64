@@ -1058,7 +1058,7 @@ namespace // advc
 	template <class T>
 	void deleteInfoArray(std::vector<T*>& array)
 	{
-		for (std::vector<T*>::iterator it = array.begin(); it != array.end(); ++it)
+		for (typename std::vector<T*>::iterator it = array.begin(); it != array.end(); ++it)
 		{
 			SAFE_DELETE(*it);
 		}
@@ -1086,7 +1086,7 @@ namespace // advc
 		}
 
 		int iIndex = 0;
-		for (std::vector<T*>::iterator it = array.begin(); it != array.end(); ++it)
+		for (typename std::vector<T*>::iterator it = array.begin(); it != array.end(); ++it)
 		{
 			(*it)->read(pStream);
 			/*	advc (note): This function should be a CvGlobals member instead of
@@ -1109,7 +1109,7 @@ namespace // advc
 		int iSize = sizeof(T);
 		pStream->Write(iSize);
 		pStream->Write(array.size());
-		for (std::vector<T*>::iterator it = array.begin(); it != array.end(); ++it)
+		for (typename std::vector<T*>::iterator it = array.begin(); it != array.end(); ++it)
 		{
 			(*it)->write(pStream);
 		}

@@ -4638,7 +4638,7 @@ CvString CvPlot::pickFeatureDummyTag(int mouseX, int mouseY)
 	FAssertMsg(m_pFeatureSymbol != NULL, "[Jason] No feature symbol.");
 	if(m_pFeatureSymbol != NULL)
 		return gDLL->getFeatureIFace()->pickDummyTag(m_pFeatureSymbol, mouseX, mouseY);
-	return NULL;
+	return CvString();	// openciv4: was NULL
 }
 
 

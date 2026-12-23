@@ -14,7 +14,9 @@ void CvWString::Copy(const char* s)
 		return;
 	} // </advc.001>
 	wchar *w = new wchar[strlen(s) + 1];
-	swprintf(w, L"%S", s); // convert
+	size_t const iLen = strlen(s);
+	for (size_t i = 0; i <= iLen; ++i)	// openciv4: byte for byte, as the C locale does on Windows
+		w[i] = (unsigned char)s[i];
 	assign(w);
 	delete [] w;
 }
@@ -62,8 +64,10 @@ void CvString::Copy(const wchar* w)
 		clear();
 		return;
 	} // </advc.001>
-	char *s = new char[wcslen(w) + 1];
-	sprintf(s, "%S", w); // convert
+	size_t const iLen = wcslen(w);
+	char *s = new char[iLen + 1];
+	for (size_t i = 0; i <= iLen; ++i)	// openciv4: byte for byte, as the C locale does on Windows
+		s[i] = (char)w[i];
 	assign(s);
 	delete [] s;
 }

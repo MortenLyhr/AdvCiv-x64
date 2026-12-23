@@ -2,7 +2,7 @@
 #define CIV4_DLL_PYTHON_EVENTS_H
 
 class CyArgsList;
-enum CallbackDefines; // advc.003y
+enum CallbackDefines : int;	// openciv4 // advc.003y
 
 class CvDllPythonEvents
 {

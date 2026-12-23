@@ -217,7 +217,7 @@ public:
                                                                           
 BOOST_STATIC_ASSERT(sizeof(CvWString) == sizeof(std::wstring));
 BOOST_STATIC_ASSERT(sizeof(CvString) == sizeof(std::string));
-BOOST_STATIC_ASSERT(sizeof(CvWStringBuffer) == 12);                
+OC4_STATIC_ASSERT_32(sizeof(CvWStringBuffer) == 12);                
 
           
                                                                                           

@@ -95,6 +95,12 @@ template<class Derived, // CRT pattern (just for the setNextFromCache function)
 	class AgentType, AgentStatusPredicate eSTATUS, AgentRelationPredicate eRELATION, class AgentAIType>
 class AgentIterator : ExplicitAgentIterator<AgentType, eSTATUS, eRELATION, AgentAIType>
 {
+	// openciv4: names of a dependent base have to be named
+	typedef ExplicitAgentIterator<AgentType, eSTATUS, eRELATION, AgentAIType> Base_;
+	using Base_::eCACHE_SUBSETEQ;
+	using Base_::eCACHE_SUPER;
+	using Base_::m_pAgents;
+	using Base_::passFilters;
 public:
 	bool hasNext() const
 	{
@@ -272,6 +278,12 @@ class RandAgentIterator : public RandAgentIteratorBase
 {
 	friend class RandAgentIteratorBase;
 protected:
+	// openciv4: names of a dependent base have to be named
+	using RandAgentIteratorBase::m_pCache;
+	using RandAgentIteratorBase::m_pNext;
+	using RandAgentIteratorBase::m_iPos;
+	using RandAgentIteratorBase::m_iCacheSize;
+	using RandAgentIteratorBase::generateNext;
 	int* m_aiShuffledIndices;
 
 	RandAgentIterator(CvRandom& kRand, TeamTypes eTeam = NO_TEAM)
@@ -302,6 +314,12 @@ class FwdAgentIterator : public FwdAgentIteratorBase
 {
 	friend class FwdAgentIteratorBase;
 protected:
+	// openciv4: names of a dependent base have to be named
+	using FwdAgentIteratorBase::m_pCache;
+	using FwdAgentIteratorBase::m_pNext;
+	using FwdAgentIteratorBase::m_iPos;
+	using FwdAgentIteratorBase::m_iCacheSize;
+	using FwdAgentIteratorBase::generateNext;
 	FwdAgentIterator(TeamTypes eTeam = NO_TEAM) : FwdAgentIteratorBase(eTeam)
 	{
 		generateNext();
@@ -329,7 +347,7 @@ public: \
 	{} \
 	PlayerClassName##Iter& operator++() \
 	{ \
-		generateNext(); \
+		this->generateNext(); \
 		return *this; \
 	} \
 }; \
@@ -342,7 +360,7 @@ public: \
 	{} \
 	PlayerClassName##RandIter& operator++() \
 	{ \
-		generateNext(); \
+		this->generateNext(); \
 		return *this; \
 	} \
 };
@@ -364,7 +382,7 @@ public: \
 	} \
 	TeamClassName##Iter& operator++() \
 	{ \
-		generateNext(); \
+		this->generateNext(); \
 		return *this; \
 	} \
 }; \
@@ -379,7 +397,7 @@ public: \
 	} \
 	TeamClassName##RandIter& operator++() \
 	{ \
-		generateNext(); \
+		this->generateNext(); \
 		return *this; \
 	} \
 };
@@ -399,7 +417,7 @@ public: \
 	explicit IterClassName##Iter(TeamTypes eTeam) : PlayerClassName##Iter<ALIVE,MEMBER_OF>(eTeam) {} \
 	IterClassName##Iter& operator++() \
 	{ \
-		generateNext(); \
+		this->generateNext(); \
 		return *this; \
 	} \
 };
