@@ -8,7 +8,7 @@
 using namespace TeamPath;
 
 template<Mode eMODE>
-void TeamPathFinder<eMODE>::reset(CvTeam const* pWarTarget = NULL, int iMaxPath = -1)
+void TeamPathFinder<eMODE>::reset(CvTeam const* pWarTarget, int iMaxPath)
 {
 	FAssert(pWarTarget != m_pTeam);
 	this->resetNodes();
