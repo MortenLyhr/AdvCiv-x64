@@ -1016,7 +1016,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 					for (size_t i = 0; i < apStrings.size(); i++)
 					{
 						szEffects.append(*apStrings[i]);
-						szEffects.append(i + 1 == apStrings.size() ? L"."SZSEP : L", ");
+						szEffects.append(i + 1 == apStrings.size() ? L"." SZSEP : L", ");
 					}
 					if (TEAMID(eUnitOwner) == eObs)
 						bTeamUnitAffected = true;
@@ -1048,7 +1048,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 					for (size_t i = 0; i < apStrings.size(); i++)
 					{
 						szEffects.append(*apStrings[i]);
-						szEffects.append(i + 1 == apStrings.size() ? L"."SZSEP : L", ");
+						szEffects.append(i + 1 == apStrings.size() ? L"." SZSEP : L", ");
 					}
 					if (TEAMID(eUnitOwner) == eObs)
 						bTeamUnitAffected = true;
@@ -1121,7 +1121,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 				for (size_t i = 0; i < apStrings.size(); i++)
 				{
 					szEffects.append(*apStrings[i]);
-						szEffects.append(i + 1 == apStrings.size() ? L"."SZSEP : L", ");
+						szEffects.append(i + 1 == apStrings.size() ? L"." SZSEP : L", ");
 				}
 			}
 			else if (bAnyCityRevealed && iNUKE_BUILDING_DESTRUCTION_PROB > 0)
@@ -1201,7 +1201,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 				for (size_t i = 0; i < apStrings.size(); i++)
 				{
 					szEffects.append(*apStrings[i]);
-					szEffects.append(i + 1 == apStrings.size() ? L"."SZSEP : L", ");
+					szEffects.append(i + 1 == apStrings.size() ? L"." SZSEP : L", ");
 				}
 			}
 		}

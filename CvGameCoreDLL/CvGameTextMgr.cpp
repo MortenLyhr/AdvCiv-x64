@@ -6597,7 +6597,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString,
 		{
 			bool bStarted = false;
 			CvWString szStart;
-			szStart.Format(L"\n"SETCOLR L"(%s", TEXT_COLOR("COLOR_LIGHT_GREY"),
+			szStart.Format(L"\n" SETCOLR L"(%s", TEXT_COLOR("COLOR_LIGHT_GREY"),
 					gDLL->getText("TXT_KEY_ACTUAL_EFFECTS").GetCString());
 			{
 				int aiYields[NUM_YIELD_TYPES];
@@ -10073,7 +10073,7 @@ void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer,
 
 	bool bStarted = false;
 	CvWString szStart;
-	szStart.Format(L"\n"SETCOLR L"(%s", TEXT_COLOR("COLOR_LIGHT_GREY"),
+	szStart.Format(L"\n" SETCOLR L"(%s", TEXT_COLOR("COLOR_LIGHT_GREY"),
 			gDLL->getText("TXT_KEY_ACTUAL_EFFECTS").GetCString());
 
 	// Defense
