@@ -3183,7 +3183,6 @@ void CvPlot::removeGoody()
 // advc: Deprecated; see comment in header.
 bool CvPlot::isCityExternal(bool bCheckImprovement, TeamTypes eForTeam) const
 {
-#error clean copy: a line of code was taken out here
 	if (!bCheckImprovement)
 		return isCity();
 	if (!isImproved() || !GC.getInfo(getImprovementType()).isActsAsCity())

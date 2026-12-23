@@ -2154,7 +2154,9 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct,
 						}
 						if (bAnyCorpSpread)
 						{
-#error clean copy: a line was taken out here
+							// openciv4: the text naming corporations was lost to the clean copy; the general refusal instead
+							szBuffer.append(gDLL->getText("TXT_KEY_MUST_REFUSE_GIFT",
+									kRecipient.getNameKey()));
 							break;
 						}
 					} // </advc.093>

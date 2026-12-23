@@ -2830,7 +2830,7 @@ void CvGame::handleDiplomacySetAIComment(DiploCommentTypes eComment) const
 // advc.092c:
 void CvGame::setHelpTextAreaWidth(float fWidth)
 {
-#error clean copy: a line of code was taken out here
+	// openciv4: SelfMod is not part of this port
 }
 
 // <advc.004x>
@@ -2858,8 +2858,7 @@ void CvGame::setScreenDimensions(int iWidth, int iHeight)
 	CvGlobals::getInstance().updateCityCamDist(); // advc.004m
 	/*	<advc.092b> Do this as soon as we know the screen dimensions, before
 		a plot indicator gets created for the initially selected units. */
-	if (m_iScreenHeight > 0)
-#error clean copy: a line of code was taken out here
+	// openciv4: SelfMod is not part of this port
 }
 
 int CvGame::getScreenWidth() const

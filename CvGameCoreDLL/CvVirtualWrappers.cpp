@@ -14,7 +14,7 @@
                                                                   
                                                                          
                                                                   
-#error clean copy: a line of code was taken out here
+#define reportCall // openciv4: a logging aid
 
 // CvPlayer ...
 

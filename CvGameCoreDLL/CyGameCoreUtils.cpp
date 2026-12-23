@@ -268,5 +268,5 @@ int cyGetEspionageModifier(int iOurTeam, int iTargetTeam)
 // advc.092b:
 void cyUpdatePlotIndicatorSize()
 {
-#error clean copy: a line of code was taken out here
+	// openciv4: SelfMod is not part of this port
 }

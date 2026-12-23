@@ -153,8 +153,6 @@ public:
 	eVariableType	m_eType;		// The type of data contained in this variable
 };
 BOOST_STATIC_ASSERT(sizeof(FVariable) == 24); // advc.003k
-#error clean copy: a line was taken out here
-	16 for the union and padding. A little weird, but must stay this way.) */
 
 typedef stdext::hash_map<std::string, FVariable*> FVariableHash;
 

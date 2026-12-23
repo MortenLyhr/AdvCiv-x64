@@ -11237,7 +11237,6 @@ CvPopupInfo* CvPlayer::popFrontPopup()
 
 const CvPopupQueue& CvPlayer::getPopups() const
 {
-#error clean copy: a line of code was taken out here
 	return m_listPopups;
 }
 
@@ -19340,7 +19339,7 @@ void CvPlayer::getGlobeLayerColors(GlobeLayerTypes eGlobeLayerType, int iOption,
 	CvGame const& kGame = GC.getGame();
 	// <advc.004z>
 	if (kGame.getTurnSlice() <= 0 || // Too early; player options not yet set.
-#error clean copy: a line of code was taken out here
+		false) // openciv4: a second condition was lost to the clean copy
 	{	/*	(No use in setting the GlobeLayer_DIRTY_BIT - caller won't have cleared
 			it yet. But the dirty bit seems to get set again at least once before
 			initialization is through. So we're actually saving a little time here.) */

@@ -81,10 +81,8 @@ OVERLOAD_BITWISE_OPERATORS(MovementFlags)
 	#define USER_CHANNEL_PREFIX								"#civ4buser!"
 	// Version Verification files and folders
 	#ifdef _DEBUG
-#error clean copy: a line of code was taken out here
 		#define CIV4_DLL_FILE								".\\Assets\\CvGameCoreDLL_DEBUG.dll"
 	#else
-#error clean copy: a line of code was taken out here
 		#define CIV4_DLL_FILE								".\\Assets\\CvGameCoreDLL.dll"
 	#endif
 	#define CIV4_SHADERS									".\\Shaders\\FXO"

@@ -24,10 +24,10 @@ bool FAssertDlg( const char*, const char*, const char*, unsigned int,
 // <advc.006h>: Evaluate expr once more when debugging
 #ifdef _DEBUG
 	#define BREAK_FOR_DEBUGGER(expr) \
-			{ _asm int 3 } \
+			{ __debugbreak(); } \
 			(expr);
 #else
-	#define BREAK_FOR_DEBUGGER(expr) { _asm int 3 }
+	#define BREAK_FOR_DEBUGGER(expr) { __debugbreak(); }
 #endif // </advc.006h>
 
 #define FAssert(expr) \

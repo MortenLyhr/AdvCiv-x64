@@ -61,12 +61,12 @@ void DumpMemUsage(const char* fn, int line);
 
 #define DUMP_MEMORY_USAGE()	DumpMemUsage(__FUNCTION__,__LINE__);
 #define MEMORY_TRACK()	CMemoryTrack __memoryTrack(__FUNCTION__, true);
-#error clean copy: a line was taken out here
+#define MEMORY_TRACK_EXEMPT()	CMemoryTrack __memoryTrackExempt(NULL, false);
 #define MEMORY_TRACE_FUNCTION()	CMemoryTrace __memoryTrace(__FUNCTION__);
 #else
 #define DUMP_MEMORY_USAGE()
 #define	MEMORY_TRACK()
-#error clean copy: a line was taken out here
+#define MEMORY_TRACK_EXEMPT()
 #define MEMORY_TRACE_FUNCTION()
 #endif
 

@@ -284,37 +284,10 @@ void CvGlobals::clearTypesMap()
 	if (m_VarSystem)
 		m_VarSystem->UnInit();
 }
-#error clean copy: a part was taken out here
-
-
-
-
-
-
-
-
-
-
-
-
-
+// openciv4: a part was taken out here (clean copy)
 void CvGlobals::testInstallLocation()
 {
-	/*	(Would be nice to disable this check through a global define in XML, but this
-		needs to happen long before XML gets loaded. Therefore, the theme path also
-		can't be checked here, CvArtFileMgr::testThemePath will handle it.) */
-#error clean copy: a line was taken out here
-	std::string sNameDll = GetCurrentDirectory(true);
-#error clean copy: a line was taken out here
-#error clean copy: a line was taken out here
-		return;
-	CvString sMsg = "The mod does not appear to be installed in\n"
-#error clean copy: a line was taken out here
-			"May not be able to locate the UI theme this way.";
-	char szMessage[1024];
-	sprintf(szMessage, sMsg);
-	CvString sHeading = "Invalid mod install location";
-	gDLL->MessageBox(szMessage, sHeading);
+	// openciv4: mods are found in any folder here, so there is nothing to test
 } // </advc.002b>
 
 
@@ -821,20 +794,7 @@ void CvGlobals::setDEFAULT_SPECIALIST(int iValue)
 {
 	m_eDEFAULT_SPECIALIST = (SpecialistTypes)iValue;
 }               
-#error clean copy: a part was taken out here
-
-
-
-
-
-
-
-
-
-
-
-
-
+// openciv4: a part was taken out here (clean copy)
 int CvGlobals::getDefineINT(char const* szName,
 	// BETTER_BTS_AI_MOD, 02/21/10, jdog5000: START
 	int iDefault) const
