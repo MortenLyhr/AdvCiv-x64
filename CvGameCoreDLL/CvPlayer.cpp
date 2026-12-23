@@ -1280,7 +1280,7 @@ std::vector<std::pair<int,int> > CvPlayer::findStartingAreas(
 	}
 	//return iBestArea; // <kekm.35>
 	VectorPairSecondGreaterComparator kComparator;
-	std::sort(areas_by_value.begin(), areas_by_value.end(), kComparator);
+	std::stable_sort(areas_by_value.begin(), areas_by_value.end(), kComparator);
 	// advc: No need to consider every little island
 	areas_by_value.resize(std::min<int>(areas_by_value.size(),
 			PlayerIter<CIV_ALIVE>::count()));
@@ -11485,7 +11485,7 @@ void CvPlayer::addEspionageReminderMsg(TeamTypes eTarget, CvPlot const* pAt) con
 		if (iPts > 0)
 			aieTargets.push_back(std::make_pair(iPts, itRival->getID()));
 	}
-	std::sort(aieTargets.rbegin(), aieTargets.rend());
+	std::stable_sort(aieTargets.rbegin(), aieTargets.rend());
 	bool bFirst = true;
 	for (size_t i = 0; i < aieTargets.size(); i++)
 	{

@@ -91,7 +91,7 @@ void CvXMLLoadUtility::ResetGlobalEffectInfo()
 	for (int i = 0; i < kGlobals.getNumEffectInfos(); ++i)
 		SAFE_DELETE(kGlobals.m_paEffectInfo[i]);
 	kGlobals.m_paEffectInfo.clear();
-	LoadGlobalClassInfo(kGlobals.m_paEffectInfo, "CIV4EffectInfos", "Misc", "Civ4EffectInfos/EffectInfos/EffectInfo", false, false);
+	LoadGlobalClassInfo(kGlobals.m_paEffectInfo, "CIV4EffectInfos", "Misc", "Civ4EffectInfos/EffectInfos/EffectInfo", false, nullptr);
 }
 
 // advc.003j: Unused (always was, apparently)

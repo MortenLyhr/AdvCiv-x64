@@ -434,7 +434,7 @@ void StartingPositionIteration::PotentialSites::closestPlayers(
 	if (iShortestDist > iRemoteSiteThresh)
 		return;
 	// Probably faster w/o sorting
-	//std::sort(aiePlayersByDistance.begin(), aiePlayersByDistance.end());
+	//std::stable_sort(aiePlayersByDistance.begin(), aiePlayersByDistance.end());
 	int const iDistThresh = std::min(2 * iShortestDist, iRemoteSiteThresh);
 	for (size_t i = 0; i < aiePlayersByDistance.size(); i++)
 	{
@@ -498,7 +498,7 @@ void StartingPositionIteration::PotentialSites::updateCurrSites(bool bUpdateCell
 				m_sitesClosestToCurrSite[aClosestPlayers[i]]->insert(ePlotNum);
 		}
 	}
-	std::sort(m_remoteSitesByAreaSize.rbegin(), m_remoteSitesByAreaSize.rend());
+	std::stable_sort(m_remoteSitesByAreaSize.rbegin(), m_remoteSitesByAreaSize.rend());
 }
 
 
@@ -987,7 +987,7 @@ void StartingPositionIteration::SpaceEvaluator::computeSpaceValue(PlayerTypes eP
 	{
 		std::ostringstream out;
 		out << "\nSpace breakdown for player" << ePlayer << "\n";
-		std::sort(aSpaceBreakDown.rbegin(),aSpaceBreakDown.rend());
+		std::stable_sort(aSpaceBreakDown.rbegin(),aSpaceBreakDown.rend());
 		uscaled rSumZero, rSumOne, rSumTwo, rSum3to9;
 		for(size_t i = 0; i < aSpaceBreakDown.size(); i++) {
 			if(aSpaceBreakDown[i].first.round() > 1)
@@ -1376,7 +1376,7 @@ scaled StartingPositionIteration::computeRivalDistFactors(
 // Need this little formula in two places. Param isn't const b/c I need to sort it.
 scaled StartingPositionIteration::weightedDistance(vector<short>& kDistances)
 {
-	std::sort(kDistances.begin(), kDistances.end());
+	std::stable_sort(kDistances.begin(), kDistances.end());
 	scaled r;
 	scaled rSumOfWeights;
 	for (size_t i = 0; i < kDistances.size(); i++)
@@ -1559,7 +1559,7 @@ void StartingPositionIteration::currAltSites(PlayerTypes eCurrSitePlayer,
 					m_pPathDists->d(kCurrSite, kAltSite), *itSite));
 		}
 	}
-	std::sort(altSitesByDist.begin(), altSitesByDist.end());
+	std::stable_sort(altSitesByDist.begin(), altSitesByDist.end());
 	/*	Depending on how evenly the potential sites are distributed, a cell could
 		contain a few dozen of them. Don't need that many alternatives. */
 	while (altSitesByDist.size() > 6)
@@ -1622,7 +1622,7 @@ void StartingPositionIteration::currAltSites(PlayerTypes eCurrSitePlayer,
 			otherAreasBySize.push_back(make_pair(
 					it->first->getNumTiles(), it->first->getID()));
 		}
-		std::sort(otherAreasBySize.rbegin(), otherAreasBySize.rend());
+		std::stable_sort(otherAreasBySize.rbegin(), otherAreasBySize.rend());
 		for (size_t i = 0; i < otherAreasBySize.size() &&
 			// Consider at most 5 remote sites in total
 			i < std::min<size_t>(3, (size_t)std::max(0, 5 - iIsolatedSitesAdded)); i++)
@@ -1664,7 +1664,7 @@ void StartingPositionIteration::currAltSites(PlayerTypes eCurrSitePlayer,
 			delete it->second;
 		}
 		// Sort again now that remote sites are in
-		std::sort(altSitesByDist.begin(), altSitesByDist.end());
+		std::stable_sort(altSitesByDist.begin(), altSitesByDist.end());
 	}
 	for (size_t i = 0; i < altSitesByDist.size(); i++)
 		kAltSitesByPriority.push_back(altSitesByDist[i]);
@@ -1836,7 +1836,7 @@ void StartingPositionIteration::doIterations(PotentialSites& kPotentialSites)
 		}
 		if (currSitesByOutlierVal.empty())
 			return;
-		std::sort(currSitesByOutlierVal.rbegin(), currSitesByOutlierVal.rend());
+		std::stable_sort(currSitesByOutlierVal.rbegin(), currSitesByOutlierVal.rend());
 		for (size_t i = 0; i < currSitesByOutlierVal.size(); i++)
 		{
 			PlayerTypes const eCurrSitePlayer = currSitesByOutlierVal[i].second;
@@ -1886,7 +1886,7 @@ void StartingPositionIteration::doIterations(PotentialSites& kPotentialSites)
 						goto next_iteration;
 					}
 				}
-				std::sort(otherCurrSitesByDist.begin(), otherCurrSitesByDist.end());
+				std::stable_sort(otherCurrSitesByDist.begin(), otherCurrSitesByDist.end());
 				/*	Don't try a great number of combinations in this deeply nested loop.
 					Rather run more iterations of the main loop instead. */
 				while (otherCurrSitesByDist.size() > 2)

@@ -104,7 +104,7 @@ void AIStrengthMemoryMap::write(FDataStreamBase* pStream) const
 		if (it->second != 0)
 			aeiSorted.push_back(std::make_pair(it->first, it->second));
 	}
-	std::sort(aeiSorted.begin(), aeiSorted.end());
+	std::stable_sort(aeiSorted.begin(), aeiSorted.end());
 	REPRO_TEST_BEGIN_WRITE(CvString::format("AIStrengthMemoryMap(%d)", m_eTeam).GetCString());
 	pStream->Write(aeiSorted.size());
 	for (size_t i = 0; i < aeiSorted.size(); i++)

@@ -550,7 +550,7 @@ void TrueStarts::sanitize()
 		}
 	}
 	// Consider swapping pairs of bonus plots with subpar fitness values
-	std::sort(areFitnessPerBonusPlot.begin(), areFitnessPerBonusPlot.end());
+	std::stable_sort(areFitnessPerBonusPlot.begin(), areFitnessPerBonusPlot.end());
 	{
 		bool bLog = true;
 		IFLOG
@@ -744,7 +744,7 @@ void TrueStarts::initContemporaries()
 			aeiTimeDiffPerOther.push_back(std::make_pair(
 					iDeltaYears, eSecond));
 		}
-		std::sort(aeiTimeDiffPerOther.begin(), aeiTimeDiffPerOther.end());
+		std::stable_sort(aeiTimeDiffPerOther.begin(), aeiTimeDiffPerOther.end());
 		/*	I had used a constant value of 6 here, but then Alexander was
 			always selected over Pericles. Some randomness should help. */
 		int const iMaxContemporaries = 4 + MapRandNum(4);
@@ -1017,7 +1017,7 @@ void TrueStarts::changeCivs()
 		aiePriorityPerPlayer.push_back(std::make_pair(
 				iPriority, itPlayer->getID()));
 	}
-	std::sort(aiePriorityPerPlayer.rbegin(), aiePriorityPerPlayer.rend());
+	std::stable_sort(aiePriorityPerPlayer.rbegin(), aiePriorityPerPlayer.rend());
 	for (size_t i = 0; i < aiePriorityPerPlayer.size(); i++)
 	{
 		PlayerTypes const ePlayer = aiePriorityPerPlayer[i].second;
@@ -1937,7 +1937,7 @@ int TrueStarts::calcClimateFitness(CvPlayer const& kPlayer, int iTargetPrecipita
 			arrRegionData.push_back(std::make_pair(iPrecipitation, rWeight));
 		}
 		// Discard some outliers
-		std::sort(arrRegionData.begin(), arrRegionData.end());
+		std::stable_sort(arrRegionData.begin(), arrRegionData.end());
 		{
 			int const iValidThresh = (NUM_CITY_PLOTS * 5) / 7;
 			int const iMaxOutliers = 2; // at each end of the list
@@ -2038,7 +2038,7 @@ int TrueStarts::calcClimateFitness(CvPlayer const& kPlayer, int iTargetPrecipita
 	for (size_t i = 0; i < arPrecipitationFactors.size(); i++)
 		rPrecipitation += arPrecipitationFactors[i];
 	if (!arPrecipitationFactors.empty())
-		rPrecipitation /= arPrecipitationFactors.size();
+		rPrecipitation /= (uint)arPrecipitationFactors.size();
 	{	// Not as varied as the real world. Exaggerate any unusual values.
 		int const iTypicalPrecipitation = 600;
 		scaled rAdjust = std::min((rPrecipitation - iTypicalPrecipitation).abs(),

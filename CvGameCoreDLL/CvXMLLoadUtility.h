@@ -14,6 +14,7 @@
 	Currently, however, most of the CvInfo::read functions contain some
 	custom parsing code that uses gDLL->getXMLIFace() directly. */
 #include "CvDLLXMLIFaceBase.h"
+#include "FVariableSystem.h"	// openciv4
 
 class FXmlSchemaCache;
 class FXml;

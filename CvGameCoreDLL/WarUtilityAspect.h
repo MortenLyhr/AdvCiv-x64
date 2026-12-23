@@ -5,6 +5,7 @@
 
 #include "UWAI.h"
 #include "AIStrategies.h"
+#include "CoreAI.h"	// openciv4
 
 class MilitaryAnalyst;
 class WarEvalParameters;

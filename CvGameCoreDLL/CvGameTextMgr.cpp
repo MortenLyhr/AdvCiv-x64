@@ -1905,7 +1905,7 @@ void CvGameTextMgr::setPlotListHelpPerOwner(CvWStringBuffer& szString,
 		{
 			std::vector<UnitTypes> unitTypes(perOwnerUnitTypes[iNextIndex].begin(),
 					perOwnerUnitTypes[iNextIndex].end());
-			std::sort(unitTypes.begin(), unitTypes.end(), listFirstUnitTypeBeforeSecond);
+			std::stable_sort(unitTypes.begin(), unitTypes.end(), listFirstUnitTypeBeforeSecond);
 			for(size_t i = 0; i < unitTypes.size(); i++)
 			{
 				appendUnitTypeAggregated(szString, perOwner[iNextIndex][ALL],
@@ -1915,7 +1915,7 @@ void CvGameTextMgr::setPlotListHelpPerOwner(CvWStringBuffer& szString,
 		else
 		{
 			std::vector<CvUnit const*>& units = perOwner[iNextIndex][ALL];
-			std::sort(units.begin(), units.end(), listFirstUnitBeforeSecond);
+			std::stable_sort(units.begin(), units.end(), listFirstUnitBeforeSecond);
 			for(size_t i = 0; i < units.size(); i++)
 			{
 				if(units[i] != &kCenterUnit)
@@ -5770,7 +5770,7 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity const& kCit
 						GC.getInfo(eBuilding).getDescription(), eBuilding));
 				}
 			}
-			std::sort(aszeBuildingsByName.begin(), aszeBuildingsByName.end());
+			std::stable_sort(aszeBuildingsByName.begin(), aszeBuildingsByName.end());
 		}
 		bool bFirst = true;
 		for (size_t i = 0; i < aszeBuildingsByName.size(); i++)
@@ -15602,10 +15602,10 @@ void CvGameTextMgr::buildSingleLineTechTreeString(CvWStringBuffer &szBuffer,
 		else aieLater.push_back(ieLeadsTo);
 
 	}
-	std::sort(aieImmediate.begin(), aieImmediate.end());
-	std::sort(aieLater.begin(), aieLater.end());
-	std::sort(aieSpeedsUp.begin(), aieSpeedsUp.end());
-	std::sort(aieMissingSpeedUps.begin(), aieMissingSpeedUps.end());
+	std::stable_sort(aieImmediate.begin(), aieImmediate.end());
+	std::stable_sort(aieLater.begin(), aieLater.end());
+	std::stable_sort(aieSpeedsUp.begin(), aieSpeedsUp.end());
+	std::stable_sort(aieMissingSpeedUps.begin(), aieMissingSpeedUps.end());
 	CvWString szTempBuffer;
 	bool bFirst = true;
 	for (size_t i = 0; i < aieImmediate.size(); i++)

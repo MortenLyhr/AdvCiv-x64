@@ -3885,7 +3885,7 @@ void CvDLLWidgetData::parseScoreboardCheatText(CvWidgetDataStruct &widgetDataStr
 					pLoopCity->getID()));
 		}
 		int iListCities = std::min((int)city_list.size(), 3);
-		std::partial_sort(city_list.begin(), city_list.begin()+iListCities,
+		OC4_partial_sort(city_list.begin(), city_list.begin()+iListCities,
 				city_list.end(), std::greater<std::pair<int,int> >());
 
 		int iGoldCommercePercent = kPlayer.AI_estimateBreakEvenGoldPercent();
@@ -5009,7 +5009,7 @@ void CvDLLWidgetData::parseNationalityHelp(CvWidgetDataStruct &widgetDataStruct,
 		if(iCulturePercent > 0)
 			aieSorted.push_back(std::pair<int,PlayerTypes>(iCulturePercent, ePlayer));
 	}
-	std::sort(aieSorted.begin(), aieSorted.end());
+	std::stable_sort(aieSorted.begin(), aieSorted.end());
 	std::reverse(aieSorted.begin(), aieSorted.end());
 	for (size_t i = 0; i < aieSorted.size(); i++)
 	{

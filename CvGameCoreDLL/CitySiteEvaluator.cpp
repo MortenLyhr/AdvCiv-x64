@@ -2082,7 +2082,7 @@ void AIFoundValue::calculateBuildingYields(CvPlot const& p, int const* aiNatureY
 	logarithm function gets added to ScaledNum.) */
 int AIFoundValue::sumUpPlotValues(std::vector<int>& aiPlotValues) const
 {
-	std::sort(aiPlotValues.begin(), aiPlotValues.end(), std::greater<int>());
+	std::stable_sort(aiPlotValues.begin(), aiPlotValues.end(), std::greater<int>());
 	// CITY_HOME_PLOT should have 0 value here, others could have negative values.
 	FAssert(aiPlotValues[NUM_CITY_PLOTS - 1] <= 0);
 	double dMaxMultPercent = 153;

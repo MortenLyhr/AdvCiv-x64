@@ -1342,7 +1342,7 @@ void CvGame::applyStartingLocHandicaps(
 	}
 	{
 		StartingSiteComparator comp(/* advc.027: */ pStartValues);
-		std::sort(aePlayersByStartValue.begin(), aePlayersByStartValue.end(), comp);
+		std::stable_sort(aePlayersByStartValue.begin(), aePlayersByStartValue.end(), comp);
 	}
 	std::vector<CvPlot*> apStartingSitesByValue;
 	apStartingSitesByValue.reserve(aePlayersByStartValue.size());
@@ -2423,6 +2423,7 @@ void CvGame::normalizeAddExtras(/* advc.027: */ NormalizationTarget const* pTarg
 			bFoodFeatureDone = false; // </advc.108>
 		}
 
+		{	// openciv4: a scope, so that next_player does not jump over these
 		int iCoastBonus = 0;
 		int iOceanBonus = 0;
 		int iLandBonus = 0;
@@ -2600,6 +2601,7 @@ void CvGame::normalizeAddExtras(/* advc.027: */ NormalizationTarget const* pTarg
 				p.setFeatureType(eLoopFeature);
 				break;
 			}
+		}
 		}
 		next_player: continue; // advc
 	}

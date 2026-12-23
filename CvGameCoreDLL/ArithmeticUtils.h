@@ -97,7 +97,7 @@ namespace stats // Seems too generic, but what else to name it?
 		//PROFILE("stats::median"); // OK - Called often, but also quite fast.
 		FAssert(!kSamples.empty());
 		if (!bSorted)
-			std::sort(kSamples.begin(), kSamples.end());
+			std::stable_sort(kSamples.begin(), kSamples.end());
 		int iMedian = kSamples.size() / 2;
 		if (kSamples.size() % 2 != 0)
 			return kSamples[iMedian];
@@ -112,7 +112,7 @@ namespace stats // Seems too generic, but what else to name it?
 	{
 		FAssert(!kSamples.empty());
 		if (!bSorted) // sort by value
-			std::sort(kSamples.begin(), kSamples.end());
+			std::stable_sort(kSamples.begin(), kSamples.end());
 		W wTotal = 0;
 		for (size_t i = 0; i < kSamples.size(); i++)
 			wTotal += kSamples[i].second;
@@ -193,7 +193,7 @@ namespace stats // Seems too generic, but what else to name it?
 		if (!bSorted)
 		{
 			localCopy = kDistribution;
-			std::sort(localCopy.begin(), localCopy.end());
+			std::stable_sort(localCopy.begin(), localCopy.end());
 			pSorted = &localCopy;
 		}
 		int iLesserScores = 0;

@@ -2,6 +2,7 @@
 #include "CvEventReporter.h"
 #include "CvGame.h"
 #include "CvPlayer.h"
+#include "CvUnit.h"	// openciv4: CombatDetails
 #include "CvDLLPythonIFaceBase.h" // advc
 
 //

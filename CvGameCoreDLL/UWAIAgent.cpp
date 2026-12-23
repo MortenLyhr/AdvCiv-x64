@@ -209,7 +209,7 @@ namespace
 		PlanData(int iU, TeamTypes eTarget, int iPrepTurns, bool bNaval)
 		:	iU(iU), eTarget(eTarget), iPrepTurns(iPrepTurns), bNaval(bNaval)
 		{}
-		bool operator<(PlanData const& kOther) { return iU < kOther.iU; }
+		bool operator<(PlanData const& kOther) const { return iU < kOther.iU; }
 		int iU;
 		TeamTypes eTarget;
 		int iPrepTurns;
@@ -267,7 +267,7 @@ bool UWAI::Team::reviewWarPlans()
 			if (iU < -100 && kAgent.isAtWar(eTarget))
 				bScheme = false;
 		}
-		std::sort(aPlans.begin(), aPlans.end());
+		std::stable_sort(aPlans.begin(), aPlans.end());
 		bPlanChanged = false;
 
 		for (size_t i = 0; i < aPlans.size(); i++)
@@ -1403,7 +1403,7 @@ namespace
 		TargetData(scaled rDrive, TeamTypes eTeam, bool bTotal, int iU)
 		:	rDrive(rDrive), eTeam(eTeam), bTotal(bTotal), iU(iU)
 		{}
-		bool operator<(TargetData const& kOther) { return rDrive < kOther.rDrive; }
+		bool operator<(TargetData const& kOther) const { return rDrive < kOther.rDrive; }
 		scaled rDrive;
 		TeamTypes eTeam;
 		bool bTotal;
@@ -1546,7 +1546,7 @@ void UWAI::Team::scheme()
 		rTotalDrive += rDrive;
 	}
 	// Descending by drive
-	std::sort(aTargets.rbegin(), aTargets.rend());
+	std::stable_sort(aTargets.rbegin(), aTargets.rend());
 	for (size_t i = 0; i < aTargets.size(); i++)
 	{
 		TeamTypes const eTarget = aTargets[i].eTeam;

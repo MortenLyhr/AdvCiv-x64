@@ -106,7 +106,7 @@ public:
 	{
 		m_pTeam = &kTeam;
 		if (eMODE == TeamPath::LAND)
-			m_iHeuristicWeight = minimumStepCost(1);
+			m_iHeuristicWeight = this->minimumStepCost(1);
 		else
 		{	// Assume that water movement has uniform cost
 			m_iHeuristicWeight = GC.getMOVE_DENOMINATOR();
@@ -115,7 +115,7 @@ public:
 	}
 	int getPathCost() const
 	{
-		return m_pEndNode->m_iTotalCost;
+		return this->m_pEndNode->m_iTotalCost;
 	}
 protected:
 	CvTeam const* m_pTeam;

@@ -251,7 +251,7 @@ public:
 		// Allow caller to use a larger type for the map values
 		BOOST_STATIC_ASSERT((is_same_type<V,ValueType>::value || // for bool
 				// For int-encoded map (a more narrow check would be nicer ...)
-				(!integer_limits<ValueType>::is_signed && sizeof(V) == sizeof(ValueType)) ||
+				(!integer_limits<ValueType>::is_signed && sizeof(V) <= sizeof(ValueType) /* openciv4: was ==; the map holds a pointer in a union */) ||
 				IS_SAFE_INT_CAST(CompactV, ValueType)));
 		return derived().template _nextNonDefaultPair<ValueType>(iIter, kPair);
 	}
@@ -1688,7 +1688,7 @@ public:
 	:	IntegerEncodableMapBase(false) // don't initialize
 	{
 		BOOST_STATIC_ASSERT(isStaticMemory);
-		FAssert(sizeof(*this) == sizeof(ui));
+		FAssert(sizeof(*this) >= sizeof(ui));
 		reinterpret_cast<EncodeT*>(values())[0] = ui;
 	}
 

@@ -551,7 +551,7 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 	std::vector<CvUnitAI*> apUnitsByExp;
 	FOR_EACH_UNITAI_VAR(pLoopUnit, *this)
 		apUnitsByExp.push_back(pLoopUnit);
-	std::sort(apUnitsByExp.begin(), apUnitsByExp.end(), DescByExperience());
+	std::stable_sort(apUnitsByExp.begin(), apUnitsByExp.end(), DescByExperience());
 	for (int iPass = 0; iPass < 5; iPass++) // Case inserted for upgrade discounts
 	{	// BBAI check moved up to save time
 		if (iPass >= 3 && iStartingGold - getGold() >= iUpgradeBudget)
@@ -1386,7 +1386,7 @@ void CvPlayerAI::AI_unitUpdate()
 				}
 				FAssert(groupList.size() == getNumSelectionGroups());
 
-				std::sort(groupList.begin(), groupList.end());
+				std::stable_sort(groupList.begin(), groupList.end());
 				for (size_t i = 0; i < groupList.size(); i++)
 				{
 					CvSelectionGroupAI* pLoopSelectionGroup = AI_getSelectionGroup(
@@ -2518,7 +2518,7 @@ void CvPlayerAI::AI_updateCommerceWeights()
 			city_countdown_list.push_back(std::make_pair(iCountdown, pLoopCity->getID()));
 		}
 	}
-	std::sort(city_countdown_list.begin(), city_countdown_list.end());
+	std::stable_sort(city_countdown_list.begin(), city_countdown_list.end());
 	int const iEndTurn = kGame.getEstimateEndTurn();
 	/*	advc.001: Seems that karadoc hadn't thought of exceeding the end turn.
 		Perhaps no real problem, but causes an assertion to fail. */
@@ -3952,7 +3952,7 @@ int CvPlayerAI::AI_goldTarget(bool bUpgradeBudgetOnly) const
 // <k146>
 // Functors used by AI_bestTech. (I wish we had lambdas.)
 template <typename A, typename B>
-struct PairSecondEq : public std::binary_function<std::pair<A, B>,std::pair<A, B>,bool>
+struct PairSecondEq
 {
 	PairSecondEq(B t) : _target(t) {}
 
@@ -3966,7 +3966,7 @@ private:
 // advc.550g: No longer used
 #ifdef USE_OLD_TECH_STUFF
 template <typename A, typename B>
-struct PairFirstLess : public std::binary_function<std::pair<A, B>,std::pair<A, B>,bool>
+struct PairFirstLess
 {
 	bool operator()(const std::pair<A, B>& o1, const std::pair<A, B>& o2)
 	{
@@ -3976,7 +3976,7 @@ struct PairFirstLess : public std::binary_function<std::pair<A, B>,std::pair<A, 
 #endif
 // advc.550g:
 template <typename A, typename B>
-struct PairFirstGreater : public std::binary_function<std::pair<A, B>,std::pair<A, B>,bool>
+struct PairFirstGreater
 {
 	bool operator()(const std::pair<A, B>& o1, const std::pair<A, B>& o2)
 	{
@@ -4283,7 +4283,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bFreeTech, bool bAsyn
 	FAssert(techs.size() == techs_to_depth[techs_to_depth.size()-1]);
 	for (size_t i = 1; i < techs_to_depth.size(); ++i)
 	{
-		std::sort(techs.begin()+techs_to_depth[i-1],
+		std::stable_sort(techs.begin()+techs_to_depth[i-1],
 				techs.begin()+techs_to_depth[i],
 				std::greater<std::pair<int,TechTypes> >());
 	}
@@ -4502,7 +4502,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bFreeTech, bool bAsyn
 			std::max_element(tech_paths.begin(), tech_paths.end(), PairFirstLess<int,std::vector<int> >());
 	if (best_path_it == tech_paths.end())*/
 	// <advc.550g> Need the whole thing sorted
-	std::sort(tech_paths.begin(), tech_paths.end(), PairFirstGreater<int,std::vector<int> >());
+	std::stable_sort(tech_paths.begin(), tech_paths.end(), PairFirstGreater<int,std::vector<int> >());
 	if (tech_paths.empty()) // </advc.550g>
 	{
 		FErrorMsg("Failed to create a tech path");
@@ -10768,7 +10768,7 @@ bool CvPlayerAI::AI_balanceDeal(bool bGoldDeal,
 		else
 		{
 			// Sort the values from largest to smallest
-			std::sort(aItemValues.begin(), aItemValues.end(), maxValueCompare);
+			std::stable_sort(aItemValues.begin(), aItemValues.end(), maxValueCompare);
 			// Use the list to balance the trade.
 			for (std::vector<std::pair<TradeData,int> >::iterator it =
 				aItemValues.begin(); it != aItemValues.end() &&
@@ -18012,7 +18012,7 @@ int CvPlayerAI::AI_GPModifierCivicVal(std::vector<int>& kBaseRates, int iModifie
 		actually be able to produce a great person, and so on.
 		But I'm worried that would be too slow / complex.) */		
 	int const iGPFarms = std::min((int)kBaseRates.size(), 3);
-	std::partial_sort(kBaseRates.begin(),
+	OC4_partial_sort(kBaseRates.begin(),
 			kBaseRates.begin() + iGPFarms, kBaseRates.end());
 	int iR = 0;
 	for (int i = 0; i < iGPFarms; i++)
@@ -19626,7 +19626,7 @@ void CvPlayerAI::AI_doMilitary()
 				if (iValue < MAX_INT)
 					unit_values.push_back(std::make_pair(iValue, pLoopUnit->getID()));
 			}
-			std::sort(unit_values.begin(), unit_values.end());
+			std::stable_sort(unit_values.begin(), unit_values.end());
 
 			int iDisbandCount = 0;
 			do
@@ -19989,7 +19989,7 @@ void CvPlayerAI::AI_doCommerce()
 						continue;
 					// Get the average of the lowest 3 cities.
 					int iSampleSize = std::min(3, (int)cityModifiers.size());
-					std::partial_sort(
+					OC4_partial_sort(
 							cityModifiers.begin(),
 							cityModifiers.begin() + iSampleSize,
 							cityModifiers.end());
@@ -20605,7 +20605,7 @@ bool CvPlayerAI::AI_doDeals(PlayerTypes eOther)
 				}
 			}
 		}
-		std::sort(aiiDealsByGPT.rbegin(), aiiDealsByGPT.rend());
+		std::stable_sort(aiiDealsByGPT.rbegin(), aiiDealsByGPT.rend());
 		for (size_t i = 0; i < aiiDealsByGPT.size(); i++)
 		{
 			CvDeal& kDeal = *GC.getGame().getDeal(aiiDealsByGPT[i].second);
@@ -22387,7 +22387,7 @@ bool CvPlayerAI::AI_demandTribute(PlayerTypes eHuman, AIDemandTypes eDemand)
 			rValue *= 1 + SyncRandFract(scaled) / 4;
 			aieBonuses.push_back(std::make_pair(rValue, eLoopBonus));
 		}
-		std::sort(aieBonuses.begin(), aieBonuses.end(),
+		std::stable_sort(aieBonuses.begin(), aieBonuses.end(),
 				std::greater<std::pair<scaled,BonusTypes> >());
 		scaled rTotal = 0;
 		for (size_t i = 0; i < std::min(aieBonuses.size(),
@@ -22559,7 +22559,7 @@ bool CvPlayerAI::AI_proposeCityTrade(PlayerTypes eToPlayer)
 		}
 	}
 	// Sort for smallest absolute value gap
-	std::sort(aiiiCityPairs.begin(), aiiiCityPairs.end());
+	std::stable_sort(aiiiCityPairs.begin(), aiiiCityPairs.end());
 	bool bSameTeam = (kToPlayer.getTeam() == getTeam());
 	int iGapSign = 0; // I.e. initially don't care who gives more
 	for (size_t i = 0; i < aiiiCityPairs.size(); i++)
@@ -24229,7 +24229,7 @@ int CvPlayerAI::AI_calculateCultureVictoryStage(
 	int iWinningCountdown = MAX_INT;
 	if (((int)countdownList.size()) >= iVictoryCities && iVictoryCities > 0)
 	{
-		std::partial_sort(countdownList.begin(), countdownList.begin() +
+		OC4_partial_sort(countdownList.begin(), countdownList.begin() +
 				iVictoryCities, countdownList.end());
 		iWinningCountdown = countdownList[iVictoryCities-1];
 	}
@@ -26546,7 +26546,7 @@ void CvPlayerAI::AI_convertUnitAITypesForCrush()
 	}
 
 	// convert the highest scoring units first.
-	std::sort(unit_list.begin(), unit_list.end(), std::greater<std::pair<int, int> >());
+	std::stable_sort(unit_list.begin(), unit_list.end(), std::greater<std::pair<int, int> >());
 	std::vector<std::pair<int, int> >::iterator it;
 	for (it = unit_list.begin(); it != unit_list.end(); ++it)
 	{

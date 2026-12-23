@@ -631,7 +631,7 @@ scaled UWAICache::goldPerProdSites()
 	{
 		aiFoundVals.push_back(kOwner.AI_getCitySite(i).getFoundValue(kOwner.getID()));
 	}
-	std::sort(aiFoundVals.begin(), aiFoundVals.end(), std::greater<int>());
+	std::stable_sort(aiFoundVals.begin(), aiFoundVals.end(), std::greater<int>());
 	scaled arSiteWeights[] = { 1, fixp(0.8), fixp(0.6), fixp(0.4), fixp(0.2) };
 	int const iSitesMax = ARRAYSIZE(arSiteWeights);
 	scaled rSiteScore;
@@ -1783,7 +1783,7 @@ void UWAICache::City::updateDistance(TeamPathFinders* pPathFinders,
 	if ((!m_bReachByLand && !bReachBySea) || aiPairwDurations.empty())
 		return; // This may leave m_iDistance at -1
 	FAssert(kCacheOwner.getNumCities() > iMixedPaths);
-	std::sort(aiPairwDurations.begin(), aiPairwDurations.end());
+	std::stable_sort(aiPairwDurations.begin(), aiPairwDurations.end());
 	FAssert(aiPairwDurations[0] >= 0);
 	scaled rWeightedSum;
 	{

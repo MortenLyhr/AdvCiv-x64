@@ -5559,7 +5559,7 @@ bool CvUnit::spread(ReligionTypes eReligion)
 					}
 				}
 			}
-			std::partial_sort(aieRankedReligions.begin(), aieRankedReligions.begin() + 1,
+			OC4_partial_sort(aieRankedReligions.begin(), aieRankedReligions.begin() + 1,
 					aieRankedReligions.end());
 			ReligionTypes eFailedReligion = aieRankedReligions[0].second;
 			if (eFailedReligion == eReligion)
@@ -8977,7 +8977,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 				not transported by this transport group, then we need to separate them. */
 
 			// first remove duplicate group numbers
-			std::sort(aCargoGroups.begin(), aCargoGroups.end());
+			std::stable_sort(aCargoGroups.begin(), aCargoGroups.end());
 			aCargoGroups.erase(std::unique(aCargoGroups.begin(), aCargoGroups.end()),
 					aCargoGroups.end());
 
@@ -10814,7 +10814,7 @@ void CvUnit::collateralCombat(CvPlot const* pPlot, CvUnit const* pSkipUnit)
 		pCity = pPlot->getPlotCity();
 
 	int iPossibleTargets = std::min((int)aTargetUnits.size(), collateralDamageMaxUnits());
-	std::partial_sort(aTargetUnits.begin(), aTargetUnits.begin() + iPossibleTargets,
+	OC4_partial_sort(aTargetUnits.begin(), aTargetUnits.begin() + iPossibleTargets,
 			aTargetUnits.end(), std::greater<std::pair<int, IDInfo> >());
 
 	int iDamageCount = 0;

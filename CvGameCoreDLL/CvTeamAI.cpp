@@ -1278,7 +1278,7 @@ int CvTeamAI::AI_warSpoilsValue(TeamTypes eTarget, WarPlanTypes eWarPlan,
 
 				plot_values.push_back(iPlotValue);
 			}
-			std::partial_sort(
+			OC4_partial_sort(
 					plot_values.begin(),
 					plot_values.begin() + std::min<int>(iPopCap, plot_values.size()),
 					plot_values.end(),

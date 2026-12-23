@@ -5331,7 +5331,7 @@ void CvUnitAI::AI_greatPersonMove()
 	}
 
 	// Sort the list!
-	std::sort(missions.begin(), missions.end(), std::greater<std::pair<int, int> >());
+	std::stable_sort(missions.begin(), missions.end(), std::greater<std::pair<int, int> >());
 	std::vector<std::pair<int, int> >::iterator it;
 
 	int iChoice = 1;
@@ -18310,7 +18310,7 @@ bool CvUnitAI::AI_routeCity()
 				stepDistance(plot(), pCity->plot()) - pCity->getPopulation(),
 				pCity->getIDInfo()));
 	}
-	std::sort(aCities.begin(), aCities.end());
+	std::stable_sort(aCities.begin(), aCities.end());
 	for (size_t i = 0; i < aCities.size(); i++)
 	{
 		CvCityAI const& kLoopCity = *GET_PLAYER(getOwner()).AI_getCity(aCities[i].second.iID);
@@ -20202,7 +20202,7 @@ bool CvUnitAI::AI_nuke()
 	// advc.650: Moved into new function
 	int const iBaseDestrWeight = kOwner.AI_nukeBaseDestructionWeight();
 
-	CvPlot* pBestTarget = NULL;
+	CvPlot const* pBestTarget = NULL;
 	/*	threshold for action (cf. units of AI_nukeValue)
 		advc.650: K-Mod code from AI_nukeRange integrated (bRangeLimited branches);
 		no functional change except for a removed Dagger strategy check. I guess
@@ -20331,7 +20331,7 @@ bool CvUnitAI::AI_nuke()
 			CvPlot& kCenter = *apiPotentialTargets[i].first;
 			int iSearchRange = apiPotentialTargets[i].second;
 			// </advc.650>
-			CvPlot* pTarget;
+			CvPlot const* pTarget;
 			int iValue = AI_nukeValue(kCenter, iSearchRange, pTarget,
 					iDestructionWeight);
 			/*	<advc.650> Can happen that every potential target plot contains

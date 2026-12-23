@@ -9346,7 +9346,7 @@ bool CvCityAI::AI_chooseLeastRepresentedUnit(UnitAIWeightMap const& kWeights,
 		bestTypes.push_back(std::make_pair(iValue, eUnitAI)); // K-Mod
 	}
 	// <K-Mod>
-	std::sort(bestTypes.begin(), bestTypes.end(), std::greater<std::pair<int, UnitAITypes> >());
+	std::stable_sort(bestTypes.begin(), bestTypes.end(), std::greater<std::pair<int, UnitAITypes> >());
 	std::vector<std::pair<int, UnitAITypes> >::iterator best_it; // </K-Mod>
  	for (best_it = bestTypes.begin(); best_it != bestTypes.end(); ++best_it)
  	{
@@ -9843,8 +9843,8 @@ void CvCityAI::AI_juggleCitizens(/* advc.131d: */ bool bEmphasize)
 		}
 
 		//
-		std::sort(worked_jobs.begin(), worked_jobs.end());
-		std::sort(unworked_jobs.begin(), unworked_jobs.end(), std::greater<PotentialJob_t>());
+		std::stable_sort(worked_jobs.begin(), worked_jobs.end());
+		std::stable_sort(unworked_jobs.begin(), unworked_jobs.end(), std::greater<PotentialJob_t>());
 		// if values are equal - prefer to work the specialist job. (perhaps a different city can use the plot)
 		// Note: PotentialJob_t is (value, (bSpecialist, index)), and bSpecialist == true is a higher value than bSpecialist == false.
 
@@ -10064,7 +10064,7 @@ int CvCityAI::AI_citizenSacrificeCost(int iCitLoss, int iHappyLevel, int iNewAng
 	}
 
 	FAssert((int)job_scores.size() >= iCitLoss);
-	std::partial_sort(job_scores.begin(), job_scores.begin()+iCitLoss, job_scores.end());
+	OC4_partial_sort(job_scores.begin(), job_scores.begin()+iCitLoss, job_scores.end());
 	int iAverageScore = intdiv::round(iTotalScore, job_scores.size());
 
 	int iWastedFood = -healthRate();
@@ -11333,12 +11333,12 @@ int CvCityAI::AI_growthValuePerFood() const
 		Note: from here on, "unworked_jobs" isn't only for unworked jobs. */
 	while (worked_jobs.size() < 3)
 		worked_jobs.push_back(0);
-	std::partial_sort(worked_jobs.begin(), worked_jobs.begin() +
+	OC4_partial_sort(worked_jobs.begin(), worked_jobs.begin() +
 			3, worked_jobs.end(), std::less_equal<int>()); // worst 3 worked jobs.
 	for (int i = 0; i < 3; ++i)
 		unworked_jobs.push_back(worked_jobs[i]);
 	// best 3 unworked (or best of the worsed worked)
-	std::partial_sort(unworked_jobs.begin(), unworked_jobs.begin() + 3,
+	OC4_partial_sort(unworked_jobs.begin(), unworked_jobs.begin() + 3,
 			unworked_jobs.end(), std::greater<int>());
 	return (unworked_jobs[0]*4 + unworked_jobs[1]*2 + unworked_jobs[2]*1) /
 			/*	advc.121: Coefficient was 700. I think that prioritized growth

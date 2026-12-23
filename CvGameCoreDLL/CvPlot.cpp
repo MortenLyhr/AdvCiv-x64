@@ -763,7 +763,7 @@ void CvPlot::verifyUnitValidPlot()
 
 	// K-Mod
 	// first remove duplicate group numbers
-	std::sort(bumpedGroups.begin(), bumpedGroups.end());
+	std::stable_sort(bumpedGroups.begin(), bumpedGroups.end());
 	bumpedGroups.erase(std::unique(bumpedGroups.begin(),
 			bumpedGroups.end()), bumpedGroups.end());
 	// now divide the broken groups

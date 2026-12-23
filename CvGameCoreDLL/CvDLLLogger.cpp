@@ -249,7 +249,7 @@ void CvDLLLogger::logMapStats(bool bAfterNormalization)
 	}
 	out << "Continents: " << iContinents << ", large islands: " << iLargeIslands <<
 			", islands: " << iIslands << "\n";
-	std::sort(majorLandmassSizes.rbegin(), majorLandmassSizes.rend());
+	std::stable_sort(majorLandmassSizes.rbegin(), majorLandmassSizes.rend());
 	if (!majorLandmassSizes.empty())
 		out << "Major landmass sizes:\n";
 	for (size_t i = 0; i < majorLandmassSizes.size(); i++)

@@ -88,9 +88,9 @@ void RiseFall::init() {
 	chapterModifier *= totalTurns / (double)endTurn;
 	int civs = g.countCivPlayersAlive();
 	{	// If few civs, stick to unmodified maxChapters.
-		int maxChaptersModified = ::round(maxChapters * chapterModifier);
+		int maxChaptersModified = fmath::round(maxChapters * chapterModifier);
 		if(maxChaptersModified > maxChapters) {
-			int bound = std::max(::round(civs / 1.51), maxChapters);
+			int bound = std::max(fmath::round(civs / 1.51), maxChapters);
 			maxChapters = std::min(bound, maxChaptersModified);
 		}
 		else maxChapters = maxChaptersModified;
@@ -101,7 +101,7 @@ void RiseFall::init() {
 		return;
 	}
 	interludeLength = GC.getDefineINT("RF_INTERLUDE_LENGTH_BASE");
-	interludeLength = ::range(::round((interludeLength * speed.getTrainPercent())
+	interludeLength = ::range(fmath::round((interludeLength * speed.getTrainPercent())
 			/ 100.0), std::min(interludeLength, 5), std::max(interludeLength, 10));
 	int playLength = totalTurns - (maxChapters - 1) * interludeLength;
 	int partialLength = 0;
@@ -1165,7 +1165,7 @@ void RiseFall::eligibleByRecommendation(vector<PlayerTypes>& r) const {
 
 	vector<PlayerTypes> noRepeat;
 	computeEligibleCivs(noRepeat, false);
-	std::sort(noRepeat.begin(), noRepeat.end(), byRecommendation);
+	std::stable_sort(noRepeat.begin(), noRepeat.end(), byRecommendation);
 	r.insert(r.begin(), noRepeat.begin(), noRepeat.end());
 	vector<PlayerTypes> all;
 	computeEligibleCivs(all, true);
@@ -1185,7 +1185,7 @@ void RiseFall::eligibleByRecommendation(vector<PlayerTypes>& r) const {
 		if(!found)
 			repeat.push_back(all[i]);
 	}
-	std::sort(repeat.begin(), repeat.end(), byRecommendation);
+	std::stable_sort(repeat.begin(), repeat.end(), byRecommendation);
 	r.insert(r.end(), repeat.begin(), repeat.end());
 }
 
@@ -1463,7 +1463,7 @@ int RiseFall::pessimisticDealVal(PlayerTypes aiCivId, int dealVal,
 		if(itemVal <= (GC.AI_getGame().AI_getCurrEraFactor() + 1) * 100)
 			continue;
 		if(replVal < 0)
-			replVal = ::round(itemVal / 1.5);
+			replVal = fmath::round(itemVal / 1.5);
 		r = r - itemVal + replVal;
 	}
 	return std::max(r, 0);

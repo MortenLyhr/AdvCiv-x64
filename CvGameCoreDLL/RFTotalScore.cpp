@@ -107,21 +107,21 @@ void RFTotalScore::update(std::vector<RFChapter*> const& chapters) {
 	fromVictory = victoryBase + compensation;
 	// Victory premium awarded when starting from rank 1
 	int fromVictoryMin = (victoryBase / 3) * (1 + unstarted);
-	fromInitialRank = ::round((-(fromVictory - fromVictoryMin) *
+	fromInitialRank = fmath::round((-(fromVictory - fromVictoryMin) *
 			(initialRivals - initialRank + 1.0)) /
 			std::max(1, initialRivals));
 	total = fromVictory + fromInitialRank;
 	fromRemainingTime = remainingTimePercent;
 	// Earlier formula:
-	//fromRemainingTime = ::round(victoryBase * (remainingTimePercent / 100.0));
+	//fromRemainingTime = fmath::round(victoryBase * (remainingTimePercent / 100.0));
 	// Even earlier:
-	/*fromRemainingTime = std::max(0, ::round((total - compensation) *
+	/*fromRemainingTime = std::max(0, fmath::round((total - compensation) *
 			(remainingTimePercent / 200.0)));*/
 	total += fromRemainingTime + fromScored + fromFinishedUnscored;
 	CvHandicapInfo& handicap = GC.getInfo(GC.getGame().getHandicapType());
-	difficultyPercent = ::round(100 *
+	difficultyPercent = fmath::round(100 *
 			((handicap.getDifficulty() + 10) / 40.0) - 100);
-	fromDifficulty = (total <= 0 ? 0 : ::round((difficultyPercent / 100.0) * total));
+	fromDifficulty = (total <= 0 ? 0 : fmath::round((difficultyPercent / 100.0) * total));
 	total += fromDifficulty;
 	updateString();
 }
@@ -163,7 +163,7 @@ int RFTotalScore::getScore() const {
 int RFTotalScore::getNormalizedScore() const {
 
 	// To match the adjusted (see advc.043) scale of the Dan Quayle screen
-	return ::round(std::pow((getScore() + 250) / 12.5, 2.5));
+	return fmath::round(std::pow((getScore() + 250) / 12.5, 2.5));
 }
 
 void RFTotalScore::freezeTotal(std::vector<RFChapter*> const& chapters) {

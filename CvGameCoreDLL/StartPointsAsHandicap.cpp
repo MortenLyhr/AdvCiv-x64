@@ -113,7 +113,7 @@ void StartPointsAsHandicap::read(FDataStreamBase* pStream) {
 		if(mciv->isHuman())
 			nHuman++;
 	}
-	std::sort(civs.begin(), civs.end(), isLeftPtsLessThanRight);
+	std::stable_sort(civs.begin(), civs.end(), isLeftPtsLessThanRight);
 	updatePointsDisplayString(true);
 }
 
@@ -132,7 +132,7 @@ void StartPointsAsHandicap::gatherCivs() {
 	nCivs = civs.size();
 	                                                                           
                                 
-	std::sort(civs.begin(), civs.end(), isLeftPtsLessThanRight);
+	std::stable_sort(civs.begin(), civs.end(), isLeftPtsLessThanRight);
 	nHuman = 0;
 	for(int i = 0; i < nCivs; i++) {
 		if(civs[i]->isHuman()) {
@@ -205,7 +205,7 @@ bool StartPointsAsHandicap::assignPoints() {
 
 void StartPointsAsHandicap::randomizePoints() {
 
-	std::sort(civs.begin(), civs.end(), isLeftPtsLessThanRight);
+	std::stable_sort(civs.begin(), civs.end(), isLeftPtsLessThanRight);
 	/*  Increase and decrease some point values randomly. The random changes are
 		such that the following properties remain unchanged:
 		 * the ordering of the civs (by points), e.g.
@@ -281,13 +281,13 @@ void StartPointsAsHandicap::rearrangeStartingPlots() {
 	int nAI = nCivs - nHuman;
 	if(nAI == 0)
 		return;
-	std::sort(civs.begin(), civs.end(), isLeftPtsLessThanRight);
+	std::stable_sort(civs.begin(), civs.end(), isLeftPtsLessThanRight);
 	vector<MajorCiv*> civsByDist;
 	for(int i = nHuman; i < nCivs; i++) {
 		civsByDist.push_back(civs[i]);
 		civs[i]->setDist(minDist(civs[i]->startingPlot()));
 	}
-	std::sort(civsByDist.begin(), civsByDist.end(), isLeftCloserThanRight);
+	std::stable_sort(civsByDist.begin(), civsByDist.end(), isLeftCloserThanRight);
 	// Temporary vector for swapping plots
 	std::vector<CvPlot*> newStartingPlot;
 	for(int i = 0; i < nAI; i++)

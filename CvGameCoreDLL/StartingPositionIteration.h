@@ -10,6 +10,7 @@ class CitySiteEvaluator;
 	The algorithm, inspired by Voronoi iteration, iteratively tries to
 	improve the fairness of an initial starting position. */
 
+class NormalizationTarget;	// openciv4
 class StartingPositionIteration
 {
 	class DistanceTable;
@@ -135,7 +136,7 @@ private:
 		enum SourceID { NOT_A_SOURCE = -1 };
 		enum DestinationID { NOT_A_DESTINATION = -1 };
 		// Needs to be able to traverse the table w/o having to go through all plots
-		friend void StartingPositionIteration::SpaceEvaluator::computeSpaceValue(PlayerTypes);
+		friend class SpaceEvaluator;	// openciv4: was computeSpaceValue only, which is private
 	public:
 		DistanceTable(std::vector<CvPlot const*>& kSources,
 				std::vector<CvPlot const*>& kDestinations);

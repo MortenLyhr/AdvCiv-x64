@@ -576,7 +576,7 @@ void CvMapGenerator::addBonuses()
 	}
 	::removeDuplicates(aiOrdinals);
 	FAssertMsg(aiOrdinals.size() <= (uint)12, "Shuffling the bonus indices this often might be slow(?)");
-	std::sort(aiOrdinals.begin(), aiOrdinals.end());
+	std::stable_sort(aiOrdinals.begin(), aiOrdinals.end());
 	//for (int iOrder = 0; iOrder < GC.getNumBonusInfos(); iOrder++)
 	for (size_t i = 0; i < aiOrdinals.size(); i++)
 	{
@@ -622,7 +622,7 @@ void CvMapGenerator::addUniqueBonusType(BonusTypes eBonus)
 	std::vector<std::pair<int,int> > areasBySize;
 	FOR_EACH_AREA(pLoopArea)
 		areasBySize.push_back(std::make_pair(pLoopArea->getNumTiles(), pLoopArea->getID()));
-	std::sort(areasBySize.rbegin(), areasBySize.rend());
+	std::stable_sort(areasBySize.rbegin(), areasBySize.rend());
 
 	for (int iPass = 0; iPass < 2; iPass++)
 	{	/*  Two passes - just to make sure that the new per-area limit doesn't

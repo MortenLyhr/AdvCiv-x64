@@ -33,6 +33,21 @@ namespace boost
 	#define OC4_STATIC_ASSERT_32(...) BOOST_STATIC_ASSERT((__VA_ARGS__))
 #endif
 
+/*	std::sort and std::partial_sort leave the order of equal elements to the
+	library, so macOS and Windows would play different games. std::stable_sort
+	instead everywhere, and this for std::partial_sort. (Our choice.) */
+#include <algorithm>
+template<class It>
+void OC4_partial_sort(It first, It, It last)
+{
+	std::stable_sort(first, last);
+}
+template<class It, class Less>
+void OC4_partial_sort(It first, It, It last, Less less)
+{
+	std::stable_sort(first, last, less);
+}
+
 #ifndef ARRAYSIZE
 	#define ARRAYSIZE(a) (sizeof(a) / sizeof((a)[0]))
 #endif

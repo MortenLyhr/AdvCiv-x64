@@ -1396,7 +1396,7 @@ void CvXMLLoadUtility::LoadGlobalClassInfo(std::vector<T*>& aInfos,
 					between different modules, which are problematic anyway,
 					but I like the XML code as clever as possible) Thus, this
 					first loop will *not* call pass 2. " */
-				std::sort(aszFiles.begin(), aszFiles.end());
+				std::stable_sort(aszFiles.begin(), aszFiles.end());
 			}
 			SetGlobalClassInfo(aInfos, szXmlPath, /*bTwoPass*/ false,
 					aszFiles.empty()); // advc.xmldefault

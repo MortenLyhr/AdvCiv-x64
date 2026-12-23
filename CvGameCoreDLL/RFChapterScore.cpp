@@ -135,7 +135,7 @@ std::pair<int,int> RFChapterScore::computeRank(bool storeCivScores,
 	if(g.getGameTurn() <= g.getStartTurn() && we.isAlive())
 		ourRank = 1 + ourRivals / 2.0;
 	ourRank += 0.01; // Just to be explicit about rounding up
-	return std::make_pair(::round(ourRank), ourRivals);
+	return std::make_pair(fmath::round(ourRank), ourRivals);
 }
 
 int RFChapterScore::modifiedCivScore(PlayerTypes civId) const {
@@ -189,37 +189,37 @@ void RFChapterScore::update() {
 		if(initialCivScores[i] > 0)
 			initialCivScoresSorted.push_back(initialCivScores[i]);
 	}
-	std::sort(initialCivScoresSorted.begin(), initialCivScoresSorted.end(),
+	std::stable_sort(initialCivScoresSorted.begin(), initialCivScoresSorted.end(),
 			std::greater<int>());
 	/*  Want to use the same reference rank for 'fromCivScore' and
 		'fromInitialCivScore', but there may not be enough non-vassal civs. */
 	referenceRank2 = std::min(referenceRank, (int)initialCivScoresSorted.size());
 	int referenceScore = initialCivScoresSorted[referenceRank2 - 1];
 	FAssert(referenceScore > 0 && nextBestScore > 0);
-	civScorePercent = ::round((100.0 * civScore) / nextBestScore);
+	civScorePercent = fmath::round((100.0 * civScore) / nextBestScore);
 	fromCivScore = civScorePercent;
-	initialCivScorePercent = ::round((100.0 * initialCivScore) / referenceScore);
+	initialCivScorePercent = fmath::round((100.0 * initialCivScore) / referenceScore);
 	/*  Assume that scores at game start are all equal (although that's not true
 		on difficulty settings above Noble) */
 	if(chapter->getPosition() == 0)
 		initialCivScorePercent = 100;
 	fromInitialCivScore = -initialCivScorePercent;
-	fromRank = ::round((100.0 * (initialRivals - rank + 1)) /
+	fromRank = fmath::round((100.0 * (initialRivals - rank + 1)) /
 			std::max(1, initialRivals));
-	fromInitialRank = ::round((-100.0 * (initialRivals - initialRank + 1)) /
+	fromInitialRank = fmath::round((-100.0 * (initialRivals - initialRank + 1)) /
 			std::max(1, initialRivals));
 	remainingTimePercent = chapter->getRemainingTimePercent();
 	total = fromRank + fromInitialRank + fromCivScore + fromInitialCivScore;
-	fromRemainingTime = std::max(0, ::round(
+	fromRemainingTime = std::max(0, fmath::round(
 			total * (remainingTimePercent / 200.0)));
 	total += fromRemainingTime;
 	if(chapter->isRepeat() && total > 0) {
-		fromRepeat = ::round(total / -2.0);
+		fromRepeat = fmath::round(total / -2.0);
 		total += fromRepeat;
 	}
 	totalScaled = total;
 	if(total < -9) // Want to make the score less negative; 9 = 3*srqt(9)
-		totalScaled = -::round(std::sqrt(-1.0 * total) * 3);
+		totalScaled = -fmath::round(std::sqrt(-1.0 * total) * 3);
 	updateString();
 }
 

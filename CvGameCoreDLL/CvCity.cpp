@@ -1186,7 +1186,7 @@ int CvCity::findPopulationRank() const
 				-pLoopCity->getPopulation(), pLoopCity->getID()));
 	}
 	// note: we are sorting by minimum of _negative_ score, and then by min cityID.
-	std::sort(aiiCityScores.begin(), aiiCityScores.end());
+	std::stable_sort(aiiCityScores.begin(), aiiCityScores.end());
 	FAssert(aiiCityScores.size() == kPlayer.getNumCities());
 	for (size_t i = 0; i < aiiCityScores.size(); i++)
 	{
@@ -1219,7 +1219,7 @@ int CvCity::findBaseYieldRateRank(YieldTypes eYield) const
 	FOR_EACH_CITY(pLoopCity, kPlayer)
 		city_scores.push_back(std::make_pair(-pLoopCity->getBaseYieldRate(eYield), pLoopCity->getID()));
 	// note: we are sorting by minimum of _negative_ score, and then by min cityID.
-	std::sort(city_scores.begin(), city_scores.end());
+	std::stable_sort(city_scores.begin(), city_scores.end());
 	FAssert(city_scores.size() == kPlayer.getNumCities());
 	for (size_t i = 0; i < city_scores.size(); i++)
 	{
@@ -1253,7 +1253,7 @@ int CvCity::findYieldRateRank(YieldTypes eYield) const
 	FOR_EACH_CITY(pLoopCity, kPlayer)
 		city_scores.push_back(std::make_pair(-pLoopCity->getYieldRate(eYield), pLoopCity->getID()));
 	// note: we are sorting by minimum of _negative_ score, and then by min cityID.
-	std::sort(city_scores.begin(), city_scores.end());
+	std::stable_sort(city_scores.begin(), city_scores.end());
 	FAssert(city_scores.size() == kPlayer.getNumCities());
 	for (size_t i = 0; i < city_scores.size(); i++)
 	{
@@ -1286,7 +1286,7 @@ int CvCity::findCommerceRateRank(CommerceTypes eCommerce) const
 	FOR_EACH_CITY(pLoopCity, kPlayer)
 		city_scores.push_back(std::make_pair(-pLoopCity->getCommerceRateTimes100(eCommerce), pLoopCity->getID()));
 	// note: we are sorting by minimum of _negative_ score, and then by min cityID.
-	std::sort(city_scores.begin(), city_scores.end());
+	std::stable_sort(city_scores.begin(), city_scores.end());
 	FAssert(city_scores.size() == kPlayer.getNumCities());
 	for (size_t i = 0; i < city_scores.size(); i++)
 	{
@@ -10899,7 +10899,7 @@ void CvCity::doReligion()
 	}
 
 	iChances = std::min(iChances, (int)religion_grips.size());
-	std::partial_sort(religion_grips.begin(), religion_grips.begin() + iChances,
+	OC4_partial_sort(religion_grips.begin(), religion_grips.begin() + iChances,
 			religion_grips.end(), std::greater<std::pair<int,ReligionTypes> >());
 
 	for (int i = 0; i < iChances; i++)
@@ -12058,7 +12058,7 @@ void CvCity::getVisibleBuildings(std::list<BuildingTypes>& kChosenVisible,
 
 	// sort the visible ones by decreasing priority
 	VisibleBuildingComparator kComp;
-	std::sort(kVisible.begin(), kVisible.end(), kComp);
+	std::stable_sort(kVisible.begin(), kVisible.end(), kComp);
 
 	// how big is this city, in terms of buildings?
 	// general rule: no more than fPercentUnique percent of a city can be uniques

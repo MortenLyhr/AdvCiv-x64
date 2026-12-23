@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CyGameTextMgr.h"
+#include "CyDeal.h"	// openciv4
 
 //
 // published python interface for CyGameTextMgr

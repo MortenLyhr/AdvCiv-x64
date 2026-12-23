@@ -5,6 +5,7 @@
 #include "CvPlot.h"
 #include "CvSelectionGroup.h"
 #include "CvUnit.h"
+#include "CyDeal.h"	// openciv4
 
 /*  <advc.003y> Move the callback defines from CvGlobals to where they are used
 	(i.e. move some here and the rest to CvPythonCaller). */

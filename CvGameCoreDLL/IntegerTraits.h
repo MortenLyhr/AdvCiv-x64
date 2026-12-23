@@ -76,6 +76,14 @@ struct integer_limits<byte>
 	static bool const is_signed = false;
 	static bool const is_integer = true;
 };
+template<>	// openciv4: on Windows wchar_t was a typedef of unsigned short
+struct integer_limits<wchar_t>
+{
+	static wchar_t const min = 0;
+	static wchar_t const max = 0xFFFF;
+	static bool const is_signed = false;
+	static bool const is_integer = true;
+};
 template<>
 struct integer_limits<short>
 {

@@ -721,7 +721,7 @@ void GreedForAssets::evaluate()
 	}
 	/*	Cap utility per conquered city. Relevant mostly for One-City
 		Challenge, but may also matter on dense maps in the early game. */
-	rUtility.decreaseTo(120 * ourConquestsFromThem().size());
+	rUtility.decreaseTo(120 * (uint)ourConquestsFromThem().size());
 	m_iU += std::max(0, rUtility.round());
 }
 
@@ -2551,7 +2551,7 @@ void KingMaking::evaluate()
 	}
 	scaled rAttitudeMult = fixp(0.03) + fixp(0.25) * (ATTITUDE_PLEASED - iAttitude);
 	scaled rCaughtUpPremium;
-	scaled rCatchUpVal = (16 * m_rGameEraAIFactor) / m_winningPresent.size();
+	scaled rCatchUpVal = (16 * m_rGameEraAIFactor) / (uint)m_winningPresent.size();
 	rCatchUpVal.exponentiate(fixp(0.75));
 	rCatchUpVal *= SQR((1 + kWeAI.amortizationMultiplier()) / 2);
 	bool bCaughtUp = false;
@@ -3697,7 +3697,7 @@ void PublicOpposition::evaluate()
 	if (m_kParams.getTarget() == eTheirTeam && m_kParams.isTotal())
 		bTotal = true;
 	scaled rExtraAngerPortion = (bTotal ? fixp(0.5) : fixp(0.35));
-	rExtraAngerPortion += (fixp(1.5) * ourConquestsFromThem().size()) /
+	rExtraAngerPortion += (fixp(1.5) * (uint)ourConquestsFromThem().size()) /
 			std::max(kWe.getNumCities(), 1);
 	if (rWWAnger > 0)
 	{

@@ -4,6 +4,7 @@
 #define KMOD_PATHFINDER_H
 
 #include "CvPlot.h" // advc.opt: for accessing adjacency lists
+#include "CvMap.h"	// openciv4
 
 /*	advc.pf, advc.104b: Refactored, moving the parts specific to group movement
 	into a derived class in GroupPathFinder.h.
