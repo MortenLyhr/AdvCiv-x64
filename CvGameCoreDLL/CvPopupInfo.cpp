@@ -1,5 +1,5 @@
 #include "CvGameCoreDLL.h"
-//#include ".\cvpopupinfo.h"
+//#include "CvPopupInfo.h"
 #include "CvPopupInfo.h" // advc
 
 /*	advc (note): There's a convention of checking for a NULL pointer

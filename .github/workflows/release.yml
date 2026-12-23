@@ -55,7 +55,7 @@ jobs:
             -DOC4_PYBIND11_DIR="$PWD\external\pybind11-2.9.2" -DOC4_LTO=OFF `
             -DOC4_MOD_SOURCE_DIR="$PWD\CvGameCoreDLL" -DOC4_MOD_DEF_FILE="$PWD\CvGameCoreDLL-x64.def"
           if ($LASTEXITCODE -ne 0) { throw "configure failed" }
-          cmake --build build --target CvGameCoreDLL_mod
+          cmake --build build --target CvGameCoreDLL_mod -- -k 0
           if ($LASTEXITCODE -ne 0) { throw "build failed" }
 
       - name: Check its names
