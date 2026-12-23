@@ -518,8 +518,13 @@ CvLeaderHeadInfo::CvLeaderHeadInfo(CvLeaderHeadInfo const& kOther)
 {
 	/*	Better not to memcpy the base class.
 		m_iWonderConstructRand is the first data member of CvLeaderHeadInfo. */
-	memcpy(&m_iWonderConstructRand, &kOther.m_iWonderConstructRand,
-			sizeof(CvLeaderHeadInfo) - sizeof(CvInfoBase));
+	/*	openciv4: nor the string: on Linux a copy made with memcpy points into the
+		other object. The data before and after it, up to the end of the object. */
+	memcpy((void*)&m_iWonderConstructRand, (void const*)&kOther.m_iWonderConstructRand,
+			(char*)&m_szArtDefineTag - (char*)&m_iWonderConstructRand);
+	m_szArtDefineTag = kOther.m_szArtDefineTag;
+	memcpy((void*)(&m_szArtDefineTag + 1), (void const*)(&kOther.m_szArtDefineTag + 1),
+			(char*)(this + 1) - (char*)(&m_szArtDefineTag + 1));
 	allocCopy(m_pbTraits, kOther.m_pbTraits, GC.getNumTraitInfos());
 	allocCopy(m_piFlavorValue, kOther.m_piFlavorValue, GC.getNumFlavorTypes());
 	allocCopy(m_piContactRand, kOther.m_piContactRand, NUM_CONTACT_TYPES);

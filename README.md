@@ -34,7 +34,7 @@ The rules and the AI are meant to be AdvCiv's, unchanged. Where AdvCiv leaves th
 |---|---|
 | macOS (Apple Silicon) | 200 turns played by themselves, two-player network game of 90 turns, saves |
 | Windows x64 | The same checksum as macOS every turn for 200 turns, saves both ways |
-| Linux x64 | Built and its names checked; not played yet |
+| Linux x64 | The same checksum as macOS every turn for 100 turns; saves and network games not tried |
 
 Not compared with a save from the 32-bit AdvCiv.
 

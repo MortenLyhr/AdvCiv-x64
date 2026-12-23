@@ -47,7 +47,9 @@ __attribute__((visibility("default"))) void operator delete[](void* p) noexcept 
 
 int CvGlobals::getDefineINTExternal(char const* szName) const
 {
-	return getDefineINT(szName);
+	/*	(Not the version without a default: it has the name that the wrapper below
+		gives itself, and with clang on Linux this would then call that wrapper.) */
+	return getDefineINT(szName, 0);
 }
 
 OC4_SDK(void, OC4_CvGameTextMgr_setUnitHelp, "ZN13CvGameTextMgr11setUnitHelpER15CvWStringBufferPK6CvUnitbb", (CvGameTextMgr* p, CvWStringBuffer& szString, CvUnit const* pUnit, bool bOneLine, bool bShort))
