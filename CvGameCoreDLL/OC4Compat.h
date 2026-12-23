@@ -7,6 +7,7 @@
 #include <cstring>
 #include <climits>
 #include <limits>
+#include <vector>
 #include <boost/static_assert.hpp>
 #include <boost/shared_ptr.hpp>
 

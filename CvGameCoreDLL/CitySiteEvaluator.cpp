@@ -2108,8 +2108,9 @@ int AIFoundValue::sumUpPlotValues(std::vector<int>& aiPlotValues) const
 					/*(maxMultPercent - i * ((maxMultPercent -
 					minMultPercent) / (NUM_CITY_PLOTS - 1))));*/
 					// Try power law instead:
-					dNormalizMult * (dMinMultPercent + std::pow((double)
-					std::abs(NUM_CITY_PLOTS - 1 - eLoopCityPlot), dExp))));
+					dNormalizMult * (dMinMultPercent + /* openciv4: to 1/65536, or the last digit of pow (another on each system) decides ties */
+					std::floor(std::pow((double)
+					std::abs(NUM_CITY_PLOTS - 1 - eLoopCityPlot), dExp) * 65536 + 0.5) / 65536)));
 		}
 		iR += iPlotValue;
 	}
