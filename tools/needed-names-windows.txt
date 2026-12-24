@@ -5,7 +5,6 @@
 ??0CvSelectionGroupAI@@QEAA@XZ
 ??0CvTalkingHeadMessage@@QEAA@HHPEB_WPEBDW4InterfaceMessageTypes@@1W4ColorTypes@@HH_N4@Z
 ??0CvXMLLoadUtility@@QEAA@XZ
-??0CyArgsList@@QEAA@XZ
 ??1CvFlyoutMenuData@@QEAA@XZ
 ??1CvGlobeLayerData@@QEAA@XZ
 ??1CvPlotIndicatorData@@QEAA@XZ
@@ -383,6 +382,7 @@
 ?getUnitGroupRequired@CvUnit@@QEBAHH@Z
 ?getUnitType@CvUnit@@QEBA?BW4UnitTypes@@XZ
 ?getVariety@CvArtInfoFeature@@QEBAAEBVFeatureVariety@1@H@Z
+?getVictoryInfo@CvGlobals@@QEAAAEAVCvVictoryInfo@@W4VictoryTypes@@@Z
 ?getVisibleBuildings@CvCity@@QEAAXAEAV?$list@W4BuildingTypes@@V?$allocator@W4BuildingTypes@@@std@@@std@@AEAH@Z
 ?getVisibleEffects@CvCity@@QEAAXW4ZoomLevelTypes@@AEAV?$vector@PEBDV?$allocator@PEBD@std@@@std@@@Z
 ?getVisibleImprovementState@CvPlot@@QEAAXAEAW4ImprovementTypes@@AEA_N@Z
@@ -425,6 +425,7 @@
 ?init@CvTeam@@QEAAXW4TeamTypes@@@Z
 ?initDiplomacy@CvGame@@QEAAXXZ
 ?initEvents@CvGame@@QEAAXXZ
+?initFreeState@CvGame@@QEAAXXZ
 ?initFreeUnits@CvGame@@QEAAXXZ
 ?initScoreCalculation@CvGame@@QEAAXXZ
 ?isAIPlayable@CvCivilizationInfo@@QEBA_NXZ
@@ -540,6 +541,7 @@
 ?setFromPlayer@CvTalkingHeadMessage@@QEAAXW4PlayerTypes@@@Z
 ?setGameName@CvInitCore@@QEAAXAEBVCvWString@@@Z
 ?setGameSpeed@CvInitCore@@QEAAXW4GameSpeedTypes@@@Z
+?setGameTurn@CvInitCore@@QEAAXH@Z
 ?setHandicap@CvInitCore@@QEAAXW4PlayerTypes@@W4HandicapTypes@@@Z
 ?setInfoDirty@CvCity@@QEAAX_N@Z
 ?setInitialItems@CvGame@@QEAAXXZ
@@ -550,6 +552,8 @@
 ?setMPOption@CvInitCore@@QEAAXW4MultiplayerOptionTypes@@_N@Z
 ?setMapRandSeed@CvInitCore@@QEAAXI@Z
 ?setMapScriptName@CvInitCore@@QEAAXAEBVCvWString@@@Z
+?setMaxCityElimination@CvInitCore@@QEAAXH@Z
+?setMaxTurns@CvInitCore@@QEAAXH@Z
 ?setMinorNationCiv@CvInitCore@@QEAAXW4PlayerTypes@@_N@Z
 ?setNumAdvancedStartPoints@CvInitCore@@QEAAXH@Z
 ?setOnClickedPythonCallback@CvPopupInfo@@QEAAXPEBD@Z
@@ -567,6 +571,7 @@
 ?setStepFinder@CvGlobals@@QEAAXPEAVFAStar@@@Z
 ?setSyncRandSeed@CvInitCore@@QEAAXI@Z
 ?setTarget@CvTalkingHeadMessage@@QEAAXW4ChatTargetTypes@@@Z
+?setTargetScore@CvInitCore@@QEAAXH@Z
 ?setTeam@CvInitCore@@QEAAXW4PlayerTypes@@W4TeamTypes@@@Z
 ?setText@CvPopupInfo@@QEAAXPEB_W@Z
 ?setTimeStr@CvGameTextMgr@@QEAAXAEAVCvWString@@H_N@Z
