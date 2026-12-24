@@ -7,14 +7,14 @@ An unofficial 64-bit port of the game core (`CvGameCoreDLL`) of [Advanced Civ](h
 ## Credits
 
 - **AdvCiv** is by **f1rpo**, who has no objection to this port ([forum thread, post 1,792](https://forums.civfanatics.com/threads/advanced-civ.614217/)).
-- It builds on **K-Mod** by **karadoc**, **BBAI** (Better BtS AI) by **jdog5000** and others, and the **BUG Mod** by the **BUG modders**. AdvCiv's manual names more people.
+- AdvCiv's manual covers the work it builds on.
 - The game core itself is based on the Beyond the Sword SDK that Firaxis Games published for modders.
 
 Please report faults of this port here, not to AdvCiv's author.
 
 ## Licence
 
-AdvCiv as a whole has no stated licence, and this repository does not add one: the rights stay with the people above. If you are one of them and want something changed or taken down, please open an issue.
+AdvCiv as a whole has no stated licence, and this repository does not add one: the rights stay with its authors. If you are one of them and want something changed or taken down, please open an issue.
 
 ## What was changed
 
