@@ -81,6 +81,7 @@ jobs:
     runs-on: macos-15
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
+      MACOSX_DEPLOYMENT_TARGET: "13.3" # (as OpenCiv4)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -95,7 +96,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.pyenv/versions/2.7.18
-          key: python-2.7.18-shared-macos-15-${{ runner.arch }}
+          key: python-2.7.18-shared-macos-15-for-13.3-${{ runner.arch }}
 
       - name: Build Python 2.7
         if: steps.python.outputs.cache-hit != 'true'
@@ -187,7 +188,7 @@ jobs:
           {
             echo "A 64-bit game core of [AdvCiv](https://forums.civfanatics.com/resources/advanced-civ.26111/) 1.13 for OpenCiv4 ($TAG), an unofficial port."
             echo
-            echo "**This is not the mod.** It holds only the game core. OpenCiv4's Mods page installs AdvCiv's own files from its author's page and puts this core beside them."
+            echo "**This is not the mod.** It holds only the game core. OpenCiv4's Mods page installs AdvCiv's own files from its author's repository and puts this core beside them."
             echo
             echo "AdvCiv is by f1rpo, and builds on K-Mod by karadoc, BBAI by jdog5000 and others, and the BUG Mod by the BUG modders. The source is this repository at \`$TAG\`."
             echo
@@ -195,7 +196,7 @@ jobs:
             echo "|---|---|"
             echo "| Windows x64 | $WINDOWS |"
             echo "| macOS arm64 | $MACOS |"
-            echo "| Linux x64 | $LINUX (not played yet) |"
+            echo "| Linux x64 | $LINUX |"
             echo
             echo "Built against [openciv4-dll](https://github.com/$OPENCIV4_DLL_REPO) \`${OPENCIV4_DLL_REF:0:7}\`."
             echo
