@@ -900,7 +900,7 @@ public:
 	void setCapturingPlayer(PlayerTypes eNewValue);
 
 	DllExport const UnitTypes getUnitType() const { return m_eUnitType; }									// Exposed to Python
-	CvUnitInfo& getUnitInfo() const { return *m_pUnitInfo; }
+	DllExport CvUnitInfo& getUnitInfo() const { return *m_pUnitInfo; }
 	UnitClassTypes getUnitClassType() const	// Exposed to Python
 	{
 		return m_pUnitInfo->getUnitClassType();

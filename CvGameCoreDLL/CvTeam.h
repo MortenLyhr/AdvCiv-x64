@@ -174,7 +174,7 @@ public:
 
 	// advc.inl: In-line definitions for most of the get..Count and is... functions below
 	int getAliveCount() const { return m_iAliveCount; } // advc.155: Exposed to Python
-	bool isAlive() const { return (m_iAliveCount > 0); }														// Exposed to Python
+	DllExport bool isAlive() const { return (m_iAliveCount > 0); }														// Exposed to Python
 	void changeAliveCount(int iChange);
 	PlayerTypes getRandomMemberAlive(bool bHuman) const; // advc.104
 

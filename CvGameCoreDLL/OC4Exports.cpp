@@ -122,6 +122,21 @@ OC4_SDK(int, OC4_CvGlobals_getBARBARIAN_PLAYER, "ZN9CvGlobals19getBARBARIAN_PLAY
 	return BARBARIAN_PLAYER;
 }
 
+OC4_SDK(int, OC4_CvGlobals_getNumTechInfos, "ZN9CvGlobals15getNumTechInfosEv", (CvGlobals* p))
+{
+	return p->getNumTechInfos();
+}
+
+OC4_SDK(int, OC4_CvGlobals_getNumCivicInfos, "ZN9CvGlobals16getNumCivicInfosEv", (CvGlobals* p))
+{
+	return p->getNumCivicInfos();
+}
+
+OC4_SDK(int, OC4_CvGlobals_getNumReligionInfos, "ZN9CvGlobals19getNumReligionInfosEv", (CvGlobals* p))
+{
+	return p->getNumReligionInfos();
+}
+
 OC4_SDK(int, OC4_CvGlobals_getNumLandscapeInfos, "ZN9CvGlobals20getNumLandscapeInfosEv", (CvGlobals* p))
 {
 	return p->getNumLandscapeInfos();

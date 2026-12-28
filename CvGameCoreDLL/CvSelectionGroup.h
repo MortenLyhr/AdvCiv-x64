@@ -266,7 +266,7 @@ public:
 	TeamTypes getHeadTeam() const;
 
 	void clearMissionQueue();																																	// Exposed to Python
-	int getLengthMissionQueue() const { return m_missionQueue.getLength(); }						// Exposed to Python
+	DllExport int getLengthMissionQueue() const { return m_missionQueue.getLength(); }						// Exposed to Python
 	MissionData* getMissionFromQueue(int iIndex) const;												// Exposed to Python
 	void insertAtEndMissionQueue(MissionData mission, bool bStart = true);
 	CLLNode<MissionData>* deleteMissionQueueNode(CLLNode<MissionData>* pNode);
