@@ -182,7 +182,7 @@ void CvGame::setInitialItems()
 
 	initFreeState();
 	// <advc.027> Keep data from starting plot assignment for normalization
-	NormalizationTarget* pNormalizationTarget = assignStartingPlots();
+	NormalizationTarget* pNormalizationTarget = assignStartingPlotsTarget();
 	normalizeStartingPlots(pNormalizationTarget);
 	SAFE_DELETE(pNormalizationTarget); // </advc.027>
 	// <advc> River ids shouldn't be used after map generation
@@ -1028,7 +1028,13 @@ void CvGame::applyOptionEffects(bool bEnableAll)
 }
 
 // advc.027: Return value added; to be (safe-)deleted by caller.
-NormalizationTarget* CvGame::assignStartingPlots()
+void CvGame::assignStartingPlots()
+{
+	delete assignStartingPlotsTarget();
+}
+
+
+NormalizationTarget* CvGame::assignStartingPlotsTarget()
 {
 	PROFILE_FUNC();
 	CvMap const& kMap = GC.getMap();

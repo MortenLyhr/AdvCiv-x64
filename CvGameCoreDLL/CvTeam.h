@@ -349,7 +349,7 @@ public:
 	void setForcePeace(TeamTypes eIndex, bool bNewValue);
 	int turnsOfForcedPeaceRemaining(TeamTypes eOther) const; // advc.104
 
-	bool isVassal(TeamTypes eMaster) const																// Exposed to Python
+	DllExport bool isVassal(TeamTypes eMaster) const																// Exposed to Python
 	{
 		return (m_eMaster == eMaster); // advc.opt
 	}

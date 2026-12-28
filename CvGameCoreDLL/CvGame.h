@@ -796,7 +796,8 @@ public:
 	CvDeal* nextCurrentDeal(PlayerTypes eGivePlayer, PlayerTypes eReceivePlayer,
 			TradeableItems eItemType, int iData = -1, bool bWidget = false);
 	// </advc.072>
-	VoteSelectionData* getVoteSelection(int iID) const
+	DllExport void assignStartingPlots(); // openciv4: the engine's, without a result as in the SDK (WebAssembly checks)
+	DllExport VoteSelectionData* getVoteSelection(int iID) const
 	{
 		return m_voteSelections.getAt(iID);
 	}
@@ -1166,7 +1167,7 @@ protected:
 	void initGameHandicap(); // advc.127
 	void initFreeState();
 	void initFreeCivState(); // advc.tsl
-	/* <advc.027> */ NormalizationTarget* /* </advc.027> */ assignStartingPlots();
+	/* <advc.027> */ NormalizationTarget* /* </advc.027> */ assignStartingPlotsTarget();
 	void normalizeStartingPlots(/* advc.027: */ NormalizationTarget const* pTarget = NULL);
 	void updateStartingPlotRange() const; // advc.opt
 	void applyOptionEffects(bool bEnableAll = false); // advc.310

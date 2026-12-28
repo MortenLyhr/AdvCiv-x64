@@ -192,6 +192,11 @@ OC4_SDK(CLLNode<TradeData>*, OC4_CvDeal_nextSecondTradesNodeC, "ZNK6CvDeal20next
 	return p->nextSecondTradesNodeExternal(pNode);
 }
 
+OC4_SDK(bool, OC4_CvPlayer_canResearchC, "ZNK8CvPlayer11canResearchE9TechTypesb", (CvPlayer const* p, TechTypes eTech, bool bTrade))
+{
+	return p->canResearch(eTech, bTrade);
+}
+
 OC4_SDK(bool, OC4_CvTeam_isAtWarC, "ZNK6CvTeam7isAtWarE9TeamTypes", (CvTeam const* p, TeamTypes eIndex))
 {
 	return p->isAtWarExternal(eIndex);

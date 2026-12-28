@@ -29,7 +29,7 @@ namespace boost
 // Sizes the 32-bit game relied on: pointers are twice as big here, and the engine is compiled for that.
 #ifdef _WIN64
 	#define OC4_STATIC_ASSERT_32(...)
-#elif defined(__LP64__)
+#elif defined(__LP64__) || defined(__EMSCRIPTEN__) // (WebAssembly: 32-bit pointers, but another library's containers)
 	#define OC4_STATIC_ASSERT_32(...)
 #else
 	#define OC4_STATIC_ASSERT_32(...) BOOST_STATIC_ASSERT((__VA_ARGS__))
